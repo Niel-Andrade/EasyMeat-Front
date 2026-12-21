@@ -47,9 +47,14 @@ export default function Anuncios() {
     else setCarregandoMais(true);
     setErro(null);
     try {
+      // Só envia o filtro de destaque quando ele está marcado.
+      // Enviar destaque=false faria a API devolver só os anúncios normais,
+      // e os destaques nunca chegariam à listagem.
+      const { destaque, ...filtrosAtivos } = filtros;
       const [resposta, bannersRes] = await Promise.all([
         anuncioService.listarAnuncios({
-          ...filtros,
+          ...filtrosAtivos,
+          ...(destaque ? { destaque: true } : {}),
           pagina: paginaNova,
           limite: ITENS_POR_PAGINA,
         }),
@@ -108,31 +113,53 @@ export default function Anuncios() {
 
   const temMais = anuncios.length < total;
 
-  // 6.2 — Intercala destaques a cada 3 produtos normais
+  // 6.2 — Intercala destaques entre os produtos normais:
+  // o primeiro da lista é um destaque e, depois, a cada 3 normais
+  // entra mais um destaque, até acabarem os destaques da página.
   const listaIntercalada = useMemo(() => {
     if (filtros.destaque) {
       // Se o usuário já pediu "apenas destaque", não intercalamos
-      return { itens: anuncios, anunciosAds: [] };
+      return {
+        itens: anuncios.map((anuncio) => ({ tipo: 'produto', item: anuncio })),
+        anunciosAds: [],
+      };
     }
+    const destaques = anuncios.filter((a) => a.destaque);
     const normais = anuncios.filter((a) => !a.destaque);
-    if (normais.length === 0) return { itens: anuncios, anunciosAds: [] };
 
     const resultado = [];
-    let contadorNormais = 0;
+    let idxDestaque = 0;
     let idxAd = 0;
+    let contadorNormais = 0;
+
+    // Posição 1: destaque, se houver
+    if (idxDestaque < destaques.length) {
+      resultado.push({ tipo: 'produto', item: destaques[idxDestaque] });
+      idxDestaque += 1;
+    }
 
     for (const anuncio of normais) {
       resultado.push({ tipo: 'produto', item: anuncio });
       contadorNormais += 1;
-      // A cada 3 normais, insere um destaque (se houver) e/ou um banner ADS
       if (contadorNormais % 3 === 0) {
-        // Inserir destaque disponível (não usado nessa página)
+        // A cada 3 normais, entra o próximo destaque (se houver)
+        if (idxDestaque < destaques.length) {
+          resultado.push({ tipo: 'produto', item: destaques[idxDestaque] });
+          idxDestaque += 1;
+        }
         // Em seguida, slot para anúncio local (banner ADS)
         if (banners.length > 0 && idxAd < banners.length) {
           resultado.push({ tipo: 'ad', item: banners[idxAd] });
           idxAd += 1;
         }
       }
+    }
+
+    // Destaques que sobraram (poucos normais na página) entram no final,
+    // para nenhum anúncio sumir da listagem
+    while (idxDestaque < destaques.length) {
+      resultado.push({ tipo: 'produto', item: destaques[idxDestaque] });
+      idxDestaque += 1;
     }
 
     return { itens: resultado, anunciosAds: banners.slice(idxAd) };
