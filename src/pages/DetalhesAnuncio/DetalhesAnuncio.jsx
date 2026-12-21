@@ -7,6 +7,7 @@ import { useParams, Link } from 'react-router-dom';
 import * as anuncioService from '../../services/anuncioService.js';
 import { formatarMoeda, formatarData, formatarTelefone, dataRelativa } from '../../utils/formatters.js';
 import { CATEGORIAS } from '../../utils/constants.js';
+import { linkWhatsApp } from '../../utils/whatsapp.js';
 import Loading from '../../components/Loading/Loading.jsx';
 import ErrorState from '../../components/ErrorState/ErrorState.jsx';
 import EmptyState from '../../components/EmptyState/EmptyState.jsx';
@@ -77,6 +78,10 @@ export default function DetalhesAnuncio() {
     titulo, descricao, categoria, preco, quantidade, imagens, imagem,
     cidade, estado, destaque, status, criadoEm, visualizacoes, vendedor,
   } = anuncio;
+
+  // Contato direto com o vendedor pelo WhatsApp, já identificando o produto.
+  const mensagemWhatsApp = `Olá! Vi seu anúncio de ${titulo} por ${formatarMoeda(preco)} no EasyMeat e tenho interesse. Ainda está disponível?`;
+  const contatoWhatsApp = linkWhatsApp(vendedor?.telefone, mensagemWhatsApp);
 
   const listaImagens = imagens?.length ? imagens : (imagem ? [imagem] : []);
   const categoriaLabel = CATEGORIAS.find((c) => c.value === categoria)?.label || categoria;
@@ -156,9 +161,20 @@ export default function DetalhesAnuncio() {
               </div>
             )}
 
-            <Button variant="primary" size="lg" fullWidth>
-              📞 Entrar em contato
-            </Button>
+            {contatoWhatsApp ? (
+              <a
+                href={contatoWhatsApp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn--primary btn--lg btn--full"
+              >
+                💬 Conversar no WhatsApp
+              </a>
+            ) : (
+              <Button variant="primary" size="lg" fullWidth disabled>
+                Vendedor sem WhatsApp cadastrado
+              </Button>
+            )}
 
             {/* ============ VENDEDOR ============ */}
             {vendedor && (
