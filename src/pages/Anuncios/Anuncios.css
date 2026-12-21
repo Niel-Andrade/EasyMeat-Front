@@ -25,14 +25,19 @@
 
 .anuncios-page__layout {
   display: grid;
-  grid-template-columns: 280px 1fr;
+  grid-template-columns: 280px minmax(0, 1fr);
   gap: var(--space-8);
   align-items: start;
 }
 
 @media (max-width: 1024px) {
   .anuncios-page__layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* No celular os filtros ficam no fluxo normal, sem grudar na tela */
+  .anuncios-page__filtros {
+    position: static;
   }
 }
 
@@ -58,8 +63,14 @@
 }
 .anuncios-page__preco {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: var(--space-3);
+}
+/* Campos acompanham a largura do painel, sem vazar para fora */
+.anuncios-page__filtros .input-group__input,
+.anuncios-page__filtros .select-group__select {
+  width: 100%;
+  min-width: 0;
 }
 .anuncios-page__checkbox {
   display: flex;
@@ -92,13 +103,46 @@
 }
 .anuncios-page__ordenacao {
   min-width: 180px;
+  max-width: 100%;
 }
 
 /* 6.2 — Grid padrão de produtos + ADS slots */
 .anuncios-page__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
   gap: var(--space-5);
+}
+
+/* No celular, dois produtos lado a lado com cards mais compactos */
+@media (max-width: 640px) {
+  .anuncios-page__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+  .anuncios-page__grid .produto-card__corpo {
+    padding: var(--space-3);
+    gap: 4px;
+  }
+  .anuncios-page__grid .produto-card__titulo {
+    font-size: var(--font-size-sm);
+  }
+  .anuncios-page__grid .produto-card__preco {
+    font-size: var(--font-size-lg);
+  }
+  .anuncios-page__grid .produto-card__selo--premium {
+    top: 6px;
+    left: 6px;
+    padding: 4px 8px;
+    font-size: 0.65rem;
+  }
+  .anuncios-page__grid .produto-card__sem-imagem {
+    font-size: 2.5rem;
+  }
+  /* Banner do anunciante ocupa a largura toda da listagem */
+  .anuncios-page__grid .anuncios-page__ad-slot {
+    grid-column: span 2;
+    min-height: 0;
+  }
 }
 
 /* 6.3 — Slot de ADS intercalado (card individual) */
@@ -139,7 +183,7 @@
 }
 .anuncios-page__ads-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
   gap: var(--space-4);
 }
 
