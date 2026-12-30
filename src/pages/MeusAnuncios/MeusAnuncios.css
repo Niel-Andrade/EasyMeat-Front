@@ -24,6 +24,15 @@
   color: var(--color-text-muted);
 }
 
+.meus-anuncios-page__erro-acao {
+  background-color: var(--color-error-light);
+  color: var(--color-error);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-4);
+  font-weight: var(--font-weight-semibold);
+}
+
 .meus-anuncios-page__lista {
   display: flex;
   flex-direction: column;
@@ -146,8 +155,11 @@
 
 .meu-anuncio-item__acoes {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: var(--space-2);
   align-items: center;
+  max-width: 380px;
 }
 
 @media (max-width: 768px) {
@@ -161,5 +173,7 @@
   }
   .meu-anuncio-item__acoes {
     flex-wrap: wrap;
+    justify-content: flex-start;
+    max-width: none;
   }
 }
