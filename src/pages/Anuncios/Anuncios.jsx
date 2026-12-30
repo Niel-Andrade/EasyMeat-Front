@@ -6,7 +6,7 @@
 //  - 6.3 Espaços para ADS de vendedores locais (slots discretos)
 // ==========================================================
 
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import * as anuncioService from '../../services/anuncioService.js';
 import * as bannerService from '../../services/bannerService.js';
@@ -42,7 +42,9 @@ export default function Anuncios() {
   const [carregandoMais, setCarregandoMais] = useState(false);
   const [banners, setBanners] = useState([]);
 
-  const carregar = async (paginaNova = 1, acumular = false) => {
+  // filtrosUsados permite carregar já com os filtros novos, sem esperar
+  // o estado atualizar (limpar filtros, trocar a ordenação, vir do rodapé).
+  const carregar = async (paginaNova = 1, acumular = false, filtrosUsados = filtros) => {
     if (paginaNova === 1) setLoading(true);
     else setCarregandoMais(true);
     setErro(null);
@@ -50,7 +52,7 @@ export default function Anuncios() {
       // Só envia o filtro de destaque quando ele está marcado.
       // Enviar destaque=false faria a API devolver só os anúncios normais,
       // e os destaques nunca chegariam à listagem.
-      const { destaque, ...filtrosAtivos } = filtros;
+      const { destaque, ...filtrosAtivos } = filtrosUsados;
       const [resposta, bannersRes] = await Promise.all([
         anuncioService.listarAnuncios({
           ...filtrosAtivos,
@@ -80,7 +82,7 @@ export default function Anuncios() {
       }
 
       const params = new URLSearchParams();
-      Object.entries(filtros).forEach(([k, v]) => {
+      Object.entries(filtrosUsados).forEach(([k, v]) => {
         if (v !== '' && v !== false && v !== null && v !== undefined) {
           params.set(k, String(v));
         }
@@ -94,10 +96,30 @@ export default function Anuncios() {
     }
   };
 
+  const primeiraCarga = useRef(true);
+
+  // Roda na abertura e toda vez que o endereço muda (ex.: clicar numa
+  // categoria do rodapé já estando nesta página). Sem isso, o endereço
+  // mudava mas a lista continuava a mesma.
   useEffect(() => {
-    carregar(1, false);
+    const doEndereco = {
+      busca: searchParams.get('busca') || '',
+      categoria: searchParams.get('categoria') || '',
+      cidade: searchParams.get('cidade') || '',
+      estado: searchParams.get('estado') || '',
+      precoMin: searchParams.get('precoMin') || '',
+      precoMax: searchParams.get('precoMax') || '',
+      destaque: searchParams.get('destaque') === 'true',
+      ordenacao: searchParams.get('ordenacao') || 'recentes',
+    };
+    const mudou = JSON.stringify(doEndereco) !== JSON.stringify(filtros);
+    if (primeiraCarga.current || mudou) {
+      primeiraCarga.current = false;
+      if (mudou) setFiltros(doEndereco);
+      carregar(1, false, doEndereco);
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [searchParams]);
 
   const handleFiltro = (campo, valor) => setFiltros((f) => ({ ...f, [campo]: valor }));
   const aplicarFiltros = (e) => { e?.preventDefault?.(); carregar(1, false); };
@@ -107,8 +129,13 @@ export default function Anuncios() {
       precoMin: '', precoMax: '', destaque: false, ordenacao: 'recentes',
     };
     setFiltros(vazio);
-    setSearchParams({}, { replace: true });
-    setTimeout(() => carregar(1, false), 0);
+    carregar(1, false, vazio);
+  };
+  // A ordenação aplica na hora que troca, sem precisar do botão de filtros.
+  const trocarOrdenacao = (valor) => {
+    const novos = { ...filtros, ordenacao: valor };
+    setFiltros(novos);
+    carregar(1, false, novos);
   };
 
   const temMais = anuncios.length < total;
@@ -256,7 +283,7 @@ export default function Anuncios() {
               <Select
                 opcoes={ORDENACOES_ANUNCIO}
                 value={filtros.ordenacao}
-                onChange={(e) => handleFiltro('ordenacao', e.target.value)}
+                onChange={(e) => trocarOrdenacao(e.target.value)}
                 className="anuncios-page__ordenacao"
               />
             </div>
