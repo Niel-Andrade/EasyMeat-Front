@@ -10,9 +10,36 @@
 
 import { Link } from 'react-router-dom';
 import Logo from '../Logo/Logo.jsx';
+import { useAuth } from '../../hooks/useAuth.js';
 import './Footer.css';
 
 export default function Footer() {
+  const { estaAutenticado, isVendedor, isAdmin } = useAuth();
+
+  // Links da coluna Plataforma conforme quem está logado:
+  // visitante vê Entrar/Cadastrar; quem já entrou vê atalhos da conta.
+  const linksPlataforma = !estaAutenticado
+    ? [
+        { to: '/', label: 'Início' },
+        { to: '/anuncios', label: 'Produtos' },
+        { to: '/cadastro', label: 'Cadastrar' },
+        { to: '/login', label: 'Entrar' },
+      ]
+    : (isVendedor || isAdmin)
+      ? [
+          { to: '/', label: 'Início' },
+          { to: '/anuncios', label: 'Produtos' },
+          { to: '/meus-anuncios', label: 'Meus anúncios' },
+          { to: '/novo-anuncio', label: 'Anunciar produto' },
+          ...(isAdmin ? [{ to: '/admin', label: 'Administração' }] : []),
+        ]
+      : [
+          { to: '/', label: 'Início' },
+          { to: '/anuncios', label: 'Produtos' },
+          { to: '/perfil', label: 'Meu perfil' },
+          { to: '/premium', label: 'Planos para vendedores' },
+        ];
+
   return (
     <footer className="footer">
       <div className="container footer__container">
@@ -29,10 +56,9 @@ export default function Footer() {
         <div className="footer__coluna">
           <h4>Plataforma</h4>
           <ul className="footer__links">
-            <li><Link to="/">Início</Link></li>
-            <li><Link to="/anuncios">Produtos</Link></li>
-            <li><Link to="/cadastro">Cadastrar</Link></li>
-            <li><Link to="/login">Entrar</Link></li>
+            {linksPlataforma.map((link) => (
+              <li key={link.to}><Link to={link.to}>{link.label}</Link></li>
+            ))}
           </ul>
         </div>
 

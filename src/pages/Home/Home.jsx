@@ -24,7 +24,7 @@ import { CATEGORIAS } from '../../utils/constants.js';
 import './Home.css';
 
 export default function Home() {
-  const { estaAutenticado } = useAuth();
+  const { estaAutenticado, isVendedor, isAdmin } = useAuth();
   const navigate = useNavigate();
 
   const [destaques, setDestaques] = useState([]);
@@ -62,6 +62,15 @@ export default function Home() {
   // 5.1 — CTA adapta-se conforme autenticação
   const destinoCta = estaAutenticado ? '/anuncios' : '/cadastro';
 
+  // "Anunciar produto": vendedor vai direto criar o anúncio;
+  // comprador vê os planos (área de vendedor explicada lá);
+  // visitante cria a conta primeiro.
+  const destinoAnunciar = (isVendedor || isAdmin)
+    ? '/novo-anuncio'
+    : estaAutenticado
+      ? '/premium'
+      : '/cadastro';
+
   return (
     <main className="home">
       {/* ============ HERO ============ */}
@@ -85,7 +94,7 @@ export default function Home() {
               <Link to="/anuncios" className="home__hero-btn home__hero-btn--primary">
                 🔍 Encontrar produtos
               </Link>
-              <Link to="/cadastro" className="home__hero-btn home__hero-btn--ghost">
+              <Link to={destinoAnunciar} className="home__hero-btn home__hero-btn--ghost">
                 ✍️ Anunciar produto
               </Link>
             </div>

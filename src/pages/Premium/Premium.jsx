@@ -3,6 +3,7 @@
 // ==========================================================
 
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth.js';
 import { PLANOS } from '../../utils/constants.js';
 import * as anuncioService from '../../services/anuncioService.js';
@@ -12,7 +13,9 @@ import Button from '../../components/Button/Button.jsx';
 import './Premium.css';
 
 export default function Premium() {
-  const { usuario, atualizarUsuario } = useAuth();
+  const { usuario, atualizarUsuario, estaAutenticado, isVendedor, isAdmin } = useAuth();
+  // Qualquer pessoa pode ver os planos e preços; ativar é só para vendedor.
+  const podeAtivar = isVendedor || isAdmin;
   const [planoAtivo, setPlanoAtivo] = useState(usuario?.plano || 'free');
   const [confirmando, setConfirmando] = useState(null);
   const [ativando, setAtivando] = useState(false);
@@ -77,6 +80,15 @@ export default function Premium() {
           </p>
         </header>
 
+        {!podeAtivar && (
+          <div className="premium-page__mensagem" role="note">
+            {estaAutenticado
+              ? 'Estes planos são para contas de vendedor. Sua conta é de comprador, então aqui você só consulta os preços. '
+              : 'Estes planos são para vendedores. Você pode consultar os preços e, para anunciar, criar uma conta de vendedor. '}
+            {!estaAutenticado && <Link to="/cadastro">Criar conta de vendedor</Link>}
+          </div>
+        )}
+
         {mensagem && (
           <div className={`premium-page__mensagem premium-page__mensagem--${mensagem.tipo}`} role="alert">
             {mensagem.texto}
@@ -88,8 +100,8 @@ export default function Premium() {
             <PlanoCard
               key={plano.id}
               plano={plano}
-              onSelecionar={handleSelecionar}
-              selecionado={planoAtivo === plano.id}
+              onSelecionar={podeAtivar ? handleSelecionar : undefined}
+              selecionado={podeAtivar && planoAtivo === plano.id}
             />
           ))}
         </div>
