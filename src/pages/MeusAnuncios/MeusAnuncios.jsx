@@ -7,7 +7,7 @@ import { Link } from 'react-router-dom';
 import * as usuarioService from '../../services/usuarioService.js';
 import * as anuncioService from '../../services/anuncioService.js';
 import { STATUS_ANUNCIO, CATEGORIAS } from '../../utils/constants.js';
-import { formatarMoeda } from '../../utils/formatters.js';
+import { formatarMoeda, formatarQuantidade, siglaUnidade } from '../../utils/formatters.js';
 import Loading from '../../components/Loading/Loading.jsx';
 import ErrorState from '../../components/ErrorState/ErrorState.jsx';
 import EmptyState from '../../components/EmptyState/EmptyState.jsx';
@@ -100,6 +100,7 @@ export default function MeusAnuncios() {
             {anuncios.map((a) => {
               const categoriaLabel = CATEGORIAS.find(c => c.value === a.categoria)?.label || a.categoria;
               const statusInfo = STATUS_ANUNCIO[a.status] || STATUS_ANUNCIO.ATIVO;
+              const unidadeSigla = siglaUnidade(a.unidade);
               return (
                 <article key={a.id} className="meu-anuncio-item">
                   <div className="meu-anuncio-item__imagem">
@@ -122,8 +123,8 @@ export default function MeusAnuncios() {
                     <span className="meu-anuncio-item__categoria">{categoriaLabel}</span>
 
                     <div className="meu-anuncio-item__detalhes">
-                      <span><strong>Preço:</strong> {formatarMoeda(a.preco)}</span>
-                      <span><strong>Qtd:</strong> {a.quantidade || '-'}</span>
+                      <span><strong>Preço:</strong> {formatarMoeda(a.preco)}{unidadeSigla && `/${unidadeSigla}`}</span>
+                      <span><strong>Qtd:</strong> {a.quantidade != null ? `${formatarQuantidade(a.quantidade)}${unidadeSigla ? ` ${unidadeSigla}` : ''}` : '-'}</span>
                       <span><strong>Local:</strong> {a.cidade}{a.estado && `, ${a.estado}`}</span>
                       {a.visualizacoes != null && <span><strong>👁:</strong> {a.visualizacoes}</span>}
                     </div>

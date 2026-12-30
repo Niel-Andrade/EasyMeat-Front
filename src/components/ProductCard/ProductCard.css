@@ -90,6 +90,7 @@
 }
 .produto-card__selo--pausado { background-color: #f0a020; }
 .produto-card__selo--vendido { background-color: #2e6b3e; }
+.produto-card__selo--excluido { background-color: #6b7280; }
 
 .produto-card__corpo {
   padding: var(--space-4);
@@ -125,11 +126,17 @@
   margin-top: 4px;
 }
 
+.produto-card__unidade {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-medium);
+  margin-left: 2px;
+}
+
 .produto-card__quantidade {
   font-size: var(--font-size-sm);
   color: var(--color-text-muted);
   font-weight: var(--font-weight-medium);
-  margin-left: 4px;
 }
 
 .produto-card__localizacao {

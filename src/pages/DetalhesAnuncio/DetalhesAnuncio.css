@@ -146,11 +146,17 @@
   margin-bottom: var(--space-2);
 }
 
-.detalhes-page__quantidade {
+.detalhes-page__unidade {
   font-size: var(--font-size-base);
   font-weight: var(--font-weight-regular);
   color: var(--color-text-muted);
-  margin-left: var(--space-2);
+  margin-left: var(--space-1);
+}
+
+.detalhes-page__quantidade {
+  font-size: var(--font-size-base);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-2);
 }
 
 .detalhes-page__meta {
@@ -191,6 +197,11 @@
 .detalhes-page__status--vendido {
   background-color: var(--color-info-light);
   color: var(--color-info);
+}
+
+.detalhes-page__status--excluido {
+  background-color: var(--color-surface-alt);
+  color: var(--color-text-muted);
 }
 
 /* ===== VENDEDOR ===== */
@@ -238,6 +249,17 @@
 .detalhes-page__vendedor-info span {
   font-size: var(--font-size-sm);
   color: var(--color-text-muted);
+}
+
+.detalhes-page__vendedor-telefone {
+  font-size: var(--font-size-sm);
+  color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+}
+
+.detalhes-page__vendedor-telefone:hover {
+  text-decoration: underline;
 }
 
 /* ===== RESPONSIVO ===== */

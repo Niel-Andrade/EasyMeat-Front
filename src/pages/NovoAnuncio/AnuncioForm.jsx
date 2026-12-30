@@ -6,9 +6,9 @@ import Select from "../../components/Select/Select.jsx";
 import Loading from "../../components/Loading/Loading.jsx";
 import ErrorState from "../../components/ErrorState/ErrorState.jsx";
 import * as anuncioService from "../../services/anuncioService.js";
-import { CATEGORIAS, ESTADOS_BR } from "../../utils/constants.js";
+import { CATEGORIAS, ESTADOS_BR, UNIDADES_ANUNCIO } from "../../utils/constants.js";
 import { validarAnuncio } from "../../utils/validators.js";
-import { formatarMoeda } from "../../utils/formatters.js";
+import { formatarMoeda, formatarQuantidade, siglaUnidade } from "../../utils/formatters.js";
 import "./AnuncioForm.css";
 
 const formInicial = {
@@ -181,6 +181,8 @@ export default function AnuncioForm({ modo = "criar", id }) {
     }
   }
 
+  const unidadeSigla = siglaUnidade(dados.unidade) || "kg";
+
   if (carregando) return <Loading mensagem="Carregando dados do anúncio..." />;
   if (erro && ehEdicao && !dados.titulo)
     return <ErrorState titulo="Erro ao carregar" mensagem={erro} onRetry={() => navigate(0)} />;
@@ -253,7 +255,7 @@ export default function AnuncioForm({ modo = "criar", id }) {
 
       <div className="anuncio-form__linha">
         <Input
-          label="Preço (R$) *"
+          label={`Preço por ${unidadeSigla} (R$) *`}
           name="preco"
           type="number"
           step="0.01"
@@ -265,7 +267,7 @@ export default function AnuncioForm({ modo = "criar", id }) {
           required
         />
         <span className="anuncio-form__sugestao">
-          {dados.preco ? `Formatado: ${formatarMoeda(dados.preco)}` : "—"}
+          {dados.preco ? `Formatado: ${formatarMoeda(dados.preco)}/${unidadeSigla}` : "—"}
         </span>
       </div>
 
@@ -286,16 +288,11 @@ export default function AnuncioForm({ modo = "criar", id }) {
           name="unidade"
           value={dados.unidade}
           onChange={handleChange}
-          opcoes={[
-            { value: "KG", label: "Quilograma (kg)" },
-            { value: "G", label: "Grama (g)" },
-            { value: "UN", label: "Unidade (un)" },
-            { value: "CX", label: "Caixa (cx)" },
-          ]}
+          opcoes={UNIDADES_ANUNCIO.map((u) => ({ value: u.value, label: u.label }))}
         />
         <span className="anuncio-form__sugestao">
           {dados.quantidade
-            ? `${dados.quantidade} ${dados.unidade.toLowerCase()}`
+            ? `${formatarQuantidade(dados.quantidade)} ${unidadeSigla} disponíveis`
             : "—"}
         </span>
       </div>

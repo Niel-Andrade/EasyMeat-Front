@@ -5,8 +5,8 @@
 // ==========================================================
 
 import { Link } from 'react-router-dom';
-import { formatarMoeda } from '../../utils/formatters.js';
-import { CATEGORIAS } from '../../utils/constants.js';
+import { formatarMoeda, formatarQuantidade, siglaUnidade } from '../../utils/formatters.js';
+import { CATEGORIAS, STATUS_ANUNCIO } from '../../utils/constants.js';
 import './ProductCard.css';
 
 /**
@@ -23,6 +23,7 @@ export default function ProductCard({ anuncio }) {
     categoria,
     preco,
     quantidade,
+    unidade,
     cidade,
     estado,
     destaque,
@@ -32,6 +33,8 @@ export default function ProductCard({ anuncio }) {
 
   const imagemPrincipal = imagem || (imagens && imagens[0]) || null;
   const categoriaLabel = CATEGORIAS.find((c) => c.value === categoria)?.label || categoria;
+  const unidadeSigla = siglaUnidade(unidade);
+  const statusLabel = status && status !== 'ATIVO' ? STATUS_ANUNCIO[status]?.label : null;
 
   return (
     <Link
@@ -58,10 +61,9 @@ export default function ProductCard({ anuncio }) {
           </span>
         )}
 
-        {status && status !== 'ATIVO' && (
+        {statusLabel && (
           <span className={`produto-card__selo produto-card__selo--status produto-card__selo--${status.toLowerCase()}`}>
-            {status === 'PAUSADO' && 'Pausado'}
-            {status === 'VENDIDO' && 'Vendido'}
+            {statusLabel}
           </span>
         )}
       </div>
@@ -72,10 +74,17 @@ export default function ProductCard({ anuncio }) {
 
         <div className="produto-card__preco">
           {formatarMoeda(preco)}
-          {quantidade && (
-            <span className="produto-card__quantidade">/ {quantidade}</span>
+          {unidadeSigla && (
+            <span className="produto-card__unidade">/{unidadeSigla}</span>
           )}
         </div>
+
+        {quantidade != null && quantidade !== '' && (
+          <div className="produto-card__quantidade">
+            Quantidade disponível: {formatarQuantidade(quantidade)}
+            {unidadeSigla && ` ${unidadeSigla}`}
+          </div>
+        )}
 
         <div className="produto-card__localizacao">
           <span aria-hidden="true">📍</span>

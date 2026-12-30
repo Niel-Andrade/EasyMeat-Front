@@ -16,6 +16,14 @@ export const TIPOS_USUARIO = [
   { value: 'VENDEDOR', label: 'Vendedor' },
 ];
 
+// Unidades usadas no preço e na quantidade disponível do anúncio
+export const UNIDADES_ANUNCIO = [
+  { value: 'KG', label: 'Quilograma (kg)', sigla: 'kg' },
+  { value: 'G', label: 'Grama (g)', sigla: 'g' },
+  { value: 'UN', label: 'Unidade (un)', sigla: 'un' },
+  { value: 'CX', label: 'Caixa (cx)', sigla: 'cx' },
+];
+
 // Status de anúncio
 export const STATUS_ANUNCIO = {
   ATIVO: { value: 'ATIVO', label: 'Ativo', color: 'success' },
