@@ -5,9 +5,15 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import * as anuncioService from '../../services/anuncioService.js';
-import { formatarMoeda, formatarData, formatarTelefone, dataRelativa } from '../../utils/formatters.js';
-import { CATEGORIAS } from '../../utils/constants.js';
-import { linkWhatsApp } from '../../utils/whatsapp.js';
+import {
+  formatarMoeda,
+  formatarQuantidade,
+  formatarTelefone,
+  siglaUnidade,
+  dataRelativa,
+} from '../../utils/formatters.js';
+import { CATEGORIAS, STATUS_ANUNCIO } from '../../utils/constants.js';
+import { linkTelefone, linkWhatsApp } from '../../utils/whatsapp.js';
 import Loading from '../../components/Loading/Loading.jsx';
 import ErrorState from '../../components/ErrorState/ErrorState.jsx';
 import EmptyState from '../../components/EmptyState/EmptyState.jsx';
@@ -75,13 +81,30 @@ export default function DetalhesAnuncio() {
   }
 
   const {
-    titulo, descricao, categoria, preco, quantidade, imagens, imagem,
+    titulo, descricao, categoria, preco, quantidade, unidade, imagens, imagem,
     cidade, estado, destaque, status, criadoEm, visualizacoes, vendedor,
   } = anuncio;
 
+  const unidadeSigla = siglaUnidade(unidade);
+  const precoTexto = `${formatarMoeda(preco)}${unidadeSigla ? `/${unidadeSigla}` : ''}`;
+  const quantidadeTexto = quantidade != null && quantidade !== ''
+    ? `${formatarQuantidade(quantidade)}${unidadeSigla ? ` ${unidadeSigla}` : ''}`
+    : '';
+  const anuncioAtivo = !status || status === 'ATIVO';
+  const anuncioVendido = status === 'VENDIDO';
+  // Vendido continua recebendo contato para o vendedor enxergar a procura;
+  // pausado é o vendedor pedindo uma pausa, então o contato trava.
+  const podeContatar = anuncioAtivo || anuncioVendido;
+  const statusLabel = STATUS_ANUNCIO[status]?.label;
+
   // Contato direto com o vendedor pelo WhatsApp, já identificando o produto.
-  const mensagemWhatsApp = `Olá! Vi seu anúncio de ${titulo} por ${formatarMoeda(preco)} no EasyMeat e tenho interesse. Ainda está disponível?`;
-  const contatoWhatsApp = linkWhatsApp(vendedor?.telefone, mensagemWhatsApp);
+  const mensagemWhatsApp = anuncioVendido
+    ? `Olá! Vi que seu anúncio de ${titulo} por ${precoTexto} no EasyMeat já foi vendido. Você pretende ter de novo ou tem algo parecido?`
+    : `Olá! Vi seu anúncio de ${titulo} por ${precoTexto} no EasyMeat${quantidadeTexto ? ` (quantidade disponível: ${quantidadeTexto})` : ''} e tenho interesse. Ainda está disponível?`;
+  const contatoWhatsApp = podeContatar
+    ? linkWhatsApp(vendedor?.telefone, mensagemWhatsApp)
+    : null;
+  const contatoTelefone = podeContatar ? linkTelefone(vendedor?.telefone) : null;
 
   const listaImagens = imagens?.length ? imagens : (imagem ? [imagem] : []);
   const categoriaLabel = CATEGORIAS.find((c) => c.value === categoria)?.label || categoria;
@@ -135,8 +158,13 @@ export default function DetalhesAnuncio() {
             <div className="detalhes-page__preco-wrapper">
               <div className="detalhes-page__preco">
                 {formatarMoeda(preco)}
-                {quantidade && <span className="detalhes-page__quantidade">/ {quantidade}</span>}
+                {unidadeSigla && <span className="detalhes-page__unidade">/{unidadeSigla}</span>}
               </div>
+              {quantidadeTexto && (
+                <div className="detalhes-page__quantidade">
+                  Quantidade disponível: {quantidadeTexto}
+                </div>
+              )}
               <div className="detalhes-page__meta">
                 {visualizacoes != null && (
                   <span>👁 {visualizacoes} visualizações</span>
@@ -155,24 +183,32 @@ export default function DetalhesAnuncio() {
               <strong>Localização:</strong> {cidade}{estado && `, ${estado}`}
             </div>
 
-            {status && status !== 'ATIVO' && (
-              <div className={`detalhes-page__status detalhes-page__status--${status.toLowerCase()}`}>
-                Status: {status === 'PAUSADO' ? 'Pausado' : status === 'VENDIDO' ? 'Vendido' : status}
+            {!anuncioAtivo && (
+              <div className={`detalhes-page__status detalhes-page__status--${String(status).toLowerCase()}`}>
+                Status: {statusLabel || 'Indisponível'}
               </div>
             )}
 
-            {contatoWhatsApp ? (
+            {!podeContatar ? (
+              <Button variant="primary" size="lg" fullWidth disabled>
+                {status === 'PAUSADO' ? 'Anúncio pausado' : 'Anúncio indisponível'}
+              </Button>
+            ) : contatoWhatsApp ? (
               <a
                 href={contatoWhatsApp}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn--primary btn--lg btn--full"
               >
-                💬 Conversar no WhatsApp
+                {anuncioVendido
+                  ? '💬 Perguntar quando volta no WhatsApp'
+                  : '💬 Conversar no WhatsApp'}
               </a>
             ) : (
               <Button variant="primary" size="lg" fullWidth disabled>
-                Vendedor sem WhatsApp cadastrado
+                {vendedor?.telefone
+                  ? 'WhatsApp não cadastrado — ligue pelo número abaixo'
+                  : 'Vendedor sem telefone cadastrado'}
               </Button>
             )}
 
@@ -190,9 +226,17 @@ export default function DetalhesAnuncio() {
                   </div>
                   <div className="detalhes-page__vendedor-info">
                     <strong>{vendedor.nome}</strong>
-                    {vendedor.telefone && (
+                    {vendedor.telefone && (contatoTelefone ? (
+                      <a
+                        href={contatoTelefone}
+                        className="detalhes-page__vendedor-telefone"
+                        aria-label={`Ligar para ${vendedor.nome}`}
+                      >
+                        📞 {formatarTelefone(vendedor.telefone)}
+                      </a>
+                    ) : (
                       <span>{formatarTelefone(vendedor.telefone)}</span>
-                    )}
+                    ))}
                     {vendedor.cidade && (
                       <span className="detalhes-page__vendedor-localizacao">
                         📍 {vendedor.cidade}{vendedor.estado && `, ${vendedor.estado}`}

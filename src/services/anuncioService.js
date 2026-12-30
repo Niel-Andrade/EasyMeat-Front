@@ -72,6 +72,16 @@ export async function atualizarAnuncio(id, dadosOuFormData) {
 }
 
 /**
+ * Muda só o status do anúncio: ATIVO, PAUSADO ou VENDIDO.
+ * Usa FormData porque a rota de atualização também recebe imagens.
+ */
+export async function alterarStatusAnuncio(id, status) {
+  const dados = new FormData();
+  dados.append('status', status);
+  return atualizarAnuncio(id, dados);
+}
+
+/**
  * Exclui um anúncio.
  */
 export async function excluirAnuncio(id) {

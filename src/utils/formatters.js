@@ -15,6 +15,25 @@ export const formatarMoeda = (valor) => {
 };
 
 /**
+ * Sigla da unidade do anúncio (kg, g, un ou cx).
+ * Retorna vazio quando a API ainda não manda a unidade, para a tela
+ * não inventar uma unidade que o vendedor não cadastrou.
+ */
+export const siglaUnidade = (unidade) => {
+  const siglas = { KG: 'kg', G: 'g', UN: 'un', CX: 'cx' };
+  return siglas[String(unidade || '').toUpperCase()] || '';
+};
+
+/**
+ * Formata a quantidade disponível sem zeros desnecessários.
+ */
+export const formatarQuantidade = (quantidade) => {
+  const numero = Number(quantidade);
+  if (!Number.isFinite(numero)) return '';
+  return numero.toLocaleString('pt-BR', { maximumFractionDigits: 2 });
+};
+
+/**
  * Formata uma data ISO para o formato brasileiro.
  */
 export const formatarData = (dataISO) => {
