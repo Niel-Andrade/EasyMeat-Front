@@ -125,3 +125,35 @@
   background-color: var(--color-accent);
   color: var(--color-text);
 }
+
+/* Cards escuros: nome e botao precisam contrastar com o fundo.
+   O titulo global e escuro e o botao ghost e da cor do card
+   basico, entao sem isto nome e botao somem no fundo. */
+.plano-card--destaque .plano-card__nome,
+.plano-card--premium .plano-card__nome {
+  color: var(--color-text-inverse);
+}
+
+.plano-card--destaque .btn--ghost {
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+  border-color: var(--color-surface);
+}
+
+.plano-card--destaque .btn--ghost:hover:not(:disabled) {
+  background-color: var(--color-accent);
+  color: var(--color-text);
+  border-color: var(--color-accent);
+}
+
+.plano-card--premium .btn--primary {
+  background-color: var(--color-accent);
+  color: var(--color-text);
+  border-color: var(--color-accent);
+}
+
+.plano-card--premium .btn--primary:hover:not(:disabled) {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border-color: var(--color-surface);
+}

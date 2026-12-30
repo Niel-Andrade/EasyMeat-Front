@@ -66,7 +66,8 @@ export default function AppRoutes() {
       <Route path="/meus-anuncios" element={<ProtectedRoute vendedor><MeusAnuncios /></ProtectedRoute>} />
       <Route path="/novo-anuncio" element={<ProtectedRoute vendedor><NovoAnuncio /></ProtectedRoute>} />
       <Route path="/editar-anuncio/:id" element={<ProtectedRoute vendedor><EditarAnuncio /></ProtectedRoute>} />
-      <Route path="/premium" element={<ProtectedRoute vendedor><Premium /></ProtectedRoute>} />
+      {/* Planos são públicos para leitura (preços visíveis); ativar é só vendedor, tratado na página */}
+      <Route path="/premium" element={<Premium />} />
 
       {/* ============ ROTAS ADMINISTRATIVAS ============ */}
       <Route path="/admin" element={<ProtectedRoute admin><Admin /></ProtectedRoute>} />
