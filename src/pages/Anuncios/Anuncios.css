@@ -30,16 +30,6 @@
   align-items: start;
 }
 
-@media (max-width: 1024px) {
-  .anuncios-page__layout {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  /* No celular os filtros ficam no fluxo normal, sem grudar na tela */
-  .anuncios-page__filtros {
-    position: static;
-  }
-}
 
 /* ============ FILTROS ============ */
 .anuncios-page__filtros {
@@ -192,4 +182,17 @@
   display: flex;
   justify-content: center;
   margin-top: var(--space-8);
+}
+
+/* Celular/tablet: uma coluna e filtros no fluxo normal, sem grudar
+   na tela por cima dos produtos ao rolar. Fica no fim do arquivo
+   para vencer a regra do sticky acima. */
+@media (max-width: 1024px) {
+  .anuncios-page__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .anuncios-page__filtros {
+    position: static;
+  }
 }
