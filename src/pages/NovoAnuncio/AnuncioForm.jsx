@@ -7,7 +7,8 @@ import Loading from "../../components/Loading/Loading.jsx";
 import ErrorState from "../../components/ErrorState/ErrorState.jsx";
 import * as anuncioService from "../../services/anuncioService.js";
 import { CATEGORIAS, ESTADOS_BR, UNIDADES_ANUNCIO } from "../../utils/constants.js";
-import { validarAnuncio } from "../../utils/validators.js";
+import { validarAnuncio, validarImagem } from "../../utils/validators.js";
+import { useAuth } from "../../hooks/useAuth.js";
 import { formatarMoeda, formatarQuantidade, siglaUnidade } from "../../utils/formatters.js";
 import "./AnuncioForm.css";
 
@@ -34,6 +35,7 @@ const formInicial = {
  */
 export default function AnuncioForm({ modo = "criar", id }) {
   const navigate = useNavigate();
+  const { usuario } = useAuth();
   const ehEdicao = modo === "editar";
 
   const [dados, setDados] = useState(formInicial);
@@ -44,6 +46,16 @@ export default function AnuncioForm({ modo = "criar", id }) {
   const [erro, setErro] = useState(null);
   const [sucesso, setSucesso] = useState(null);
   const [validacao, setValidacao] = useState({});
+
+  useEffect(() => {
+    if (!ehEdicao && usuario) {
+      setDados((d) => ({
+        ...d,
+        cidade: d.cidade || usuario.cidade || "",
+        estado: d.estado || usuario.estado || "",
+      }));
+    }
+  }, [ehEdicao, usuario]);
 
   useEffect(() => {
     let mounted = true;
@@ -89,7 +101,17 @@ export default function AnuncioForm({ modo = "criar", id }) {
   function handleChange(e) {
     const { name, value, type, checked, files } = e.target;
     if (name === "imagens" && files) {
-      const arquivos = Array.from(files).slice(0, 8 - (dados.imagens?.length || 0));
+      const selecionados = Array.from(files);
+      const vagas = 8 - (dados.imagens?.length || 0);
+      const validos = selecionados.filter((arquivo) => validarImagem(arquivo).valido);
+      const arquivos = validos.slice(0, vagas);
+      if (validos.length !== selecionados.length) {
+        setErro("Alguma imagem foi recusada. Use JPG, PNG ou WEBP de até 5MB.");
+      } else if (selecionados.length > vagas) {
+        setErro("O anúncio aceita no máximo 8 imagens.");
+      } else {
+        setErro(null);
+      }
       const novosPreviews = arquivos.map((f) => ({
         arquivo: f,
         url: URL.createObjectURL(f),
@@ -99,6 +121,7 @@ export default function AnuncioForm({ modo = "criar", id }) {
       setDados((d) => ({ ...d, imagens: [...(d.imagens || []), ...arquivos] }));
       return;
     }
+    setValidacao((v) => ({ ...v, [name]: undefined }));
     setDados((d) => ({
       ...d,
       [name]: type === "checkbox" ? checked : value,
@@ -137,9 +160,7 @@ export default function AnuncioForm({ modo = "criar", id }) {
     });
     if (!resultado.valido) {
       setValidacao(resultado.erros);
-      const campos = Object.keys(resultado.erros).join(", ");
-      setErro(`Existem campos obrigatórios a corrigir: ${campos}`);
-      console.warn("Validação do anúncio falhou:", resultado.erros);
+      setErro("Confira os campos marcados em vermelho e tente de novo.");
       return;
     }
     setValidacao({});
@@ -176,7 +197,6 @@ export default function AnuncioForm({ modo = "criar", id }) {
       }, 700);
     } catch (err) {
       setErro(err?.message || "Não foi possível salvar o anúncio");
-    } finally {
       setSalvando(false);
     }
   }
@@ -245,6 +265,7 @@ export default function AnuncioForm({ modo = "criar", id }) {
           onChange={handleChange}
           placeholder="Descreva procedência, corte, peso aproximado, conservação..."
           rows={5}
+          maxLength={1000}
           className={validacao.descricao ? "input--erro" : ""}
         />
         <small>{dados.descricao.length}/1000 caracteres</small>
@@ -322,12 +343,12 @@ export default function AnuncioForm({ modo = "criar", id }) {
         <input
           type="file"
           name="imagens"
-          accept="image/*"
+          accept="image/jpeg,image/png,image/webp"
           multiple
           onChange={handleChange}
           disabled={(dados.imagens?.length || 0) >= 8}
         />
-        <small>Máximo 8 imagens. JPG/PNG até 5MB cada.</small>
+        <small>Máximo 8 imagens. JPG, PNG ou WEBP até 5MB cada. A primeira foto é a capa do anúncio.</small>
         {previews.length > 0 && (
           <div className="anuncio-form__previews">
             {previews.map((p, i) => (
@@ -355,7 +376,9 @@ export default function AnuncioForm({ modo = "criar", id }) {
       </div>
 
       <div className="anuncio-form__acoes">
-        <Button type="button" variant="secondary" onClick={() => navigate(-1)} disabled={salvando}>
+        <Button type="button" variant="secondary" onClick={() => {
+          if (window.confirm("Descartar o que você preencheu neste anúncio?")) navigate(-1);
+        }} disabled={salvando}>
           Cancelar
         </Button>
         <Button type="submit" disabled={salvando}>

@@ -290,3 +290,41 @@
     font-size: var(--font-size-3xl);
   }
 }
+
+.detalhes-page__foto-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,.92);
+  color: var(--color-primary);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+.detalhes-page__foto-btn--anterior { left: 12px; }
+.detalhes-page__foto-btn--proxima { right: 12px; }
+.detalhes-page__foto-contador {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  background: rgba(0,0,0,.65);
+  color: #fff;
+  border-radius: var(--radius-full);
+  padding: 4px 10px;
+  font-size: var(--font-size-sm);
+}
+.detalhes-page__dono {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+}
+.detalhes-page__dono-acoes {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-top: var(--space-3);
+}

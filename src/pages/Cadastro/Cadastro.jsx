@@ -52,20 +52,28 @@ export default function Cadastro() {
     if (erros[campo]) setCampo(campo, valor);
   };
 
-  // 3.3 — Busca automática ao sair do campo CEP
-  const handleCepBlur = async () => {
-    const digits = String(valores.cep || '').replace(/\D/g, '');
+  const buscarCep = async (cep) => {
+    const digits = String(cep || '').replace(/\D/g, '');
     if (digits.length !== 8) return;
     setBuscandoCep(true);
     setMensagemCep(null);
-    const res = await consultarCEP(valores.cep);
+    const res = await consultarCEP(digits);
     setBuscandoCep(false);
     if (res.valido) {
       setCampo('cidade', res.cidade);
       setCampo('estado', res.estado);
-      setMensagemCep({ tipo: 'sucesso', texto: 'CEP encontrado.' });
+      setMensagemCep({ tipo: 'sucesso', texto: 'Cidade e estado preenchidos pelo CEP.' });
     } else {
       setMensagemCep({ tipo: 'erro', texto: res.mensagem || 'CEP inválido.' });
+    }
+  };
+
+  const handleCepChange = (valor) => {
+    const cepFormatado = formatarCEP(valor);
+    handleChange('cep', cepFormatado);
+    setMensagemCep(null);
+    if (cepFormatado.replace(/\D/g, '').length === 8) {
+      buscarCep(cepFormatado);
     }
   };
 
@@ -225,8 +233,7 @@ export default function Cadastro() {
               label="CEP"
               name="cep"
               value={valores.cep}
-              onChange={(e) => handleChange('cep', formatarCEP(e.target.value))}
-              onBlur={handleCepBlur}
+              onChange={(e) => handleCepChange(e.target.value)}
               erro={erros.cep}
               placeholder="00000-000"
               maxLength={9}

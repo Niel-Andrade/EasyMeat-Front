@@ -18,18 +18,22 @@ import Loading from '../../components/Loading/Loading.jsx';
 import ErrorState from '../../components/ErrorState/ErrorState.jsx';
 import EmptyState from '../../components/EmptyState/EmptyState.jsx';
 import Button from '../../components/Button/Button.jsx';
+import { useAuth } from '../../hooks/useAuth.js';
 import './DetalhesAnuncio.css';
 
 export default function DetalhesAnuncio() {
   const { id } = useParams();
+  const { usuario } = useAuth();
   const [anuncio, setAnuncio] = useState(null);
   const [loading, setLoading] = useState(true);
   const [erro, setErro] = useState(null);
   const [imagemAtiva, setImagemAtiva] = useState(0);
+  const [imagemQuebrada, setImagemQuebrada] = useState(false);
 
   useEffect(() => {
     let cancelado = false;
     setImagemAtiva(0);
+    setImagemQuebrada(false);
     async function carregar() {
       setLoading(true);
       setErro(null);
@@ -60,7 +64,8 @@ export default function DetalhesAnuncio() {
     return (
       <main className="detalhes-page">
         <div className="container">
-          <ErrorState titulo="Anúncio não encontrado" mensagem={erro} onRetry={() => window.location.reload()} />
+          <Link to="/anuncios" className="detalhes-page__voltar">← Voltar para produtos</Link>
+          <ErrorState titulo="Não foi possível carregar o anúncio" mensagem={erro} onRetry={() => window.location.reload()} />
         </div>
       </main>
     );
@@ -107,7 +112,10 @@ export default function DetalhesAnuncio() {
   const contatoTelefone = podeContatar ? linkTelefone(vendedor?.telefone) : null;
 
   const listaImagens = imagens?.length ? imagens : (imagem ? [imagem] : []);
-  const categoriaLabel = CATEGORIAS.find((c) => c.value === categoria)?.label || categoria;
+  const categoriaLabel = CATEGORIAS.find((c) => c.value === categoria)?.label || 'Categoria não informada';
+  const ehDono = Boolean(usuario && vendedor && String(usuario.id) === String(vendedor.id));
+  const precoValido = Number(preco) > 0;
+  const localizacao = [cidade, estado].filter(Boolean).join(', ');
   const imagemExibida = listaImagens[imagemAtiva];
 
   return (
@@ -121,8 +129,8 @@ export default function DetalhesAnuncio() {
           {/* ============ GALERIA ============ */}
           <div className="detalhes-page__galeria">
             <div className="detalhes-page__imagem-principal">
-              {imagemExibida ? (
-                <img src={imagemExibida} alt={titulo} />
+              {imagemExibida && !imagemQuebrada ? (
+                <img src={imagemExibida} alt={titulo} onError={() => setImagemQuebrada(true)} />
               ) : (
                 <div className="detalhes-page__sem-imagem">
                   <span aria-hidden="true">🥩</span>
@@ -132,6 +140,13 @@ export default function DetalhesAnuncio() {
               {destaque && (
                 <span className="detalhes-page__selo-premium">⭐ Destaque Premium</span>
               )}
+              {listaImagens.length > 1 && (
+                <>
+                  <button type="button" className="detalhes-page__foto-btn detalhes-page__foto-btn--anterior" aria-label="Foto anterior" onClick={() => { setImagemQuebrada(false); setImagemAtiva((i) => (i - 1 + listaImagens.length) % listaImagens.length); }}>‹</button>
+                  <button type="button" className="detalhes-page__foto-btn detalhes-page__foto-btn--proxima" aria-label="Próxima foto" onClick={() => { setImagemQuebrada(false); setImagemAtiva((i) => (i + 1) % listaImagens.length); }}>›</button>
+                  <span className="detalhes-page__foto-contador">{imagemAtiva + 1} de {listaImagens.length}</span>
+                </>
+              )}
             </div>
 
             {listaImagens.length > 1 && (
@@ -140,7 +155,7 @@ export default function DetalhesAnuncio() {
                   <button
                     key={idx}
                     className={`detalhes-page__miniatura ${idx === imagemAtiva ? 'detalhes-page__miniatura--ativa' : ''}`}
-                    onClick={() => setImagemAtiva(idx)}
+                    onClick={() => { setImagemQuebrada(false); setImagemAtiva(idx); }}
                     aria-label={`Ver imagem ${idx + 1}`}
                   >
                     <img src={img} alt="" />
@@ -157,8 +172,8 @@ export default function DetalhesAnuncio() {
 
             <div className="detalhes-page__preco-wrapper">
               <div className="detalhes-page__preco">
-                {formatarMoeda(preco)}
-                {unidadeSigla && <span className="detalhes-page__unidade">/{unidadeSigla}</span>}
+                {precoValido ? formatarMoeda(preco) : 'Preço a combinar'}
+                {precoValido && unidadeSigla && <span className="detalhes-page__unidade">/{unidadeSigla}</span>}
               </div>
               {quantidadeTexto && (
                 <div className="detalhes-page__quantidade">
@@ -167,7 +182,7 @@ export default function DetalhesAnuncio() {
               )}
               <div className="detalhes-page__meta">
                 {visualizacoes != null && (
-                  <span>👁 {visualizacoes} visualizações</span>
+                  <span>👁 {visualizacoes} {Number(visualizacoes) === 1 ? 'visualização' : 'visualizações'}</span>
                 )}
                 {criadoEm && <span>📅 {dataRelativa(criadoEm)}</span>}
               </div>
@@ -178,10 +193,12 @@ export default function DetalhesAnuncio() {
               <p>{descricao || 'Sem descrição fornecida.'}</p>
             </div>
 
-            <div className="detalhes-page__localizacao-info">
-              <span aria-hidden="true">📍</span>
-              <strong>Localização:</strong> {cidade}{estado && `, ${estado}`}
-            </div>
+            {localizacao && (
+              <div className="detalhes-page__localizacao-info">
+                <span aria-hidden="true">📍</span>
+                <strong>Localização:</strong> {localizacao}
+              </div>
+            )}
 
             {!anuncioAtivo && (
               <div className={`detalhes-page__status detalhes-page__status--${String(status).toLowerCase()}`}>
@@ -189,7 +206,15 @@ export default function DetalhesAnuncio() {
               </div>
             )}
 
-            {!podeContatar ? (
+            {ehDono ? (
+              <div className="detalhes-page__dono">
+                <p>Este anúncio é seu.</p>
+                <div className="detalhes-page__dono-acoes">
+                  <Link to={`/editar-anuncio/${id}`} className="btn btn--primary btn--lg">Editar anúncio</Link>
+                  <Link to="/meus-anuncios" className="btn btn--ghost btn--lg">Meus anúncios</Link>
+                </div>
+              </div>
+            ) : !podeContatar ? (
               <Button variant="primary" size="lg" fullWidth disabled>
                 {status === 'PAUSADO' ? 'Anúncio pausado' : 'Anúncio indisponível'}
               </Button>

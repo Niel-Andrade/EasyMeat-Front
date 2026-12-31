@@ -28,9 +28,14 @@ export default function NotFound() {
         <p style={{ color: 'var(--color-text-muted)' }}>
           A página que você procura não existe ou foi removida.
         </p>
-        <Link to="/" className="btn btn--primary btn--md">
-          Voltar ao início
-        </Link>
+        <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', justifyContent: 'center' }}>
+          <Link to="/" className="btn btn--primary btn--md">
+            Voltar ao início
+          </Link>
+          <Link to="/anuncios" className="btn btn--ghost btn--md">
+            Ver produtos
+          </Link>
+        </div>
       </div>
     </main>
   );

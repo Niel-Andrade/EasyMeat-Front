@@ -2,7 +2,7 @@
 // EASY MEAT — Input (campo de texto padrão)
 // ==========================================================
 
-import { useId } from 'react';
+import { useId, useState } from 'react';
 import './Input.css';
 
 /**
@@ -17,6 +17,8 @@ export default function Input({
   ...rest
 }) {
   const id = useId();
+  const [mostrarSenha, setMostrarSenha] = useState(false);
+  const ehSenha = rest.type === 'password';
 
   return (
     <div className={`input-group ${erro ? 'input-group--erro' : ''} ${className}`}>
@@ -26,13 +28,26 @@ export default function Input({
           {obrigatorio && <span className="input-group__required">*</span>}
         </label>
       )}
-      <input
-        id={id}
-        className="input-group__input"
-        aria-invalid={Boolean(erro)}
-        aria-describedby={erro ? `${id}-erro` : undefined}
-        {...rest}
-      />
+      <div className="input-group__campo">
+        <input
+          id={id}
+          className="input-group__input"
+          aria-invalid={Boolean(erro)}
+          aria-describedby={erro ? `${id}-erro` : undefined}
+          {...rest}
+          type={ehSenha && mostrarSenha ? 'text' : rest.type}
+        />
+        {ehSenha && (
+          <button
+            type="button"
+            className="input-group__mostrar-senha"
+            onClick={() => setMostrarSenha((v) => !v)}
+            aria-label={mostrarSenha ? 'Ocultar senha' : 'Mostrar senha'}
+          >
+            {mostrarSenha ? 'Ocultar' : 'Mostrar'}
+          </button>
+        )}
+      </div>
       {dica && !erro && (
         <span className="input-group__dica">{dica}</span>
       )}
