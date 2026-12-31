@@ -203,7 +203,7 @@ export default function AdminBanners() {
           <ErrorState mensagem={erro} onRetry={carregar} />
         ) : banners.length === 0 ? (
           <EmptyState
-            icone="📢"
+            icone={null}
             titulo="Nenhum banner cadastrado"
             mensagem="Crie o primeiro banner para exibição na página inicial."
             acao={<Button variant="primary" onClick={abrirModalCriar}>Criar primeiro banner</Button>}

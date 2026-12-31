@@ -39,12 +39,17 @@ export default function ProductCard({ anuncio }) {
   const unidadeSigla = siglaUnidade(unidade);
   const statusLabel = status && status !== 'ATIVO' ? STATUS_ANUNCIO[status]?.label : null;
   const precoValido = Number(preco) > 0;
+  // Nível do destaque: a API hoje só manda destaque sim/não.
+  // Se um dia vier o plano, o card já sabe diferenciar.
+  const nivel = anuncio.nivelDestaque || vendedor?.plano;
+  const ehPremium = destaque && nivel !== 'basico';
+  const ehBasico = destaque && nivel === 'basico';
   const quantidadeValida = Number(quantidade) > 0;
 
   return (
     <Link
       to={`/anuncio/${id}`}
-      className={`produto-card ${destaque ? 'produto-card--premium' : ''}`}
+      className={`produto-card ${ehPremium ? 'produto-card--premium' : ''} ${ehBasico ? 'produto-card--destaque-basico' : ''}`}
     >
       <div className="produto-card__imagem-wrapper">
         {imagemPrincipal && !imagemQuebrou ? (
@@ -57,13 +62,23 @@ export default function ProductCard({ anuncio }) {
           />
         ) : (
           <div className="produto-card__sem-imagem" aria-label="Sem imagem">
-            <span aria-hidden="true">🥩</span>
+            <img src="/logo.svg" alt="" aria-hidden="true" />
           </div>
         )}
 
-        {destaque && (
-          <span className="produto-card__selo produto-card__selo--premium">
+        {ehPremium && (
+          <span className="produto-card__selo-premium">
             Destaque Premium
+          </span>
+        )}
+        {ehBasico && (
+          <span className="produto-card__selo produto-card__selo--basico">
+            Destaque
+          </span>
+        )}
+        {(cidade || estado) && (
+          <span className="produto-card__cidade">
+            {[cidade, estado].filter(Boolean).join(', ')}
           </span>
         )}
 
@@ -92,16 +107,12 @@ export default function ProductCard({ anuncio }) {
           </div>
         )}
 
-        {(cidade || estado) && (
-          <div className="produto-card__localizacao">
-            <span aria-hidden="true">📍</span>
-            {[cidade, estado].filter(Boolean).join(', ')}
-          </div>
-        )}
-
         {vendedor?.nome && (
           <div className="produto-card__vendedor">
-            Vendido por <strong>{vendedor.nome}</strong>
+            <span className="produto-card__vendedor-inicial" aria-hidden="true">
+              {vendedor.nome.trim().charAt(0).toUpperCase()}
+            </span>
+            <span>Vendido por <strong>{vendedor.nome}</strong></span>
           </div>
         )}
       </div>

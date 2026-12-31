@@ -20,6 +20,7 @@ import ErrorState from '../../components/ErrorState/ErrorState.jsx';
 import EmptyState from '../../components/EmptyState/EmptyState.jsx';
 import { useAuth } from '../../hooks/useAuth.js';
 import { CATEGORIAS } from '../../utils/constants.js';
+import Logo from '../../components/Logo/Logo.jsx';
 import './Home.css';
 
 export default function Home() {
@@ -130,21 +131,12 @@ export default function Home() {
           </div>
 
           <div className="home__hero-visual" aria-hidden="true">
-            <div className="home__hero-card home__hero-card--1">
-              <span>🥩</span>
-              <strong>Bovina</strong>
-              <em>Cortes para o dia a dia</em>
+            <div className="home__hero-selo">
+              <Logo variant="icon" size="lg" />
             </div>
-            <div className="home__hero-card home__hero-card--2">
-              <span>🐔</span>
-              <strong>Frango</strong>
-              <em>Da nossa região</em>
-            </div>
-            <div className="home__hero-card home__hero-card--3">
-              <span>⭐</span>
-              <strong>Destaque</strong>
-              <em>Mais visibilidade</em>
-            </div>
+            <p className="home__hero-visual-texto">
+              Carne da região, direto de quem vende para quem compra.
+            </p>
           </div>
         </div>
       </section>
@@ -195,10 +187,7 @@ export default function Home() {
                 className="home__categoria-card"
               >
                 <span className="home__categoria-icone" aria-hidden="true">
-                  {c.value === 'BOVINA' && '🥩'}
-                  {c.value === 'SUINA' && '🥓'}
-                  {c.value === 'FRANGO' && '🍗'}
-                  {c.value === 'OUTROS' && '📦'}
+                  {c.label.charAt(0)}
                 </span>
                 <strong>{c.label}</strong>
               </Link>

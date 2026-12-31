@@ -17,6 +17,7 @@ import { formatarCPF, formatarCEP, formatarTelefone } from '../../utils/formatte
 import { consultarCEP } from '../../services/cepService.js';
 import { ESTADOS_BR } from '../../utils/constants.js';
 import Input from '../../components/Input/Input.jsx';
+import AuthLado from '../../components/AuthLado/AuthLado.jsx';
 import Select from '../../components/Select/Select.jsx';
 import Button from '../../components/Button/Button.jsx';
 import Logo from '../../components/Logo/Logo.jsx';
@@ -108,6 +109,7 @@ export default function Cadastro() {
 
   return (
     <main className="auth-page">
+      <AuthLado />
       <div className="auth-page__container">
         <div className="auth-page__cabecalho">
           {/* 3.1 — Logo minimalista */}
@@ -127,7 +129,7 @@ export default function Cadastro() {
             className={`auth-page__tipo ${valores.tipoUsuario === 'COMPRADOR' ? 'auth-page__tipo--active' : ''}`}
             onClick={() => setCampo('tipoUsuario', 'COMPRADOR')}
           >
-            <span className="auth-page__tipo-icone" aria-hidden="true">🔍</span>
+            <span className="auth-page__tipo-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg></span>
             <strong>Quero comprar</strong>
             <small>Pesquisar e contatar fornecedores</small>
           </button>
@@ -136,7 +138,7 @@ export default function Cadastro() {
             className={`auth-page__tipo ${valores.tipoUsuario === 'VENDEDOR' ? 'auth-page__tipo--active' : ''}`}
             onClick={() => setCampo('tipoUsuario', 'VENDEDOR')}
           >
-            <span className="auth-page__tipo-icone" aria-hidden="true">📦</span>
+            <span className="auth-page__tipo-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 7h16l-1.5 4h-13L4 7Z" /><path d="M5.5 11v9h13v-9M9.5 20v-5h5v5" /></svg></span>
             <strong>Quero vender</strong>
             <small>Anunciar e vender meus produtos</small>
           </button>
@@ -211,7 +213,7 @@ export default function Cadastro() {
               value={valores.senha}
               onChange={(e) => handleChange('senha', e.target.value)}
               erro={erros.senha}
-              placeholder="Mínimo 6 caracteres"
+              placeholder="6+ caracteres"
               obrigatorio
               autoComplete="new-password"
             />

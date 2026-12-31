@@ -18,8 +18,36 @@ import Loading from '../../components/Loading/Loading.jsx';
 import ErrorState from '../../components/ErrorState/ErrorState.jsx';
 import EmptyState from '../../components/EmptyState/EmptyState.jsx';
 import Button from '../../components/Button/Button.jsx';
+import Logo from '../../components/Logo/Logo.jsx';
 import { useAuth } from '../../hooks/useAuth.js';
 import './DetalhesAnuncio.css';
+
+function Icone({ children }) {
+  return (
+    <svg className="detalhes-page__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {children}
+    </svg>
+  );
+}
+
+const IconeOlho = () => (
+  <Icone><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" /><circle cx="12" cy="12" r="3" /></Icone>
+);
+const IconeCalendario = () => (
+  <Icone><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M8 3v4M16 3v4M3 10h18" /></Icone>
+);
+const IconeLocal = () => (
+  <Icone><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z" /><circle cx="12" cy="10" r="2.5" /></Icone>
+);
+const IconeTelefone = () => (
+  <Icone><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" /></Icone>
+);
+const IconeWhatsApp = () => (
+  <svg className="detalhes-page__whatsapp-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z" />
+    <path d="M9 8.5c.3 2.8 3.7 6.2 6.5 6.5l1-2-2.8-1.2-1 .8a8.6 8.6 0 0 1-2.3-2.3l.8-1L10 6.5 9 8.5Z" fill="currentColor" stroke="none" />
+  </svg>
+);
 
 export default function DetalhesAnuncio() {
   const { id } = useParams();
@@ -135,7 +163,7 @@ export default function DetalhesAnuncio() {
                 <img src={imagemExibida} alt={titulo} onError={() => setImagemQuebrada(true)} />
               ) : (
                 <div className="detalhes-page__sem-imagem">
-                  <span aria-hidden="true">🥩</span>
+                  <Logo variant="icon" size="lg" />
                   <span>Sem imagem disponível</span>
                 </div>
               )}
@@ -184,9 +212,9 @@ export default function DetalhesAnuncio() {
               )}
               <div className="detalhes-page__meta">
                 {visualizacoes != null && (
-                  <span>👁 {visualizacoes} {Number(visualizacoes) === 1 ? 'visualização' : 'visualizações'}</span>
+                  <span><IconeOlho /> {visualizacoes} {Number(visualizacoes) === 1 ? 'visualização' : 'visualizações'}</span>
                 )}
-                {criadoEm && <span>📅 {dataRelativa(criadoEm)}</span>}
+                {criadoEm && <span><IconeCalendario /> {dataRelativa(criadoEm)}</span>}
               </div>
             </div>
 
@@ -197,7 +225,7 @@ export default function DetalhesAnuncio() {
 
             {localizacao && (
               <div className="detalhes-page__localizacao-info">
-                <span aria-hidden="true">📍</span>
+                <IconeLocal />
                 <strong>Localização:</strong> {localizacao}
               </div>
             )}
@@ -225,11 +253,12 @@ export default function DetalhesAnuncio() {
                 href={contatoWhatsApp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn--primary btn--lg btn--full"
+                className="btn btn--lg btn--full detalhes-page__whatsapp"
               >
+                <IconeWhatsApp />
                 {anuncioVendido
-                  ? '💬 Perguntar quando volta no WhatsApp'
-                  : '💬 Conversar no WhatsApp'}
+                  ? 'Perguntar quando volta no WhatsApp'
+                  : 'Conversar no WhatsApp'}
               </a>
             ) : (
               <Button variant="primary" size="lg" fullWidth disabled>
@@ -261,14 +290,14 @@ export default function DetalhesAnuncio() {
                         className="detalhes-page__vendedor-telefone"
                         aria-label={`Ligar para ${vendedor.nome}`}
                       >
-                        📞 {formatarTelefone(vendedor.telefone)}
+                        <IconeTelefone /> {formatarTelefone(vendedor.telefone)}
                       </a>
                     ) : (
                       <span>{formatarTelefone(vendedor.telefone)}</span>
                     ))}
                     {vendedor.cidade && (
                       <span className="detalhes-page__vendedor-localizacao">
-                        📍 {vendedor.cidade}{vendedor.estado && `, ${vendedor.estado}`}
+                        <IconeLocal /> {vendedor.cidade}{vendedor.estado && `, ${vendedor.estado}`}
                       </span>
                     )}
                   </div>

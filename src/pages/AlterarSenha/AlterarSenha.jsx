@@ -8,6 +8,8 @@ import * as usuarioService from '../../services/usuarioService.js';
 import { validarAlteracaoSenha } from '../../utils/validators.js';
 import Input from '../../components/Input/Input.jsx';
 import Button from '../../components/Button/Button.jsx';
+import Logo from '../../components/Logo/Logo.jsx';
+import AuthLado from '../../components/AuthLado/AuthLado.jsx';
 import './../Login/Login.css';
 
 export default function AlterarSenha() {
@@ -43,11 +45,11 @@ export default function AlterarSenha() {
 
   return (
     <main className="auth-page">
+      <AuthLado />
       <div className="auth-page__container">
         <div className="auth-page__cabecalho">
           <Link to="/" className="auth-page__logo">
-            <span aria-hidden="true">🐂</span>
-            <span>Easy<strong>Meat</strong></span>
+<Logo size="md" />
           </Link>
           <h1 className="auth-page__titulo">Alterar senha</h1>
           <p className="auth-page__subtitulo">Defina uma nova senha para sua conta.</p>
@@ -64,7 +66,7 @@ export default function AlterarSenha() {
             }}
             role="status"
           >
-            ✅ Senha alterada com sucesso!
+            Senha alterada com sucesso!
           </div>
         )}
 

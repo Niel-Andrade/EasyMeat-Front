@@ -14,13 +14,14 @@ export default function PlanoCard({ plano, onSelecionar, selecionado = false, lo
     <div
       className={[
         'plano-card',
+        `plano-card--${id}`,
         destaque && 'plano-card--destaque',
         premium && 'plano-card--premium',
         selecionado && 'plano-card--selecionado',
       ].filter(Boolean).join(' ')}
     >
       {destaque && <span className="plano-card__selo">Mais escolhido</span>}
-      {premium && <span className="plano-card__selo plano-card__selo--premium">Premium</span>}
+      {premium && <span className="plano-card__selo plano-card__selo--premium">Destaque Premium</span>}
 
       <h3 className="plano-card__nome">{nome}</h3>
       <p className="plano-card__descricao">{descricao}</p>

@@ -10,6 +10,7 @@ import { useAuth } from '../../hooks/useAuth.js';
 import Input from '../../components/Input/Input.jsx';
 import Button from '../../components/Button/Button.jsx';
 import Logo from '../../components/Logo/Logo.jsx';
+import AuthLado from '../../components/AuthLado/AuthLado.jsx';
 import { isValidEmail } from '../../utils/validators.js';
 import './Login.css';
 
@@ -61,6 +62,7 @@ export default function Login() {
 
   return (
     <main className="auth-page">
+      <AuthLado />
       <div className="auth-page__container">
         <div className="auth-page__cabecalho">
           {/* 4.1 — Logo minimalista */}

@@ -7,6 +7,8 @@ import { Link } from 'react-router-dom';
 import * as authService from '../../services/authService.js';
 import Input from '../../components/Input/Input.jsx';
 import Button from '../../components/Button/Button.jsx';
+import Logo from '../../components/Logo/Logo.jsx';
+import AuthLado from '../../components/AuthLado/AuthLado.jsx';
 import { isValidEmail } from '../../utils/validators.js';
 import './../Login/Login.css';
 
@@ -39,11 +41,11 @@ export default function RecuperarSenha() {
 
   return (
     <main className="auth-page">
+      <AuthLado />
       <div className="auth-page__container">
         <div className="auth-page__cabecalho">
           <Link to="/" className="auth-page__logo">
-            <span aria-hidden="true">🐂</span>
-            <span>Easy<strong>Meat</strong></span>
+<Logo size="md" />
           </Link>
           <h1 className="auth-page__titulo">Recuperar senha</h1>
           <p className="auth-page__subtitulo">

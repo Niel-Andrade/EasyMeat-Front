@@ -7,7 +7,7 @@
 .doc-page__cabecalho {
   padding: 40px 16px 24px;
   text-align: center;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--color-divider);
   display: flex;
   flex-direction: column;
   align-items: center;

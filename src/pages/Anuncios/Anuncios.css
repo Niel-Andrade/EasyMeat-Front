@@ -118,17 +118,16 @@
   .anuncios-page__grid .produto-card__titulo {
     font-size: var(--font-size-sm);
   }
-  .anuncios-page__grid .produto-card__preco {
-    font-size: var(--font-size-lg);
-  }
-  .anuncios-page__grid .produto-card__selo--premium {
+  .anuncios-page__grid .produto-card__selo-premium {
+    width: 52px;
+    height: 52px;
     top: 6px;
-    left: 6px;
-    padding: 4px 8px;
-    font-size: 0.65rem;
+    right: 6px;
+    padding: 5px;
+    font-size: 0.5rem;
   }
-  .anuncios-page__grid .produto-card__sem-imagem {
-    font-size: 2.5rem;
+  .anuncios-page__grid .produto-card__preco {
+    font-size: 1.25rem;
   }
   /* Banner do anunciante ocupa a largura toda da listagem */
   .anuncios-page__grid .anuncios-page__ad-slot {

@@ -4,15 +4,15 @@
    ========================================================== */
 
 .footer {
-  background: #1a1a1a;
-  color: #ccc;
+  background: var(--color-brown-dark);
+  color: #E8DCCB;
   border-top: 3px solid var(--color-accent, #D4A017);
   /* 2.1 Espaçamento superior adequado */
-  padding-top: 56px;
+  padding-top: 46px;
   margin-top: 64px;
 }
 
-.footer__container {
+.footer .footer__container {
   display: grid;
   gap: 32px;
   grid-template-columns: 1.4fr 1fr 1fr 1fr;
@@ -20,6 +20,7 @@
 }
 
 .footer__coluna h4 {
+  font-family: var(--font-display);
   color: #fff;
   font-size: 0.95rem;
   letter-spacing: 0.04em;
@@ -38,7 +39,7 @@
 }
 
 .footer__descricao {
-  color: #aaa;
+  color: #C9B8A3;
   max-width: 300px;
   font-size: 0.92rem;
   line-height: 1.6;
@@ -56,7 +57,7 @@
 
 .footer__links a,
 .footer__links button {
-  color: #ccc;
+  color: #E8DCCB;
   text-decoration: none;
   font-size: 0.92rem;
   background: none;
@@ -71,27 +72,28 @@
 }
 
 .footer__base {
-  border-top: 1px solid #333;
+  border-top: 1px solid rgba(212, 160, 23, 0.25);
   padding: 18px 0;
-  background: #0f0f0f;
+  background: #211006;
 }
 .footer__base p {
   margin: 0;
   text-align: center;
-  color: #888;
+  color: #B49F88;
   font-size: 0.85rem;
 }
 
 @media (max-width: 900px) {
-  .footer__container {
+  .footer .footer__container {
     grid-template-columns: 1fr 1fr;
     gap: 28px;
   }
 }
 
 @media (max-width: 600px) {
-  .footer__container {
+  .footer .footer__container {
     grid-template-columns: 1fr;
     gap: 24px;
+    padding-bottom: 28px;
   }
 }
