@@ -1,7 +1,4 @@
-/* ==========================================================
-   EASY MEAT — ProductCard
-   - 6.2 Destaque premium com borda dourada e selo proeminente
-   ========================================================== */
+/* Card de produto: foto grande, preço de etiqueta e selo por plano */
 
 .produto-card {
   display: flex;
@@ -12,25 +9,32 @@
   overflow: hidden;
   text-decoration: none;
   color: inherit;
-  transition: border-color var(--transition-fast);
-  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
   position: relative;
 }
 
 .produto-card:hover {
-  border-color: var(--color-primary);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
 }
 
-/* 6.2 — destaque com borda dourada + brilho */
+/* Destaque básico: só um toque dourado na borda */
+.produto-card--destaque-basico {
+  box-shadow: inset 0 0 0 2px var(--color-accent), var(--shadow-sm);
+}
+
+/* Destaque premium: fundo bege dourado, visível de relance na grade */
 .produto-card--premium {
-  border-color: var(--color-accent, #D4A017);
+  background-color: #FBF3DF;
+  box-shadow: inset 0 0 0 2px var(--color-accent), var(--shadow-md);
 }
 
 .produto-card__imagem-wrapper {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 10;
-  background-color: #f1f1f1;
+  aspect-ratio: 4 / 3;
+  background-color: var(--color-surface-alt);
   overflow: hidden;
 }
 
@@ -38,11 +42,11 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform var(--transition-fast);
+  transition: transform var(--transition-base);
 }
 
 .produto-card:hover .produto-card__imagem {
-  transform: scale(1.04);
+  transform: scale(1.05);
 }
 
 .produto-card__sem-imagem {
@@ -51,9 +55,38 @@
   justify-content: center;
   width: 100%;
   height: 100%;
-  font-size: 4rem;
-  color: var(--color-text-muted);
-  opacity: 0.6;
+  background-color: var(--color-surface-alt);
+}
+
+.produto-card__sem-imagem img {
+  width: 38%;
+  max-width: 120px;
+  opacity: 0.35;
+}
+
+/* Selo circular dourado do premium, no motivo do logo */
+.produto-card__selo-premium {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 68px;
+  height: 68px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px;
+  background: radial-gradient(circle at 35% 30%, #F2C94C, var(--color-accent) 70%);
+  border: 2px solid #FFF3D6;
+  color: var(--color-brown-dark);
+  font-size: 0.62rem;
+  font-weight: var(--font-weight-extrabold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
+  box-shadow: var(--shadow-md);
+  transform: rotate(6deg);
 }
 
 .produto-card__selo {
@@ -68,16 +101,14 @@
   letter-spacing: 0.05em;
   background-color: var(--color-primary);
   color: #fff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--shadow-sm);
 }
 
-/* 6.2 — selo destaque mais visível */
-.produto-card__selo--premium {
-  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-dark));
-  border: 2px solid #FFF3D6;
-  color: var(--color-text);
-  padding: 6px 12px;
-  font-size: 0.78rem;
+/* Selo discreto do destaque básico */
+.produto-card__selo--basico {
+  background-color: var(--color-surface);
+  color: var(--color-accent-dark);
+  border: 1.5px solid var(--color-accent);
 }
 
 .produto-card__selo--status {
@@ -85,9 +116,23 @@
   bottom: 10px;
   left: 10px;
 }
-.produto-card__selo--pausado { background-color: #f0a020; color: var(--color-text); }
-.produto-card__selo--vendido { background-color: #2e6b3e; }
-.produto-card__selo--excluido { background-color: #6b7280; }
+.produto-card__selo--pausado { background-color: #F0A020; color: var(--color-text); }
+.produto-card__selo--vendido { background-color: #2E6B3E; }
+.produto-card__selo--excluido { background-color: #6B7280; }
+
+/* Etiqueta de cidade sobre a foto */
+.produto-card__cidade {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  background-color: rgba(255, 252, 246, 0.92);
+  color: var(--color-primary-dark);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  box-shadow: var(--shadow-sm);
+}
 
 .produto-card__corpo {
   padding: var(--space-4);
@@ -99,14 +144,14 @@
 
 .produto-card__categoria {
   font-size: var(--font-size-xs);
-  color: var(--color-text-muted);
+  color: var(--color-accent-dark);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.08em;
+  font-weight: var(--font-weight-bold);
 }
 
 .produto-card__titulo {
-  font-size: var(--font-size-base);
+  font-size: var(--font-size-lg);
   font-weight: var(--font-weight-bold);
   color: var(--color-text);
   margin: 0;
@@ -119,14 +164,18 @@
   overflow-wrap: anywhere;
 }
 
+/* Preço grande, tipo etiqueta de açougue */
 .produto-card__preco {
-  font-size: var(--font-size-xl);
+  font-family: var(--font-display);
+  font-size: 1.65rem;
   font-weight: var(--font-weight-extrabold);
   color: var(--color-primary);
-  margin-top: 4px;
+  margin-top: 2px;
+  line-height: 1.1;
 }
 
 .produto-card__unidade {
+  font-family: var(--font-family);
   font-size: var(--font-size-sm);
   color: var(--color-text-muted);
   font-weight: var(--font-weight-medium);
@@ -139,21 +188,31 @@
   font-weight: var(--font-weight-medium);
 }
 
-.produto-card__localizacao {
-  font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
+.produto-card__vendedor {
   display: flex;
   align-items: center;
-  gap: 4px;
-}
-
-.produto-card__vendedor {
+  gap: var(--space-2);
   font-size: var(--font-size-xs);
   color: var(--color-text-muted);
   margin-top: auto;
   overflow-wrap: anywhere;
-  padding-top: 6px;
+  padding-top: var(--space-3);
   border-top: 1px solid var(--color-divider);
+}
+
+.produto-card__vendedor-inicial {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-surface-alt);
+  border: 1.5px solid var(--color-accent);
+  color: var(--color-accent-dark);
+  font-weight: var(--font-weight-extrabold);
+  font-size: var(--font-size-xs);
 }
 
 .produto-card__vendedor strong {
