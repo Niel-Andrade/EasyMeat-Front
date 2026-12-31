@@ -11,21 +11,14 @@ export default function Logo({ variant = 'full', size = 'md', color = 'primary' 
       >
         <circle cx="24" cy="24" r="21" fill="none" stroke="#D4A017" strokeWidth="3.5" />
         <path
-          d="M31 11c6 2 9 8 7 14-2 7-10 11-17 9-6-2-9-8-7-14 2-7 10-11 17-9z"
-          fill="currentColor"
-        />
-        <path
-          d="M17 29c-2-5 1-11 7-13"
-          stroke="#ffffff"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-          fill="none"
+          d="M32 9c7 2 11 9 8 16-3 8-12 12-20 10-7-2-10-9-8-16 2-8 12-12 20-10z"
+          fill="#A31621"
         />
         <g stroke="#ffffff" strokeWidth="3" strokeLinecap="round">
-          <path d="M21 27l7-6" />
+          <path d="M20 28l9-9" />
         </g>
-        <circle cx="20" cy="28" r="2.6" fill="#ffffff" />
-        <circle cx="29" cy="20" r="2.6" fill="#ffffff" />
+        <circle cx="19" cy="29" r="3" fill="#ffffff" />
+        <circle cx="30" cy="18" r="3" fill="#ffffff" />
       </svg>
 
       {variant !== 'icon' && (
