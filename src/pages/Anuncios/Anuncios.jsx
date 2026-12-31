@@ -40,6 +40,8 @@ export default function Anuncios() {
   const [loading, setLoading] = useState(true);
   const [erro, setErro] = useState(null);
   const [carregandoMais, setCarregandoMais] = useState(false);
+  const [erroMais, setErroMais] = useState(null);
+  const [filtrosAbertos, setFiltrosAbertos] = useState(false);
   const [banners, setBanners] = useState([]);
 
   // filtrosUsados permite carregar já com os filtros novos, sem esperar
@@ -48,6 +50,7 @@ export default function Anuncios() {
     if (paginaNova === 1) setLoading(true);
     else setCarregandoMais(true);
     setErro(null);
+    setErroMais(null);
     try {
       // Só envia o filtro de destaque quando ele está marcado.
       // Enviar destaque=false faria a API devolver só os anúncios normais,
@@ -89,7 +92,11 @@ export default function Anuncios() {
       });
       setSearchParams(params, { replace: true });
     } catch (e) {
-      setErro(e.message || 'Erro ao carregar anúncios.');
+      if (acumular) {
+        setErroMais(e.message || 'Não foi possível carregar mais anúncios.');
+      } else {
+        setErro(e.message || 'Erro ao carregar anúncios.');
+      }
     } finally {
       setLoading(false);
       setCarregandoMais(false);
@@ -122,7 +129,7 @@ export default function Anuncios() {
   }, [searchParams]);
 
   const handleFiltro = (campo, valor) => setFiltros((f) => ({ ...f, [campo]: valor }));
-  const aplicarFiltros = (e) => { e?.preventDefault?.(); carregar(1, false); };
+  const aplicarFiltros = (e) => { e?.preventDefault?.(); setFiltrosAbertos(false); carregar(1, false); };
   const limparFiltros = () => {
     const vazio = {
       busca: '', categoria: '', cidade: '', estado: '',
@@ -139,6 +146,10 @@ export default function Anuncios() {
   };
 
   const temMais = anuncios.length < total;
+  const temFiltro = Boolean(
+    filtros.busca || filtros.categoria || filtros.cidade || filtros.estado
+    || filtros.precoMin || filtros.precoMax || filtros.destaque
+  );
 
   // 6.2 — Intercala destaques entre os produtos normais:
   // o primeiro da lista é um destaque e, depois, a cada 3 normais
@@ -197,12 +208,21 @@ export default function Anuncios() {
       <div className="container">
         <header className="anuncios-page__cabecalho">
           <h1>Produtos disponíveis</h1>
-          <p>Encontre fornecedores de carne em todo o Brasil.</p>
+          <p>Carne de vendedores das cidades vizinhas, com contato direto pelo WhatsApp.</p>
         </header>
 
         <div className="anuncios-page__layout">
           {/* ============ FILTROS LATERAIS ============ */}
-          <aside className="anuncios-page__filtros">
+          <aside className={`anuncios-page__filtros${filtrosAbertos ? ' anuncios-page__filtros--aberto' : ''}`}>
+            <button
+              type="button"
+              className="anuncios-page__filtros-botao"
+              onClick={() => setFiltrosAbertos(!filtrosAbertos)}
+              aria-expanded={filtrosAbertos}
+            >
+              <span>Filtros{temFiltro ? ' ativos' : ''}</span>
+              <span aria-hidden="true">{filtrosAbertos ? '−' : '+'}</span>
+            </button>
             <form onSubmit={aplicarFiltros}>
               <h2 className="anuncios-page__filtros-titulo">Filtros</h2>
 
@@ -278,7 +298,9 @@ export default function Anuncios() {
           <section className="anuncios-page__lista">
             <div className="anuncios-page__lista-cabecalho">
               <span className="anuncios-page__total">
-                {loading ? 'Carregando...' : `${total} ${total === 1 ? 'anúncio' : 'anúncios'} encontrados`}
+                {loading
+                  ? 'Carregando...'
+                  : `Mostrando ${anuncios.length} de ${total} ${total === 1 ? 'anúncio' : 'anúncios'}`}
               </span>
               <Select
                 opcoes={ORDENACOES_ANUNCIO}
@@ -294,14 +316,16 @@ export default function Anuncios() {
               <ErrorState mensagem={erro} onRetry={() => carregar(1, false)} />
             ) : listaIntercalada.itens.length === 0 ? (
               <EmptyState
-                icone="🔎"
+                icone="🥩"
                 titulo="Nenhum anúncio encontrado"
-                mensagem="Tente ajustar os filtros ou usar outras palavras-chave na busca."
-                acao={
+                mensagem={temFiltro
+                  ? 'Tente ajustar os filtros ou usar outras palavras-chave na busca.'
+                  : 'Ainda não há produtos anunciados. Volte em breve para conferir as novidades.'}
+                acao={temFiltro ? (
                   <button className="btn btn--ghost btn--md" onClick={limparFiltros}>
                     Limpar filtros
                   </button>
-                }
+                ) : null}
               />
             ) : (
               <>
@@ -331,7 +355,13 @@ export default function Anuncios() {
                   </aside>
                 )}
 
-                {temMais && (
+                {erroMais && (
+                  <div className="anuncios-page__erro-mais" role="alert">
+                    {erroMais} Os anúncios já carregados continuam aqui.
+                  </div>
+                )}
+
+                {temMais ? (
                   <div className="anuncios-page__carregar-mais">
                     <button
                       className="btn btn--ghost btn--lg"
@@ -341,6 +371,8 @@ export default function Anuncios() {
                       {carregandoMais ? 'Carregando...' : 'Carregar mais anúncios'}
                     </button>
                   </div>
+                ) : anuncios.length > 0 && (
+                  <p className="anuncios-page__fim">Você já viu todos os anúncios.</p>
                 )}
               </>
             )}

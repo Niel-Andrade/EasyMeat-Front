@@ -13,7 +13,7 @@
   margin-bottom: var(--space-6);
 }
 .anuncios-page__cabecalho h1 {
-  font-size: var(--font-size-3xl);
+  font-size: var(--font-size-2xl);
   font-weight: var(--font-weight-extrabold);
   color: var(--color-text);
   margin: 0 0 var(--space-2);
@@ -34,9 +34,9 @@
 /* ============ FILTROS ============ */
 .anuncios-page__filtros {
   background-color: var(--color-surface);
-  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
   padding: var(--space-6);
-  box-shadow: var(--shadow-sm);
   position: sticky;
   top: var(--space-6);
 }
@@ -138,9 +138,9 @@
 /* 6.3 — Slot de ADS intercalado (card individual) */
 .anuncios-page__ad-slot {
   position: relative;
-  background: linear-gradient(180deg, #fff7e6 0%, #fff 100%);
-  border: 1px dashed #e0c989;
-  border-radius: var(--radius-xl);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
   padding: var(--space-3);
   display: flex;
   flex-direction: column;
@@ -160,8 +160,9 @@
 .anuncios-page__ads-extras {
   margin-top: var(--space-8);
   padding: var(--space-6);
-  background-color: #fff8ec;
-  border-radius: var(--radius-xl);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
 }
 .anuncios-page__ads-extras h3 {
   font-size: var(--font-size-base);
@@ -194,5 +195,59 @@
 
   .anuncios-page__filtros {
     position: static;
+  }
+}
+
+.anuncios-page__filtros-botao {
+  display: none;
+}
+
+.anuncios-page__erro-mais {
+  margin-top: var(--space-6);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  text-align: center;
+}
+
+.anuncios-page__fim {
+  margin-top: var(--space-8);
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+@media (max-width: 1024px) {
+  .anuncios-page__filtros {
+    padding: var(--space-4);
+  }
+
+  .anuncios-page__filtros-botao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: var(--space-2) 0;
+    background: none;
+    border: none;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text);
+    cursor: pointer;
+  }
+
+  .anuncios-page__filtros form {
+    display: none;
+    margin-top: var(--space-4);
+  }
+
+  .anuncios-page__filtros--aberto form {
+    display: flex;
+  }
+
+  .anuncios-page__filtros-titulo {
+    display: none;
   }
 }
