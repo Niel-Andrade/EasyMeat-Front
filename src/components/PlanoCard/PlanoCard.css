@@ -157,3 +157,73 @@
   color: var(--color-text);
   border-color: var(--color-surface);
 }
+
+/* Novo visual: gratuito claro, basico vermelho, premium marrom e dourado */
+.plano-card {
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-sm);
+}
+.plano-card--free {
+  background-color: var(--color-surface);
+  border-color: var(--color-border);
+}
+.plano-card--basico {
+  background-color: var(--color-surface-alt);
+  border-color: var(--color-primary);
+  color: var(--color-text);
+}
+.plano-card--basico .plano-card__nome {
+  color: var(--color-primary-dark);
+}
+.plano-card--basico .btn--ghost {
+  background-color: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+}
+.plano-card--basico .btn--ghost:hover:not(:disabled) {
+  background-color: var(--color-primary-dark);
+  color: #fff;
+  border-color: var(--color-primary-dark);
+}
+.plano-card--premium {
+  background:
+    radial-gradient(circle at 85% 0%, rgba(212, 160, 23, 0.35), transparent 180px),
+    linear-gradient(150deg, var(--color-primary-dark), var(--color-brown-dark));
+  border-color: var(--color-accent);
+}
+.plano-card__nome,
+.plano-card__preco-valor {
+  font-family: var(--font-display);
+}
+.plano-card--premium .plano-card__preco-valor {
+  color: var(--color-accent);
+}
+.plano-card__selo {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  box-shadow: var(--shadow-sm);
+}
+.plano-card--premium .plano-card__selo--premium {
+  top: var(--space-4);
+  right: var(--space-4);
+  left: auto;
+  width: 74px;
+  height: 74px;
+  padding: var(--space-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 3px solid #fff8e6;
+  border-radius: var(--radius-full);
+  transform: rotate(8deg);
+  line-height: 1.15;
+}
+.plano-card--premium .plano-card__nome,
+.plano-card--premium .plano-card__descricao,
+.plano-card--premium .plano-card__beneficios {
+  max-width: calc(100% - 72px);
+}
+.plano-card--selecionado {
+  box-shadow: 0 0 0 4px rgba(212, 160, 23, 0.45), var(--shadow-lg);
+}

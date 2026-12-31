@@ -127,7 +127,7 @@ export default function Cadastro() {
             className={`auth-page__tipo ${valores.tipoUsuario === 'COMPRADOR' ? 'auth-page__tipo--active' : ''}`}
             onClick={() => setCampo('tipoUsuario', 'COMPRADOR')}
           >
-            <span className="auth-page__tipo-icone" aria-hidden="true">🔍</span>
+            <span className="auth-page__tipo-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg></span>
             <strong>Quero comprar</strong>
             <small>Pesquisar e contatar fornecedores</small>
           </button>
@@ -136,7 +136,7 @@ export default function Cadastro() {
             className={`auth-page__tipo ${valores.tipoUsuario === 'VENDEDOR' ? 'auth-page__tipo--active' : ''}`}
             onClick={() => setCampo('tipoUsuario', 'VENDEDOR')}
           >
-            <span className="auth-page__tipo-icone" aria-hidden="true">📦</span>
+            <span className="auth-page__tipo-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 7h16l-1.5 4h-13L4 7Z" /><path d="M5.5 11v9h13v-9M9.5 20v-5h5v5" /></svg></span>
             <strong>Quero vender</strong>
             <small>Anunciar e vender meus produtos</small>
           </button>

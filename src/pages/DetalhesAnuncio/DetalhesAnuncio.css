@@ -328,3 +328,127 @@
   flex-wrap: wrap;
   margin-top: var(--space-3);
 }
+
+/* Novo visual: preco de etiqueta e WhatsApp como acao principal */
+.detalhes-page__layout {
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-lg);
+}
+.detalhes-page__imagem-principal {
+  border-radius: var(--radius-xl);
+  background-color: var(--color-surface-alt);
+}
+.detalhes-page__sem-imagem .logo {
+  opacity: 0.55;
+}
+.detalhes-page__sem-imagem span:last-child {
+  font-family: var(--font-display);
+  color: var(--color-primary-dark);
+}
+.detalhes-page__selo-premium {
+  width: 76px;
+  height: 76px;
+  padding: var(--space-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 3px solid #fff8e6;
+  border-radius: var(--radius-full);
+  color: var(--color-brown-dark);
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  transform: rotate(-8deg);
+}
+.detalhes-page__categoria {
+  background-color: var(--color-surface-alt);
+  color: var(--color-accent-dark);
+  border: 1px solid var(--color-accent);
+  letter-spacing: 0.08em;
+}
+.detalhes-page__preco {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  line-height: 1;
+}
+.detalhes-page__meta span,
+.detalhes-page__localizacao-info,
+.detalhes-page__vendedor-telefone,
+.detalhes-page__vendedor-localizacao {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.detalhes-page__icone {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  color: var(--color-accent-dark);
+}
+.detalhes-page__localizacao-info {
+  align-self: flex-start;
+  background-color: var(--color-surface-alt);
+  border-radius: var(--radius-full);
+  padding: var(--space-2) var(--space-4);
+}
+.detalhes-page__descricao h3,
+.detalhes-page__vendedor h3 {
+  font-family: var(--font-display);
+  color: var(--color-primary-dark);
+}
+.detalhes-page__status {
+  border-radius: var(--radius-full);
+  text-align: center;
+}
+.detalhes-page__whatsapp {
+  min-height: 64px;
+  padding: var(--space-4) var(--space-6);
+  background-color: var(--color-secondary);
+  border-color: var(--color-secondary);
+  color: #fff;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-extrabold);
+  box-shadow: 0 10px 24px rgba(31, 168, 85, 0.28);
+  white-space: normal;
+  text-align: center;
+}
+.detalhes-page__whatsapp:hover {
+  background-color: #178544;
+  border-color: #178544;
+}
+.detalhes-page__whatsapp-icone {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+}
+.detalhes-page__vendedor {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+}
+.detalhes-page__vendedor-avatar {
+  background-color: var(--color-accent);
+  color: var(--color-brown-dark);
+  border: 3px solid #fff8e6;
+  box-shadow: var(--shadow-sm);
+}
+@media (max-width: 700px) {
+  .detalhes-page {
+    padding-bottom: 118px;
+  }
+  .detalhes-page__preco {
+    font-size: 2.5rem;
+  }
+  .detalhes-page__selo-premium {
+    width: 62px;
+    height: 62px;
+  }
+  .detalhes-page__whatsapp {
+    position: fixed;
+    left: var(--space-4);
+    right: var(--space-4);
+    bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
+    width: auto;
+    z-index: 60;
+  }
+}

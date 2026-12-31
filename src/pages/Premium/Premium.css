@@ -96,3 +96,46 @@
   color: var(--color-text-muted);
   margin: 0;
 }
+
+/* Novo visual: planos sobre marrom, como vitrine da marca */
+.premium-page {
+  background:
+    radial-gradient(circle at 50% -80px, rgba(212, 160, 23, 0.3), transparent 420px),
+    linear-gradient(180deg, var(--color-brown-dark) 0 430px, var(--color-bg) 430px 100%);
+}
+.premium-page__cabecalho h1 {
+  color: #f7ead2;
+}
+.premium-page__cabecalho p {
+  color: rgba(247, 234, 210, 0.84);
+}
+.premium-page__tagline {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-brown-dark);
+}
+.premium-page__mensagem {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+.premium-page__faq-item {
+  border: 0;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+}
+.premium-page__faq-item strong {
+  font-family: var(--font-display);
+  font-size: var(--font-size-lg);
+}
+@media (max-width: 700px) {
+  .premium-page {
+    background:
+      radial-gradient(circle at 50% -80px, rgba(212, 160, 23, 0.3), transparent 360px),
+      linear-gradient(180deg, var(--color-brown-dark) 0 500px, var(--color-bg) 500px 100%);
+  }
+  .premium-page__cabecalho h1 {
+    font-size: var(--font-size-3xl);
+  }
+}

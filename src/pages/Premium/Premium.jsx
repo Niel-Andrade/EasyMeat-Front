@@ -61,7 +61,7 @@ export default function Premium() {
         tipo: 'sucesso',
         texto: confirmando === 'free'
           ? 'Você voltou para o plano Gratuito.'
-          : `Plano ${planoNome} ativado com sucesso! 🎉`,
+          : `Plano ${planoNome} ativado com sucesso!`,
       });
     } catch (e) {
       setMensagem({ tipo: 'erro', texto: e.message || 'Erro ao ativar plano.' });
