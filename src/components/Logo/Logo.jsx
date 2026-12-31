@@ -9,20 +9,23 @@ export default function Logo({ variant = 'full', size = 'md', color = 'primary' 
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
       >
+        <circle cx="24" cy="24" r="21" fill="none" stroke="#D4A017" strokeWidth="3.5" />
         <path
-          d="M13 36c-6-3-8-10-5-17C11 11 19 6 28 7c8 1 14 7 13 15-1 9-9 15-18 14-4 0-7 1-10 0z"
+          d="M31 11c6 2 9 8 7 14-2 7-10 11-17 9-6-2-9-8-7-14 2-7 10-11 17-9z"
           fill="currentColor"
         />
-        <circle cx="30" cy="23" r="6" fill="#ffffff" />
-        <circle cx="30" cy="23" r="2.6" fill="currentColor" opacity="0.35" />
         <path
-          d="M14 31c3 3 8 4 12 2"
+          d="M17 29c-2-5 1-11 7-13"
           stroke="#ffffff"
-          strokeWidth="2.4"
+          strokeWidth="2.2"
           strokeLinecap="round"
           fill="none"
-          opacity="0.85"
         />
+        <g stroke="#ffffff" strokeWidth="3" strokeLinecap="round">
+          <path d="M21 27l7-6" />
+        </g>
+        <circle cx="20" cy="28" r="2.6" fill="#ffffff" />
+        <circle cx="29" cy="20" r="2.6" fill="#ffffff" />
       </svg>
 
       {variant !== 'icon' && (
