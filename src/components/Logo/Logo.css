@@ -2,7 +2,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1;
@@ -31,7 +31,7 @@
 .logo--white .logo__text     { color: #ffffff; }
 .logo--white .logo__text-accent { color: rgba(255, 255, 255, 0.8); }
 
-.logo--dark .logo__text      { color: #1a1a1a; }
+.logo--dark .logo__text      { color: var(--color-text); }
 .logo--dark .logo__text-accent { color: var(--color-accent, #D4A017); }
 
 .logo__text-accent {

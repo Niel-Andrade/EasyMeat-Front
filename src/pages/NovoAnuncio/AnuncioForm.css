@@ -24,7 +24,7 @@
 }
 .anuncio-form__alerta--erro {
   background: #fdecea;
-  color: #b3261e;
+  color: var(--color-error);
   border: 1px solid #f5c2c0;
 }
 .anuncio-form__alerta--sucesso {
@@ -72,10 +72,10 @@
   box-shadow: 0 0 0 3px rgba(139, 46, 26, 0.12);
 }
 .anuncio-form__campo textarea.input--erro {
-  border-color: #b3261e;
+  border-color: var(--color-error);
 }
 .anuncio-form__erro {
-  color: #b3261e;
+  color: var(--color-error);
   font-size: 0.85rem;
 }
 

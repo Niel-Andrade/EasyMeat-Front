@@ -64,6 +64,8 @@
   border-radius: var(--radius-full);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
   background-color: var(--color-primary);
   color: #fff;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
@@ -71,7 +73,8 @@
 
 /* 6.2 — selo destaque mais visível */
 .produto-card__selo--premium {
-  background: linear-gradient(135deg, #D4A017, #b18410);
+  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-dark));
+  border: 2px solid #FFF3D6;
   color: var(--color-text);
   padding: 6px 12px;
   font-size: 0.78rem;
@@ -150,7 +153,7 @@
   margin-top: auto;
   overflow-wrap: anywhere;
   padding-top: 6px;
-  border-top: 1px solid #eee;
+  border-top: 1px solid var(--color-divider);
 }
 
 .produto-card__vendedor strong {

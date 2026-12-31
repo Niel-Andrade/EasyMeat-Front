@@ -46,7 +46,7 @@
 }
 .recuperar-senha__erro {
   background: #fdecea;
-  color: #b3261e;
+  color: var(--color-error);
   border: 1px solid #f5c2c0;
 }
 

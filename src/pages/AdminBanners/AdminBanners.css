@@ -79,7 +79,7 @@
 }
 .admin-banners__btn--excluir {
   background: #fdecea;
-  color: #b3261e;
+  color: var(--color-error);
   border-color: #f5c2c0;
 }
 
