@@ -13,7 +13,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth.js';
 import { useForm } from '../../hooks/useForm.js';
 import { validarCadastro } from '../../utils/validators.js';
-import { formatarCPF, formatarCEP } from '../../utils/formatters.js';
+import { formatarCPF, formatarCEP, formatarTelefone } from '../../utils/formatters.js';
 import { consultarCEP } from '../../services/cepService.js';
 import { ESTADOS_BR } from '../../utils/constants.js';
 import Input from '../../components/Input/Input.jsx';
@@ -83,11 +83,12 @@ export default function Cadastro() {
 
     const ehVendedor = valores.tipoUsuario === 'VENDEDOR';
 
-    const sucesso = await submeter(async (dados) => {
+    await submeter(async (dados) => {
       const { confirmarSenha, ...rest } = dados;
       // Normaliza CPF e CEP antes de enviar
       if (rest.cpf) rest.cpf = String(rest.cpf).replace(/\D/g, '');
       if (rest.cep) rest.cep = String(rest.cep).replace(/\D/g, '');
+      if (rest.telefone) rest.telefone = String(rest.telefone).replace(/\D/g, '');
       if (!ehVendedor) delete rest.cpf;
       const usuario = await register(rest);
       if (usuario?.tipoUsuario === 'VENDEDOR') {
@@ -99,10 +100,7 @@ export default function Cadastro() {
       }
     });
 
-    if (!sucesso) {
-      const erro = erros._form;
-      if (erro) setErroGeral(erro);
-    }
+
   };
 
   const ehVendedor = valores.tipoUsuario === 'VENDEDOR';
@@ -144,9 +142,9 @@ export default function Cadastro() {
         </div>
 
         <form className="auth-page__form" onSubmit={handleSubmit} noValidate>
-          {erroGeral && (
+          {(erroGeral || erros._form) && (
             <div className="auth-page__erro-geral" role="alert">
-              {erroGeral}
+              {erroGeral || erros._form}
             </div>
           )}
 
@@ -190,15 +188,17 @@ export default function Cadastro() {
           />
 
           <Input
-            label="Telefone"
+            label={ehVendedor ? 'Celular (WhatsApp)' : 'Telefone'}
             type="tel"
             name="telefone"
             value={valores.telefone}
-            onChange={(e) => handleChange('telefone', e.target.value)}
+            onChange={(e) => handleChange('telefone', formatarTelefone(e.target.value))}
             erro={erros.telefone}
-            placeholder="(11) 99999-9999"
+            placeholder="(89) 99999-9999"
             obrigatorio
+            maxLength={15}
             autoComplete="tel"
+            dica={ehVendedor ? 'Use o número do seu WhatsApp: é por ele que o comprador vai falar com você.' : undefined}
           />
 
           {/* 3.6 — Senhas em larguras iguais, em linha própria */}

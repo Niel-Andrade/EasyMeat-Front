@@ -25,9 +25,10 @@ export function useForm(initialValues = {}, validatorFn = null) {
     setValores((atual) => ({ ...atual, [nome]: valor }));
     // Limpa erro do campo quando usuário digitar
     setErros((atual) => {
-      if (!atual[nome]) return atual;
+      if (!atual[nome] && !atual._form) return atual;
       const novo = { ...atual };
       delete novo[nome];
+      delete novo._form;
       return novo;
     });
   }, []);

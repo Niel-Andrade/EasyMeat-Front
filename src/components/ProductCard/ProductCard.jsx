@@ -35,6 +35,8 @@ export default function ProductCard({ anuncio }) {
   const categoriaLabel = CATEGORIAS.find((c) => c.value === categoria)?.label || categoria;
   const unidadeSigla = siglaUnidade(unidade);
   const statusLabel = status && status !== 'ATIVO' ? STATUS_ANUNCIO[status]?.label : null;
+  const precoValido = Number(preco) > 0;
+  const quantidadeValida = Number(quantidade) > 0;
 
   return (
     <Link
@@ -73,13 +75,13 @@ export default function ProductCard({ anuncio }) {
         <h3 className="produto-card__titulo">{titulo}</h3>
 
         <div className="produto-card__preco">
-          {formatarMoeda(preco)}
-          {unidadeSigla && (
+          {precoValido ? formatarMoeda(preco) : 'Preço a combinar'}
+          {precoValido && unidadeSigla && (
             <span className="produto-card__unidade">/{unidadeSigla}</span>
           )}
         </div>
 
-        {quantidade != null && quantidade !== '' && (
+        {quantidadeValida && (
           <div className="produto-card__quantidade">
             Quantidade disponível: {formatarQuantidade(quantidade)}
             {unidadeSigla && ` ${unidadeSigla}`}

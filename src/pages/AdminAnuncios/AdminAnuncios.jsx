@@ -3,7 +3,7 @@
 // ==========================================================
 
 import { useState, useEffect } from 'react';
-import { apiGet, apiDelete, apiPut } from '../../services/api.js';
+import { listarAnunciosAdmin, removerAnuncioAdmin, alternarDestaqueAdmin } from '../../services/adminService.js';
 import { CATEGORIAS, STATUS_ANUNCIO } from '../../utils/constants.js';
 import { formatarMoeda, formatarData } from '../../utils/formatters.js';
 import Loading from '../../components/Loading/Loading.jsx';
@@ -22,14 +22,13 @@ export default function AdminAnuncios() {
   const [modalRemover, setModalRemover] = useState(null);
   const [removendo, setRemovendo] = useState(false);
   const [destacando, setDestacando] = useState(null);
+  const [erroAcao, setErroAcao] = useState(null);
 
   const carregar = async () => {
     setLoading(true);
     setErro(null);
     try {
-      const resposta = await apiGet('/admin/anuncios');
-      const lista = resposta.data?.items || resposta.data?.anuncios || resposta.data || [];
-      setAnuncios(lista);
+      setAnuncios(await listarAnunciosAdmin());
     } catch (e) {
       setErro(e.message || 'Erro ao carregar anúncios.');
     } finally {
@@ -44,12 +43,13 @@ export default function AdminAnuncios() {
   const confirmarRemover = async () => {
     if (!modalRemover) return;
     setRemovendo(true);
+    setErroAcao(null);
     try {
-      await apiDelete(`/admin/anuncios/${modalRemover.id}`);
+      await removerAnuncioAdmin(modalRemover.id);
       setModalRemover(null);
       carregar();
     } catch (e) {
-      setErro(e.message);
+      setErroAcao(e.message || 'Não foi possível remover o anúncio.');
     } finally {
       setRemovendo(false);
     }
@@ -57,11 +57,12 @@ export default function AdminAnuncios() {
 
   const toggleDestaque = async (anuncio) => {
     setDestacando(anuncio.id);
+    setErroAcao(null);
     try {
-      await apiPut(`/anuncios/${anuncio.id}/destaque`, { destaque: !anuncio.destaque });
+      await alternarDestaqueAdmin(anuncio.id, !anuncio.destaque);
       carregar();
     } catch (e) {
-      setErro(e.message);
+      setErroAcao(e.message || 'Não foi possível alterar o destaque.');
     } finally {
       setDestacando(null);
     }
@@ -93,6 +94,10 @@ export default function AdminAnuncios() {
             className="admin-tabela__busca"
           />
         </header>
+
+        {erroAcao && !modalRemover && (
+          <div className="auth-page__erro-geral" role="alert">{erroAcao}</div>
+        )}
 
         {loading ? (
           <Loading texto="Carregando anúncios..." />
@@ -133,7 +138,7 @@ export default function AdminAnuncios() {
                       </td>
                       <td>{a.vendedor?.nome || '-'}</td>
                       <td>{cat}</td>
-                      <td><strong>{formatarMoeda(a.preco)}</strong></td>
+                      <td><strong>{Number(a.preco) > 0 ? formatarMoeda(a.preco) : 'Preço a combinar'}</strong></td>
                       <td>
                         <span className={`admin-tabela__tag admin-tabela__tag--${(STATUS_ANUNCIO[a.status]?.color) || 'info'}`}>
                           {STATUS_ANUNCIO[a.status]?.label || a.status || 'ATIVO'}
@@ -178,6 +183,7 @@ export default function AdminAnuncios() {
         <p>
           O anúncio <strong>{modalRemover?.titulo}</strong> será removido permanentemente.
         </p>
+        {erroAcao && <p role="alert" style={{ color: 'var(--color-error)' }}>{erroAcao}</p>}
       </Modal>
     </main>
   );

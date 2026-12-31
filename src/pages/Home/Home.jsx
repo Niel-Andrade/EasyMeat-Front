@@ -37,7 +37,7 @@ export default function Home() {
     setErro(null);
     try {
       const [destaquesRes, bannersRes] = await Promise.all([
-        anuncioService.listarDestaques(6).catch(() => []),
+        anuncioService.listarDestaques(6),
         bannerService.listarBannersAtivos().catch(() => []),
       ]);
       const arrDestaques = Array.isArray(destaquesRes)

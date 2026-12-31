@@ -4,7 +4,7 @@
 
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { apiGet } from '../../services/api.js';
+import { listarUsuariosAdmin, listarAnunciosAdmin, listarBannersAdmin } from '../../services/adminService.js';
 import Loading from '../../components/Loading/Loading.jsx';
 import ErrorState from '../../components/ErrorState/ErrorState.jsx';
 import './Admin.css';
@@ -20,14 +20,11 @@ export default function Admin() {
     try {
       // Stats agregadas a partir de endpoints existentes.
       // O back-end pode expor um endpoint consolidado /admin/stats também.
-      const [usuarios, anuncios, banners] = await Promise.all([
-        apiGet('/admin/usuarios').catch(() => ({ data: [] })),
-        apiGet('/admin/anuncios').catch(() => ({ data: [] })),
-        apiGet('/admin/banners').catch(() => ({ data: [] })),
+      const [usuariosArr, anunciosArr, bannersArr] = await Promise.all([
+        listarUsuariosAdmin(),
+        listarAnunciosAdmin(),
+        listarBannersAdmin(),
       ]);
-      const usuariosArr = usuarios.data?.items || usuarios.data?.usuarios || usuarios.data || [];
-      const anunciosArr = anuncios.data?.items || anuncios.data?.anuncios || anuncios.data || [];
-      const bannersArr = banners.data?.items || banners.data?.banners || banners.data || [];
 
       setStats({
         usuarios: usuariosArr.length,

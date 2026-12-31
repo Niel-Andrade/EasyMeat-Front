@@ -3,7 +3,7 @@
 // ==========================================================
 
 import { useState, useEffect } from 'react';
-import { apiGet, apiPut } from '../../services/api.js';
+import { listarUsuariosAdmin, alterarStatusUsuarioAdmin } from '../../services/adminService.js';
 import { formatarData, formatarTelefone } from '../../utils/formatters.js';
 import Loading from '../../components/Loading/Loading.jsx';
 import ErrorState from '../../components/ErrorState/ErrorState.jsx';
@@ -20,14 +20,13 @@ export default function AdminUsuarios() {
   const [filtro, setFiltro] = useState('');
   const [modalAlterar, setModalAlterar] = useState(null);
   const [salvando, setSalvando] = useState(false);
+  const [erroAcao, setErroAcao] = useState(null);
 
   const carregar = async () => {
     setLoading(true);
     setErro(null);
     try {
-      const resposta = await apiGet('/admin/usuarios');
-      const lista = resposta.data?.items || resposta.data?.usuarios || resposta.data || [];
-      setUsuarios(lista);
+      setUsuarios(await listarUsuariosAdmin());
     } catch (e) {
       setErro(e.message || 'Erro ao carregar usuários.');
     } finally {
@@ -42,13 +41,14 @@ export default function AdminUsuarios() {
   const alterarStatus = async () => {
     if (!modalAlterar) return;
     setSalvando(true);
+    setErroAcao(null);
     try {
       const novoStatus = modalAlterar.status === 'BLOQUEADO' ? 'ATIVO' : 'BLOQUEADO';
-      await apiPut(`/admin/usuarios/${modalAlterar.id}/status`, { status: novoStatus });
+      await alterarStatusUsuarioAdmin(modalAlterar.id, novoStatus);
       setModalAlterar(null);
       carregar();
     } catch (e) {
-      setErro(e.message);
+      setErroAcao(e.message || 'Não foi possível alterar o usuário.');
     } finally {
       setSalvando(false);
     }
@@ -80,6 +80,10 @@ export default function AdminUsuarios() {
             className="admin-tabela__busca"
           />
         </header>
+
+        {erroAcao && !modalAlterar && (
+          <div className="auth-page__erro-geral" role="alert">{erroAcao}</div>
+        )}
 
         {loading ? (
           <Loading texto="Carregando usuários..." />
@@ -169,6 +173,7 @@ export default function AdminUsuarios() {
           Você está prestes a {modalAlterar?.status === 'BLOQUEADO' ? 'reativar' : 'bloquear'} a conta de{' '}
           <strong>{modalAlterar?.nome}</strong>.
         </p>
+        {erroAcao && <p role="alert" style={{ color: 'var(--color-error)' }}>{erroAcao}</p>}
       </Modal>
     </main>
   );

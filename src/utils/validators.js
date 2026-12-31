@@ -61,7 +61,12 @@ export const validarCadastro = (dados) => {
   if (!passwordsMatch(dados.senha, dados.confirmarSenha)) {
     erros.confirmarSenha = 'As senhas não coincidem.';
   }
-  if (!isValidPhone(dados.telefone)) {
+  const telefoneDigitos = String(dados.telefone || '').replace(/\D/g, '');
+  if (dados.tipoUsuario === 'VENDEDOR') {
+    if (telefoneDigitos.length !== 11 || telefoneDigitos[2] !== '9') {
+      erros.telefone = 'Informe um celular com DDD, o número do seu WhatsApp.';
+    }
+  } else if (!isValidPhone(dados.telefone)) {
     erros.telefone = 'Telefone inválido.';
   }
   if (!isNotEmpty(dados.cidade)) {
