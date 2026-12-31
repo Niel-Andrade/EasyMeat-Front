@@ -48,8 +48,8 @@ export default function Footer() {
             <Logo size="md" />
           </div>
           <p className="footer__descricao">
-            Conectando produtores e compradores de carne em todo o Brasil.
-            Plataforma simples, moderna e segura.
+            Conectando vendedores e compradores de carne de cidades
+            vizinhas, com contato direto pelo WhatsApp.
           </p>
         </div>
 
@@ -79,6 +79,7 @@ export default function Footer() {
             <li><Link to="/anuncios?categoria=BOVINA">Bovina</Link></li>
             <li><Link to="/anuncios?categoria=SUINA">Suína</Link></li>
             <li><Link to="/anuncios?categoria=FRANGO">Frango</Link></li>
+            <li><Link to="/anuncios?categoria=OUTROS">Outros</Link></li>
           </ul>
         </div>
       </div>

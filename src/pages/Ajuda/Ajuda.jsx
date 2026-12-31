@@ -3,6 +3,7 @@
 // ==========================================================
 
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import Logo from '../../components/Logo/Logo.jsx';
 import './Ajuda.css';
 
@@ -13,14 +14,16 @@ const PERGUNTAS = [
       {
         q: 'Como faço para criar uma conta na Easy Meat?',
         a: 'Clique em "Criar conta" no topo da página, preencha seus dados (nome, e-mail, telefone, cidade e estado) e escolha entre ser comprador ou vendedor. O cadastro é gratuito e leva menos de um minuto.',
+        link: { to: '/cadastro', label: 'Criar conta' },
       },
       {
         q: 'Posso alterar meu tipo de usuário depois?',
-        a: 'Sim. A qualquer momento você pode anunciar produtos na plataforma — mas para ter uma experiência otimizada, recomendamos que vendedores façam o cadastro usando essa opção logo de início.',
+        a: 'Ainda não. Anunciar é só para conta de vendedor: quem se cadastrou como comprador não consegue publicar anúncio. Se você quer vender, crie uma conta de vendedor.',
       },
       {
         q: 'Esqueci minha senha. Como recupero?',
         a: 'Na tela de login, clique em "Esqueci minha senha". Informe o e-mail cadastrado e você receberá um link para redefinir sua senha com segurança.',
+        link: { to: '/recuperar-senha', label: 'Recuperar senha' },
       },
     ],
   },
@@ -30,6 +33,7 @@ const PERGUNTAS = [
       {
         q: 'Como publicar um anúncio?',
         a: 'Após fazer login como vendedor, vá em "Meus anúncios" → "Novo anúncio". Preencha as informações do produto, adicione até 8 fotos e clique em Publicar.',
+        link: { to: '/novo-anuncio', label: 'Novo anúncio' },
       },
       {
         q: 'Quantas imagens posso adicionar?',
@@ -37,11 +41,13 @@ const PERGUNTAS = [
       },
       {
         q: 'Posso editar um anúncio depois de publicar?',
-        a: 'Sim. Acesse "Meus anúncios", localize o produto que deseja alterar e clique em "Editar".',
+        a: 'Sim. Acesse "Meus anúncios", localize o produto que deseja alterar e clique em "Editar". Lá você também pode pausar o anúncio ou marcar como vendido.',
+        link: { to: '/meus-anuncios', label: 'Meus anúncios' },
       },
       {
-        q: 'Como ativo o destaque pago?',
-        a: 'Na página de edição do anúncio, marque a opção "Marcar como destaque" e conclua. Os anúncios em destaque aparecem no topo da listagem de produtos.',
+        q: 'Como funciona o destaque?',
+        a: 'Anúncios em destaque aparecem intercalados entre os demais na listagem de produtos e na seção de destaques da página inicial, com um selo de destaque. Os planos de destaque ficam na página de planos; nesta versão, a ativação do plano é simulada e nenhum pagamento real é feito.',
+        link: { to: '/premium', label: 'Ver planos' },
       },
     ],
   },
@@ -50,7 +56,8 @@ const PERGUNTAS = [
     itens: [
       {
         q: 'Como entro em contato com o vendedor?',
-        a: 'Na página do produto você encontra o telefone do anunciante. A Easy Meat também exibe dados do vendedor para facilitar a negociação direta.',
+        a: 'Na página do produto, toque em "Conversar no WhatsApp": a conversa já abre com uma mensagem sobre aquele anúncio. A negociação e a entrega são combinadas direto com o vendedor.',
+        link: { to: '/anuncios', label: 'Ver produtos' },
       },
       {
         q: 'A Easy Meat realiza a entrega?',
@@ -114,6 +121,11 @@ export default function Ajuda() {
                     {isOpen && (
                       <div className="ajuda-item__resposta">
                         <p>{item.a}</p>
+                        {item.link && (
+                          <Link to={item.link.to} className="ajuda-item__link">
+                            {item.link.label} →
+                          </Link>
+                        )}
                       </div>
                     )}
                   </li>

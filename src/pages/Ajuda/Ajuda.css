@@ -88,6 +88,17 @@
   font-size: 0.96rem;
 }
 
+.ajuda-item__link {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.ajuda-item__link:hover {
+  text-decoration: underline;
+}
+
 .ajuda-contato {
   background: var(--color-surface, #fff);
   border-radius: 12px;

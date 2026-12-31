@@ -26,11 +26,17 @@ export default function PlanoCard({ plano, onSelecionar, selecionado = false, lo
       <p className="plano-card__descricao">{descricao}</p>
 
       <div className="plano-card__preco">
-        <span className="plano-card__preco-cifrao">R$</span>
-        <span className="plano-card__preco-valor">
-          {Number(preco).toFixed(2).replace('.', ',')}
-        </span>
-        <span className="plano-card__preco-periodo">/mês</span>
+        {Number(preco) > 0 ? (
+          <>
+            <span className="plano-card__preco-cifrao">R$</span>
+            <span className="plano-card__preco-valor">
+              {Number(preco).toFixed(2).replace('.', ',')}
+            </span>
+            <span className="plano-card__preco-periodo">/mês</span>
+          </>
+        ) : (
+          <span className="plano-card__preco-valor">Grátis</span>
+        )}
       </div>
 
       <ul className="plano-card__beneficios">
@@ -48,8 +54,13 @@ export default function PlanoCard({ plano, onSelecionar, selecionado = false, lo
           fullWidth
           onClick={() => onSelecionar(id)}
           loading={loading}
+          disabled={selecionado}
         >
-          {id === 'free' ? 'Plano atual' : 'Ativar destaque'}
+          {selecionado
+            ? 'Plano atual'
+            : id === 'free'
+              ? 'Voltar ao gratuito'
+              : 'Ativar plano'}
         </Button>
       )}
     </div>
