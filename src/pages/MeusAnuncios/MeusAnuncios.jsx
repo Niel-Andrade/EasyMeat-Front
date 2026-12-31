@@ -3,7 +3,7 @@
 // ==========================================================
 
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import * as usuarioService from '../../services/usuarioService.js';
 import * as anuncioService from '../../services/anuncioService.js';
 import { STATUS_ANUNCIO, CATEGORIAS } from '../../utils/constants.js';
@@ -16,6 +16,9 @@ import Modal from '../../components/Modal/Modal.jsx';
 import './MeusAnuncios.css';
 
 export default function MeusAnuncios() {
+  const [searchParams] = useSearchParams();
+  const filtroStatus = searchParams.get('status');
+  const filtroDestaque = searchParams.get('destaque') === 'true';
   const [anuncios, setAnuncios] = useState([]);
   const [loading, setLoading] = useState(true);
   const [erro, setErro] = useState(null);
@@ -45,10 +48,10 @@ export default function MeusAnuncios() {
 
   const confirmarExcluir = async () => {
     if (!modalExcluir) return;
-    setExcluindo(modalExcluir);
+    setExcluindo(modalExcluir.id);
     setErroAcao(null);
     try {
-      await anuncioService.excluirAnuncio(modalExcluir);
+      await anuncioService.excluirAnuncio(modalExcluir.id);
       setModalExcluir(null);
       await carregar();
     } catch (e) {
@@ -58,14 +61,14 @@ export default function MeusAnuncios() {
     }
   };
 
-  const handleDestacar = async (id) => {
+  const handleDestaque = async (id, destaque) => {
     setDestacando(id);
     setErroAcao(null);
     try {
-      await anuncioService.ativarDestaque(id);
+      await anuncioService.alterarDestaque(id, destaque);
       await carregar();
     } catch (e) {
-      setErroAcao(e.message || 'Não foi possível destacar o anúncio.');
+      setErroAcao(e.message || 'Não foi possível alterar o destaque do anúncio.');
     } finally {
       setDestacando(null);
     }
@@ -83,6 +86,12 @@ export default function MeusAnuncios() {
       setAlterandoStatus(null);
     }
   };
+
+  const anunciosFiltrados = anuncios.filter((a) => {
+    if (filtroStatus && (a.status || 'ATIVO') !== filtroStatus) return false;
+    if (filtroDestaque && !a.destaque) return false;
+    return true;
+  });
 
   return (
     <main className="meus-anuncios-page">
@@ -107,33 +116,39 @@ export default function MeusAnuncios() {
           <Loading texto="Carregando seus anúncios..." />
         ) : erro ? (
           <ErrorState mensagem={erro} onRetry={carregar} />
-        ) : anuncios.length === 0 ? (
+        ) : anunciosFiltrados.length === 0 ? (
           <EmptyState
             icone="📦"
-            titulo="Você ainda não tem anúncios"
-            mensagem="Crie seu primeiro anúncio e comece a receber contatos de compradores."
-            acao={
+            titulo={anuncios.length === 0 ? 'Você ainda não tem anúncios' : 'Nenhum anúncio aqui'}
+            mensagem={anuncios.length === 0
+              ? 'Crie seu primeiro anúncio e comece a receber contatos de compradores.'
+              : 'Não há anúncios com esse filtro no momento.'}
+            acao={anuncios.length === 0 ? (
               <Link to="/novo-anuncio" className="btn btn--primary btn--md">
                 Criar meu primeiro anúncio
               </Link>
-            }
+            ) : (
+              <Link to="/meus-anuncios" className="btn btn--primary btn--md">
+                Ver todos os anúncios
+              </Link>
+            )}
           />
         ) : (
           <div className="meus-anuncios-page__lista">
-            {anuncios.map((a) => {
+            {anunciosFiltrados.map((a) => {
               const categoriaLabel = CATEGORIAS.find(c => c.value === a.categoria)?.label || a.categoria;
               const statusAtual = STATUS_ANUNCIO[a.status] ? a.status : 'ATIVO';
               const statusInfo = STATUS_ANUNCIO[statusAtual];
               const unidadeSigla = siglaUnidade(a.unidade);
               return (
                 <article key={a.id} className="meu-anuncio-item">
-                  <div className="meu-anuncio-item__imagem">
+                  <Link to={`/anuncio/${a.id}`} className="meu-anuncio-item__imagem">
                     {a.imagem || (a.imagens && a.imagens[0]) ? (
                       <img src={a.imagem || a.imagens[0]} alt={a.titulo} />
                     ) : (
                       <span aria-hidden="true">🥩</span>
                     )}
-                  </div>
+                  </Link>
 
                   <div className="meu-anuncio-item__info">
                     <div className="meu-anuncio-item__cabecalho">
@@ -143,7 +158,9 @@ export default function MeusAnuncios() {
                       {a.destaque && <span className="meu-anuncio-item__destaque">⭐ Destaque</span>}
                     </div>
 
-                    <h3 className="meu-anuncio-item__titulo">{a.titulo}</h3>
+                    <h3 className="meu-anuncio-item__titulo">
+                      <Link to={`/anuncio/${a.id}`}>{a.titulo}</Link>
+                    </h3>
                     <span className="meu-anuncio-item__categoria">{categoriaLabel}</span>
 
                     <div className="meu-anuncio-item__detalhes">
@@ -155,15 +172,15 @@ export default function MeusAnuncios() {
                   </div>
 
                   <div className="meu-anuncio-item__acoes">
-                    {statusAtual === 'ATIVO' && !a.destaque && (
+                    {statusAtual === 'ATIVO' && (
                       <Button
                         variant="ghost"
                         size="sm"
-                        onClick={() => handleDestacar(a.id)}
+                        onClick={() => handleDestaque(a.id, !a.destaque)}
                         loading={destacando === a.id}
                         disabled={Boolean(alterandoStatus)}
                       >
-                        ⭐ Destacar
+                        {a.destaque ? 'Tirar destaque' : '⭐ Destacar'}
                       </Button>
                     )}
 
@@ -220,7 +237,7 @@ export default function MeusAnuncios() {
                     </Link>
                     <button
                       className="btn btn--danger btn--sm"
-                      onClick={() => setModalExcluir(a.id)}
+                      onClick={() => setModalExcluir(a)}
                       disabled={Boolean(alterandoStatus)}
                     >
                       Excluir
@@ -249,7 +266,10 @@ export default function MeusAnuncios() {
           </>
         }
       >
-        <p>Esta ação não pode ser desfeita. O anúncio será removido permanentemente.</p>
+        <p>
+          Você vai excluir o anúncio <strong>{modalExcluir?.titulo}</strong>.
+          Esta ação não pode ser desfeita.
+        </p>
       </Modal>
     </main>
   );

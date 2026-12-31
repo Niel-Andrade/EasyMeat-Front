@@ -64,53 +64,53 @@ export default function Dashboard() {
           <>
             {/* ============ INDICADORES ============ */}
             <section className="dashboard-page__cards">
-              <div className="dashboard-page__card">
+              <Link to="/meus-anuncios" className="dashboard-page__card">
                 <div className="dashboard-page__card-icone" aria-hidden="true">📦</div>
                 <div>
                   <span className="dashboard-page__card-titulo">Total de anúncios</span>
                   <strong className="dashboard-page__card-valor">{totais.total}</strong>
                 </div>
-              </div>
+              </Link>
 
-              <div className="dashboard-page__card dashboard-page__card--success">
+              <Link to="/meus-anuncios?status=ATIVO" className="dashboard-page__card dashboard-page__card--success">
                 <div className="dashboard-page__card-icone" aria-hidden="true">✅</div>
                 <div>
                   <span className="dashboard-page__card-titulo">Anúncios ativos</span>
                   <strong className="dashboard-page__card-valor">{totais.ativos}</strong>
                 </div>
-              </div>
+              </Link>
 
-              <div className="dashboard-page__card dashboard-page__card--warning">
+              <Link to="/meus-anuncios?status=PAUSADO" className="dashboard-page__card dashboard-page__card--warning">
                 <div className="dashboard-page__card-icone" aria-hidden="true">⏸️</div>
                 <div>
                   <span className="dashboard-page__card-titulo">Pausados</span>
                   <strong className="dashboard-page__card-valor">{totais.pausados}</strong>
                 </div>
-              </div>
+              </Link>
 
-              <div className="dashboard-page__card dashboard-page__card--premium">
+              <Link to="/meus-anuncios?destaque=true" className="dashboard-page__card dashboard-page__card--premium">
                 <div className="dashboard-page__card-icone" aria-hidden="true">⭐</div>
                 <div>
                   <span className="dashboard-page__card-titulo">Em destaque</span>
                   <strong className="dashboard-page__card-valor">{totais.destaque}</strong>
                 </div>
-              </div>
+              </Link>
 
-              <div className="dashboard-page__card dashboard-page__card--info">
+              <Link to="/meus-anuncios" className="dashboard-page__card dashboard-page__card--info">
                 <div className="dashboard-page__card-icone" aria-hidden="true">👁️</div>
                 <div>
                   <span className="dashboard-page__card-titulo">Visualizações</span>
                   <strong className="dashboard-page__card-valor">{totais.visualizacoes}</strong>
                 </div>
-              </div>
+              </Link>
 
-              <div className="dashboard-page__card dashboard-page__card--sold">
+              <Link to="/meus-anuncios?status=VENDIDO" className="dashboard-page__card dashboard-page__card--sold">
                 <div className="dashboard-page__card-icone" aria-hidden="true">🤝</div>
                 <div>
                   <span className="dashboard-page__card-titulo">Vendidos</span>
                   <strong className="dashboard-page__card-valor">{totais.vendidos}</strong>
                 </div>
-              </div>
+              </Link>
             </section>
 
             {/* ============ ATALHOS ============ */}

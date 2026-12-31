@@ -43,6 +43,10 @@
   border-left: 4px solid var(--color-primary);
 }
 
+.dashboard-page__card:hover {
+  box-shadow: var(--shadow-md);
+}
+
 .dashboard-page__card--success { border-left-color: var(--color-success); }
 .dashboard-page__card--warning { border-left-color: var(--color-warning); }
 .dashboard-page__card--premium { border-left-color: var(--color-accent); }
