@@ -21,6 +21,7 @@ export default function Header() {
   const [menuAberto, setMenuAberto] = useState(false);
   const [userMenuAberto, setUserMenuAberto] = useState(false);
   const userMenuRef = useRef(null);
+  const headerRef = useRef(null);
 
   const fecharMenus = () => {
     setMenuAberto(false);
@@ -32,11 +33,16 @@ export default function Header() {
     fecharMenus();
   }, [location.pathname, location.search]);
 
-  // O menu da conta também fecha ao clicar fora dele ou apertar Esc.
+  // Os menus também fecham ao clicar fora deles ou apertar Esc.
   useEffect(() => {
-    if (!userMenuAberto) return undefined;
+    if (!menuAberto && !userMenuAberto) return undefined;
 
     const fecharAoClicarFora = (event) => {
+      if (menuAberto && !headerRef.current?.contains(event.target)) {
+        fecharMenus();
+        return;
+      }
+
       if (!userMenuRef.current?.contains(event.target)) {
         setUserMenuAberto(false);
       }
@@ -52,7 +58,7 @@ export default function Header() {
       document.removeEventListener('mousedown', fecharAoClicarFora);
       document.removeEventListener('keydown', fecharComEsc);
     };
-  }, [userMenuAberto]);
+  }, [menuAberto, userMenuAberto]);
 
   const handleLogout = async () => {
     fecharMenus();
@@ -74,7 +80,7 @@ export default function Header() {
   };
 
   return (
-    <header className="header">
+    <header className="header" ref={headerRef}>
       <div className="container header__container">
         {/* 3.1 / 4.1 — Logo minimalista */}
         <Link to="/" className="header__logo" onClick={fecharMenus}>
