@@ -197,6 +197,7 @@
 .home__titulo-secao {
   font-family: var(--font-display);
   font-size: var(--font-size-3xl);
+  line-height: 1.3;
   margin-bottom: var(--space-8);
   font-weight: 700;
   color: var(--color-primary-dark);
