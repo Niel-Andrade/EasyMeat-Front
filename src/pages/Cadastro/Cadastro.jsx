@@ -211,7 +211,7 @@ export default function Cadastro() {
               value={valores.senha}
               onChange={(e) => handleChange('senha', e.target.value)}
               erro={erros.senha}
-              placeholder="Mínimo 6 caracteres"
+              placeholder="6+ caracteres"
               obrigatorio
               autoComplete="new-password"
             />

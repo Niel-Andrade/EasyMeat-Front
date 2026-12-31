@@ -77,7 +77,10 @@
 .input-group__campo .input-group__input {
   flex: 1;
   min-width: 0;
-  padding-right: 82px;
+  padding-right: 68px;
+}
+.input-group__campo .input-group__input::placeholder {
+  font-size: var(--font-size-sm);
 }
 .input-group__mostrar-senha {
   position: absolute;
