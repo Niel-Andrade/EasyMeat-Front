@@ -9,6 +9,7 @@ import { validarAlteracaoSenha } from '../../utils/validators.js';
 import Input from '../../components/Input/Input.jsx';
 import Button from '../../components/Button/Button.jsx';
 import Logo from '../../components/Logo/Logo.jsx';
+import AuthLado from '../../components/AuthLado/AuthLado.jsx';
 import './../Login/Login.css';
 
 export default function AlterarSenha() {
@@ -44,6 +45,7 @@ export default function AlterarSenha() {
 
   return (
     <main className="auth-page">
+      <AuthLado />
       <div className="auth-page__container">
         <div className="auth-page__cabecalho">
           <Link to="/" className="auth-page__logo">

@@ -5,6 +5,7 @@
 .home {
   display: flex;
   flex-direction: column;
+  margin-bottom: -64px;
 }
 
 /* ============ HERO ============ */
@@ -351,7 +352,7 @@
 
 /* ============ CTA ============ */
 .home__cta {
-  background: radial-gradient(900px 420px at 15% 0%, #5C1E12 0%, var(--color-brown-dark) 60%);
+  background: radial-gradient(900px 420px at 15% 120%, #5C1E12 0%, var(--color-brown-dark) 60%);
   color: var(--color-text-inverse);
   padding: var(--space-12) 0;
 }

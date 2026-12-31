@@ -8,6 +8,7 @@ import * as authService from '../../services/authService.js';
 import Input from '../../components/Input/Input.jsx';
 import Button from '../../components/Button/Button.jsx';
 import Logo from '../../components/Logo/Logo.jsx';
+import AuthLado from '../../components/AuthLado/AuthLado.jsx';
 import { isValidPassword, passwordsMatch } from '../../utils/validators.js';
 import './../Login/Login.css';
 
@@ -56,6 +57,7 @@ export default function RedefinirSenha() {
   if (sucesso) {
     return (
       <main className="auth-page">
+        <AuthLado />
         <div className="auth-page__container text-center">
           <div className="auth-page__sucesso-icone" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
@@ -72,6 +74,7 @@ export default function RedefinirSenha() {
 
   return (
     <main className="auth-page">
+      <AuthLado />
       <div className="auth-page__container">
         <div className="auth-page__cabecalho">
           <Link to="/" className="auth-page__logo">

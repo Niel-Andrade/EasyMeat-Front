@@ -17,6 +17,7 @@ import { formatarCPF, formatarCEP, formatarTelefone } from '../../utils/formatte
 import { consultarCEP } from '../../services/cepService.js';
 import { ESTADOS_BR } from '../../utils/constants.js';
 import Input from '../../components/Input/Input.jsx';
+import AuthLado from '../../components/AuthLado/AuthLado.jsx';
 import Select from '../../components/Select/Select.jsx';
 import Button from '../../components/Button/Button.jsx';
 import Logo from '../../components/Logo/Logo.jsx';
@@ -108,6 +109,7 @@ export default function Cadastro() {
 
   return (
     <main className="auth-page">
+      <AuthLado />
       <div className="auth-page__container">
         <div className="auth-page__cabecalho">
           {/* 3.1 — Logo minimalista */}

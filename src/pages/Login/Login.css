@@ -158,6 +158,7 @@
 /* Novo visual das telas de acesso */
 .auth-page {
   position: relative;
+  margin-bottom: -64px;
   background:
     radial-gradient(circle at 15% 20%, rgba(212, 160, 23, 0.22), transparent 34%),
     linear-gradient(135deg, var(--color-surface-alt) 0%, var(--color-bg) 58%);
@@ -219,6 +220,9 @@
   width: 38px;
   height: 38px;
 }
+.auth-page__lado {
+  display: none;
+}
 @media (min-width: 900px) {
   .auth-page {
     display: grid;
@@ -229,9 +233,8 @@
       radial-gradient(circle at 18% 24%, rgba(212, 160, 23, 0.28), transparent 30%),
       linear-gradient(90deg, var(--color-brown-dark) 0 50%, var(--color-bg) 50% 100%);
   }
-  .auth-page::before {
-    content: 'Carne boa,\A da nossa região';
-    white-space: pre-line;
+  .auth-page__lado {
+    display: block;
     grid-column: 1;
     grid-row: 1;
     position: sticky;
@@ -239,20 +242,16 @@
     align-self: start;
     padding-left: 2vw;
     max-width: 420px;
+  }
+  .auth-page__lado h2 {
     color: #f7ead2;
     font-family: var(--font-display);
     font-size: clamp(2.4rem, 4.5vw, 3.4rem);
     font-weight: 700;
     line-height: 1.15;
   }
-  .auth-page::after {
-    content: 'Compre e venda carnes direto com quem é daqui, pelo WhatsApp.';
-    grid-column: 1;
-    grid-row: 1;
-    position: sticky;
-    top: calc(var(--header-height) + 16vh + 170px);
-    align-self: start;
-    padding-left: 2vw;
+  .auth-page__lado p {
+    margin-top: var(--space-4);
     max-width: 380px;
     color: rgba(247, 234, 210, 0.82);
     font-size: var(--font-size-lg);
