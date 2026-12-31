@@ -5,11 +5,11 @@
 //  - 3.1 / 4.1 Logo minimalista (componente <Logo />)
 //  - 5.1 Removido botão "Criar conta" duplicado no header
 //        (aqui só autenticado vê login ou conta)
-//  - 5.2 Quando logado: nav mostra apenas Logo, Produtos, Conta
+//  - Início e Produtos para todos; vendedor vê Novo anúncio
 // ==========================================================
 
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useAuth } from '../../hooks/useAuth.js';
 import Logo from '../Logo/Logo.jsx';
 import './Header.css';
@@ -20,24 +20,59 @@ export default function Header() {
   const location = useLocation();
   const [menuAberto, setMenuAberto] = useState(false);
   const [userMenuAberto, setUserMenuAberto] = useState(false);
+  const userMenuRef = useRef(null);
+  const headerRef = useRef(null);
+
+  const fecharMenus = () => {
+    setMenuAberto(false);
+    setUserMenuAberto(false);
+  };
+
+  // Ao trocar de página, nenhum menu pode continuar aberto por cima dela.
+  useEffect(() => {
+    fecharMenus();
+  }, [location.pathname, location.search]);
+
+  // Os menus também fecham ao clicar fora deles ou apertar Esc.
+  useEffect(() => {
+    if (!menuAberto && !userMenuAberto) return undefined;
+
+    const fecharAoClicarFora = (event) => {
+      if (menuAberto && !headerRef.current?.contains(event.target)) {
+        fecharMenus();
+        return;
+      }
+
+      if (!userMenuRef.current?.contains(event.target)) {
+        setUserMenuAberto(false);
+      }
+    };
+
+    const fecharComEsc = (event) => {
+      if (event.key === 'Escape') fecharMenus();
+    };
+
+    document.addEventListener('mousedown', fecharAoClicarFora);
+    document.addEventListener('keydown', fecharComEsc);
+    return () => {
+      document.removeEventListener('mousedown', fecharAoClicarFora);
+      document.removeEventListener('keydown', fecharComEsc);
+    };
+  }, [menuAberto, userMenuAberto]);
 
   const handleLogout = async () => {
+    fecharMenus();
     await logout();
-    setUserMenuAberto(false);
     navigate('/');
   };
 
-  // 5.2 — Para visitantes: Início + Produtos. Para autenticados: só Produtos.
-  const linksPublicos = [
+  const links = [
     { to: '/', label: 'Início' },
     { to: '/anuncios', label: 'Produtos' },
+    ...(isVendedor || isAdmin
+      ? [{ to: '/novo-anuncio', label: '+ Novo anúncio', destaque: true }]
+      : []),
   ];
-
-  const linksLogado = [
-    { to: '/anuncios', label: 'Produtos' },
-  ];
-
-  const links = estaAutenticado ? linksLogado : linksPublicos;
 
   const isActive = (path) => {
     if (path === '/') return location.pathname === '/';
@@ -45,10 +80,10 @@ export default function Header() {
   };
 
   return (
-    <header className="header">
+    <header className="header" ref={headerRef}>
       <div className="container header__container">
         {/* 3.1 / 4.1 — Logo minimalista */}
-        <Link to="/" className="header__logo" onClick={() => setMenuAberto(false)}>
+        <Link to="/" className="header__logo" onClick={fecharMenus}>
           <Logo size="sm" />
         </Link>
 
@@ -69,8 +104,8 @@ export default function Header() {
               <li key={link.to}>
                 <Link
                   to={link.to}
-                  className={`header__link ${isActive(link.to) ? 'header__link--active' : ''}`}
-                  onClick={() => setMenuAberto(false)}
+                  className={`header__link ${link.destaque ? 'header__link--destaque' : ''} ${isActive(link.to) ? 'header__link--active' : ''}`}
+                  onClick={fecharMenus}
                 >
                   {link.label}
                 </Link>
@@ -81,7 +116,7 @@ export default function Header() {
           {/* Ações do usuário */}
           <div className="header__acoes">
             {estaAutenticado ? (
-              <div className="header__user-menu">
+              <div className="header__user-menu" ref={userMenuRef}>
                 <button
                   className="header__user-btn"
                   onClick={() => setUserMenuAberto(!userMenuAberto)}
@@ -108,28 +143,28 @@ export default function Header() {
                         {usuario?.tipoUsuario === 'COMPRADOR' && 'Comprador'}
                       </span>
                     </div>
-                    <Link to="/perfil" className="header__dropdown-item" onClick={() => setUserMenuAberto(false)}>
+                    <Link to="/perfil" className="header__dropdown-item" onClick={fecharMenus}>
                       👤 Meu perfil
                     </Link>
-                    <Link to="/perfil/senha" className="header__dropdown-item" onClick={() => setUserMenuAberto(false)}>
+                    <Link to="/perfil/senha" className="header__dropdown-item" onClick={fecharMenus}>
                       🔑 Alterar senha
                     </Link>
                     {(isVendedor || isAdmin) && (
-                      <Link to="/meus-anuncios" className="header__dropdown-item" onClick={() => setUserMenuAberto(false)}>
+                      <Link to="/meus-anuncios" className="header__dropdown-item" onClick={fecharMenus}>
                         📦 Meus anúncios
                       </Link>
                     )}
                     {(isVendedor || isAdmin) && (
-                      <Link to="/dashboard" className="header__dropdown-item" onClick={() => setUserMenuAberto(false)}>
+                      <Link to="/dashboard" className="header__dropdown-item" onClick={fecharMenus}>
                         📊 Dashboard
                       </Link>
                     )}
                     {isAdmin && (
-                      <Link to="/admin" className="header__dropdown-item" onClick={() => setUserMenuAberto(false)}>
+                      <Link to="/admin" className="header__dropdown-item" onClick={fecharMenus}>
                         🛠 Administração
                       </Link>
                     )}
-                    <Link to="/premium" className="header__dropdown-item" onClick={() => setUserMenuAberto(false)}>
+                    <Link to="/premium" className="header__dropdown-item" onClick={fecharMenus}>
                       ⭐ Premium
                     </Link>
                     <button onClick={handleLogout} className="header__dropdown-item header__dropdown-item--sair">
@@ -141,10 +176,10 @@ export default function Header() {
             ) : (
               <>
                 {/* 5.1 — Visitante vê Login e Criar conta */}
-                <Link to="/login" className="header__btn header__btn--ghost">
+                <Link to="/login" className="header__btn header__btn--ghost" onClick={fecharMenus}>
                   Entrar
                 </Link>
-                <Link to="/cadastro" className="header__btn header__btn--primary">
+                <Link to="/cadastro" className="header__btn header__btn--primary" onClick={fecharMenus}>
                   Criar conta
                 </Link>
               </>
