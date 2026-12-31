@@ -96,10 +96,6 @@ export default function Home() {
       <section className="home__hero">
         <div className="container home__hero-container">
           <div className="home__hero-textos">
-            {/* 1.2 — Logo minimalista em vez do emoji */}
-            <div className="home__hero-tagline">
-              <Logo size="sm" />
-            </div>
             <h1 className="home__hero-titulo">
               Conectando produtores e compradores de <em>carnes</em> em um só lugar.
             </h1>
