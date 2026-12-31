@@ -143,3 +143,103 @@
     padding: var(--space-4);
   }
 }
+
+.dashboard-page__card-icone svg,
+.dashboard-page__atalho-icone svg {
+  width: 22px;
+  height: 22px;
+  color: var(--color-primary);
+}
+
+.dashboard-page__recentes {
+  margin-bottom: var(--space-10);
+}
+
+.dashboard-page__secao-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-4);
+}
+
+.dashboard-page__secao-cabecalho h2 {
+  font-size: var(--font-size-lg);
+}
+
+.dashboard-page__secao-cabecalho a {
+  color: var(--color-primary);
+  font-weight: 600;
+  font-size: var(--font-size-sm);
+}
+
+.dashboard-page__recentes-lista {
+  list-style: none;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.dashboard-page__recente {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+}
+
+.dashboard-page__recentes-lista li + li {
+  border-top: 1px solid var(--color-border);
+}
+
+.dashboard-page__recente:hover {
+  background-color: var(--color-surface-alt);
+}
+
+.dashboard-page__recente-titulo {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.dashboard-page__recente-status {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.dashboard-page__atalho {
+  flex-direction: row;
+  align-items: center;
+}
+
+.dashboard-page__atalho-icone {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-surface-alt);
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.dashboard-page__atalho-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.dashboard-page__atalho-seta {
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 480px) {
+  .dashboard-page__recente {
+    grid-template-columns: 1fr auto;
+    padding: var(--space-4);
+  }
+
+  .dashboard-page__recente-status {
+    display: none;
+  }
+}
