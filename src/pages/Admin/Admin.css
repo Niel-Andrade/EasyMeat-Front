@@ -14,7 +14,8 @@
 }
 
 .admin-page__cabecalho h1 {
-  font-size: var(--font-size-2xl);
+  color: var(--color-brown-dark);
+  font-size: var(--font-size-3xl);
   margin-bottom: var(--space-1);
 }
 
@@ -39,10 +40,12 @@
   background-color: var(--color-surface);
   padding: var(--space-5);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
   display: flex;
   align-items: center;
   gap: var(--space-4);
+  min-width: 0;
 }
 
 .admin-page__stat-icone,
@@ -53,6 +56,7 @@
   align-items: center;
   justify-content: center;
   background-color: var(--color-surface-alt);
+  border: 1px solid var(--color-accent);
   color: var(--color-primary);
   border-radius: var(--radius-full);
   flex-shrink: 0;
@@ -66,6 +70,8 @@
 
 .admin-page__stat strong {
   display: block;
+  font-family: var(--font-display);
+  color: var(--color-brown-dark);
   font-size: var(--font-size-2xl);
   font-weight: var(--font-weight-extrabold);
   line-height: 1;
@@ -78,7 +84,8 @@
 }
 
 .admin-page__atalhos h2 {
-  font-size: var(--font-size-lg);
+  color: var(--color-brown-dark);
+  font-size: var(--font-size-xl);
   margin-bottom: var(--space-4);
 }
 
@@ -93,15 +100,19 @@
   background-color: var(--color-surface);
   padding: var(--space-5);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  transition: border-color var(--transition-base);
+  min-height: 72px;
+  transition: border-color var(--transition-base), box-shadow var(--transition-base), transform var(--transition-base);
 }
 
 .admin-page__atalho:hover {
-  border-color: var(--color-primary);
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
 }
 
 .admin-page__atalho strong {

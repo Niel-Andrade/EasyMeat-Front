@@ -101,7 +101,7 @@ export default function AdminUsuarios() {
           <ErrorState mensagem={erro} onRetry={carregar} />
         ) : usuariosFiltrados.length === 0 ? (
           <EmptyState
-            icone="👥"
+            icone={null}
             titulo="Nenhum usuário encontrado"
             mensagem={filtro ? 'Tente ajustar a busca.' : 'A plataforma ainda não tem usuários cadastrados.'}
           />

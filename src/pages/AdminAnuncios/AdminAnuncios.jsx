@@ -113,7 +113,7 @@ export default function AdminAnuncios() {
           <ErrorState mensagem={erro} onRetry={carregar} />
         ) : filtrados.length === 0 ? (
           <EmptyState
-            icone="📦"
+            icone={null}
             titulo="Nenhum anúncio encontrado"
             mensagem={filtro ? 'Tente ajustar a busca.' : 'A plataforma ainda não tem anúncios publicados.'}
           />

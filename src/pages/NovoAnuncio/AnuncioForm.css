@@ -1,75 +1,82 @@
 .anuncio-form {
-  background: var(--color-surface, #fff);
-  border-radius: 12px;
-  padding: 24px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8);
+  box-shadow: var(--shadow-md);
+  width: calc(100% - var(--space-8));
   max-width: 760px;
-  margin: 24px auto;
+  margin: var(--space-8) auto var(--space-16);
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: var(--space-5);
 }
 
 .anuncio-form__titulo {
-  margin: 0 0 8px;
-  color: var(--color-primary, #8B2E1A);
-  font-size: 1.6rem;
-  font-weight: 700;
+  margin: 0 0 var(--space-2);
+  color: var(--color-brown-dark);
+  font-family: var(--font-display);
+  font-size: var(--font-size-3xl);
+  line-height: 1.15;
 }
 
 .anuncio-form__alerta {
-  padding: 10px 14px;
-  border-radius: 8px;
-  font-size: 0.95rem;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
 }
 .anuncio-form__alerta--erro {
-  background: #fdecea;
+  background: var(--color-error-light);
   color: var(--color-error);
-  border: 1px solid #f5c2c0;
+  border: 1px solid var(--color-error);
 }
 .anuncio-form__alerta--sucesso {
-  background: #e7f5ea;
-  color: #1e7a3a;
-  border: 1px solid #b8e0c2;
+  background: var(--color-success-light);
+  color: var(--color-success);
+  border: 1px solid var(--color-success);
 }
 
 .anuncio-form__secao {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
 }
 
 .anuncio-form__linha {
   display: grid;
-  grid-template-columns: 1fr 1fr auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
   align-items: end;
-  gap: 12px;
+  gap: var(--space-3);
 }
 
 .anuncio-form__campo {
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-2);
 }
 
 .anuncio-form__label {
-  font-weight: 600;
-  font-size: 0.92rem;
+  color: var(--color-brown-dark);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
 }
 
 .anuncio-form__campo textarea {
   width: 100%;
-  border: 1px solid var(--color-border, #ddd);
-  border-radius: 8px;
-  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg);
+  padding: var(--space-3) var(--space-4);
   font-family: inherit;
   font-size: 1rem;
   resize: vertical;
 }
 .anuncio-form__campo textarea:focus {
   outline: none;
-  border-color: var(--color-primary, #8B2E1A);
-  box-shadow: 0 0 0 3px rgba(139, 46, 26, 0.12);
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-focus);
 }
 .anuncio-form__campo textarea.input--erro {
   border-color: var(--color-error);
@@ -81,7 +88,7 @@
 
 .anuncio-form__sugestao {
   font-size: 0.85rem;
-  color: var(--color-text-muted, #777);
+  color: var(--color-text-muted);
   padding-bottom: 8px;
   white-space: nowrap;
 }
@@ -89,16 +96,17 @@
 .anuncio-form__previews {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-  gap: 10px;
-  margin-top: 10px;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
 }
 
 .anuncio-form__preview-item {
   position: relative;
-  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
   overflow: hidden;
   aspect-ratio: 1;
-  background: #f5f5f5;
+  background: var(--color-surface-alt);
 }
 .anuncio-form__preview-item img {
   width: 100%;
@@ -109,40 +117,62 @@
   position: absolute;
   top: 4px;
   right: 4px;
-  background: rgba(0, 0, 0, 0.65);
+  background: rgba(46, 18, 8, 0.78);
   color: #fff;
   border: none;
   border-radius: 50%;
-  width: 26px;
-  height: 26px;
+  width: 36px;
+  height: 36px;
   cursor: pointer;
   font-size: 1.1rem;
   line-height: 1;
 }
 
 .anuncio-form__checkbox {
-  background: #fafafa;
-  border: 1px solid var(--color-border, #eee);
-  border-radius: 8px;
-  padding: 12px 14px;
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
 }
 .anuncio-form__checkbox label {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-3);
+  min-height: 44px;
   cursor: pointer;
+  font-weight: var(--font-weight-semibold);
 }
 
 .anuncio-form__acoes {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 12px;
-  margin-top: 8px;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.anuncio-form__acoes .btn {
+  min-height: 48px;
 }
 
 @media (max-width: 768px) {
+  .anuncio-form {
+    width: calc(100% - var(--space-8));
+    padding: var(--space-5);
+    margin-top: var(--space-6);
+  }
   .anuncio-form__secao,
   .anuncio-form__linha {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .anuncio-form__sugestao {
+    white-space: normal;
+    padding-bottom: 0;
+  }
+  .anuncio-form__acoes {
+    flex-direction: column-reverse;
+  }
+  .anuncio-form__acoes .btn {
+    width: 100%;
   }
 }

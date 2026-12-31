@@ -188,7 +188,7 @@ export default function Perfil() {
               {usuario?.foto ? (
                 <img src={usuario.foto} alt={usuario.nome} />
               ) : (
-                <span>{usuario?.nome?.charAt(0)?.toUpperCase() || '👤'}</span>
+                <span>{usuario?.nome?.charAt(0)?.toUpperCase() || '?'}</span>
               )}
             </div>
             <h2>{usuario?.nome}</h2>
@@ -205,7 +205,7 @@ export default function Perfil() {
               onClick={handleSelecionarFoto}
               disabled={uploading}
             >
-              {uploading ? 'Enviando...' : '📷 Alterar foto'}
+              {uploading ? 'Enviando...' : 'Alterar foto'}
             </button>
             <input
               ref={inputFotoRef}
@@ -217,10 +217,10 @@ export default function Perfil() {
 
             <div className="perfil-page__acoes">
               <Link to="/perfil/senha" className="btn btn--secondary btn--md btn--full">
-                🔑 Alterar senha
+                Alterar senha
               </Link>
               <button onClick={logout} className="btn btn--danger btn--md btn--full">
-                🚪 Sair
+                Sair
               </button>
             </div>
           </aside>

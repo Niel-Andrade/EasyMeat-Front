@@ -131,7 +131,7 @@ export default function MeusAnuncios() {
           <ErrorState mensagem={erro} onRetry={carregar} />
         ) : anunciosFiltrados.length === 0 ? (
           <EmptyState
-            icone="📦"
+            icone={null}
             titulo={anuncios.length === 0 ? 'Você ainda não tem anúncios' : 'Nenhum anúncio aqui'}
             mensagem={anuncios.length === 0
               ? 'Crie seu primeiro anúncio e comece a receber contatos de compradores.'
@@ -159,7 +159,7 @@ export default function MeusAnuncios() {
                     {a.imagem || (a.imagens && a.imagens[0]) ? (
                       <img src={a.imagem || a.imagens[0]} alt={a.titulo} />
                     ) : (
-                      <span aria-hidden="true">🥩</span>
+                      <img src="/logo.svg" alt="" aria-hidden="true" className="meu-anuncio-item__logo" />
                     )}
                   </Link>
 
@@ -180,7 +180,7 @@ export default function MeusAnuncios() {
                       <span><strong>Preço:</strong> {formatarMoeda(a.preco)}{unidadeSigla && `/${unidadeSigla}`}</span>
                       <span><strong>Qtd:</strong> {a.quantidade != null ? `${formatarQuantidade(a.quantidade)}${unidadeSigla ? ` ${unidadeSigla}` : ''}` : '-'}</span>
                       <span><strong>Local:</strong> {a.cidade}{a.estado && `, ${a.estado}`}</span>
-                      {a.visualizacoes != null && <span><strong>👁:</strong> {a.visualizacoes}</span>}
+                      {a.visualizacoes != null && <span><strong>Visualizações:</strong> {a.visualizacoes}</span>}
                     </div>
                   </div>
 
