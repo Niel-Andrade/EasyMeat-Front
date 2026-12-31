@@ -60,7 +60,26 @@ export default function Home() {
   }, []);
 
   // 5.1 — CTA adapta-se conforme autenticação
-  const destinoCta = estaAutenticado ? '/anuncios' : '/cadastro';
+  const ctaFinal = (isVendedor || isAdmin)
+    ? {
+        titulo: 'Pronto para anunciar?',
+        texto: 'Publique um produto ou acompanhe os anúncios que você já tem na plataforma.',
+        principal: { to: '/novo-anuncio', label: 'Novo anúncio' },
+        secundaria: { to: '/meus-anuncios', label: 'Meus anúncios' },
+      }
+    : estaAutenticado
+      ? {
+          titulo: 'Pronto para comprar carne?',
+          texto: 'Veja os produtos anunciados na região e fale direto com o vendedor pelo WhatsApp.',
+          principal: { to: '/anuncios', label: 'Ver produtos' },
+          secundaria: { to: '/perfil', label: 'Meu perfil' },
+        }
+      : {
+          titulo: 'Pronto para vender ou comprar carne?',
+          texto: 'Crie sua conta e conecte-se com vendedores e compradores das cidades vizinhas.',
+          principal: { to: '/cadastro', label: 'Criar conta grátis' },
+          secundaria: { to: '/anuncios', label: 'Explorar catálogo' },
+        };
 
   // "Anunciar produto": vendedor vai direto criar o anúncio;
   // comprador vê os planos (área de vendedor explicada lá);
@@ -101,16 +120,16 @@ export default function Home() {
 
             <div className="home__hero-stats">
               <div className="home__hero-stat">
-                <strong>+500</strong>
-                <span>Anunciantes</span>
+                <strong>3</strong>
+                <span>Categorias de carne</span>
               </div>
               <div className="home__hero-stat">
-                <strong>+2.000</strong>
-                <span>Anúncios ativos</span>
+                <strong>Região</strong>
+                <span>Cidades vizinhas</span>
               </div>
               <div className="home__hero-stat">
-                <strong>26</strong>
-                <span>Estados atendidos</span>
+                <strong>Direto</strong>
+                <span>Contato no WhatsApp</span>
               </div>
             </div>
           </div>
@@ -118,18 +137,18 @@ export default function Home() {
           <div className="home__hero-visual" aria-hidden="true">
             <div className="home__hero-card home__hero-card--1">
               <span>🥩</span>
-              <strong>Bovina Premium</strong>
-              <em>R$ 38,90/kg</em>
+              <strong>Bovina</strong>
+              <em>Cortes para o dia a dia</em>
             </div>
             <div className="home__hero-card home__hero-card--2">
               <span>🐔</span>
-              <strong>Frango Caipira</strong>
-              <em>R$ 14,50/kg</em>
+              <strong>Frango</strong>
+              <em>Da nossa região</em>
             </div>
             <div className="home__hero-card home__hero-card--3">
               <span>⭐</span>
               <strong>Destaque</strong>
-              <em>Visibilidade máxima</em>
+              <em>Mais visibilidade</em>
             </div>
           </div>
         </div>
@@ -229,8 +248,10 @@ export default function Home() {
           <div className="home__como-grid">
             <div className="home__como-card">
               <div className="home__como-numero">1</div>
-              <h3>Crie sua conta</h3>
-              <p>Cadastro gratuito em menos de 1 minuto. Escolha ser comprador ou vendedor.</p>
+              <h3>{estaAutenticado ? 'Conta pronta' : 'Crie sua conta'}</h3>
+              <p>{estaAutenticado
+                ? 'Você já está logado. É só pesquisar produtos ou anunciar, conforme o seu tipo de conta.'
+                : 'Cadastro gratuito em menos de 1 minuto. Escolha ser comprador ou vendedor.'}</p>
             </div>
             <div className="home__como-card">
               <div className="home__como-numero">2</div>
@@ -264,15 +285,17 @@ export default function Home() {
       <section className="home__cta">
         <div className="container home__cta-container">
           <div>
-            <h2>Pronto para vender ou comprar carne?</h2>
-            <p>Junte-se a centenas de produtores e compradores que já fazem negócios pela Easy Meat.</p>
+            <h2>{ctaFinal.titulo}</h2>
+            <p>{ctaFinal.texto}</p>
           </div>
           <div className="home__cta-acoes">
             {/* 5.1 — Adapta ao estado de autenticação */}
-            <Link to={destinoCta} className="home__cta-btn primary">
-              {estaAutenticado ? 'Ver produtos' : 'Criar conta grátis'}
+            <Link to={ctaFinal.principal.to} className="home__cta-btn primary">
+              {ctaFinal.principal.label}
             </Link>
-            <Link to="/anuncios" className="home__cta-btn ghost">Explorar catálogo</Link>
+            <Link to={ctaFinal.secundaria.to} className="home__cta-btn ghost">
+              {ctaFinal.secundaria.label}
+            </Link>
           </div>
         </div>
       </section>

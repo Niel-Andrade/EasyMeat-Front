@@ -59,7 +59,9 @@ export default function Premium() {
       const planoNome = PLANOS.find((p) => p.id === confirmando)?.nome;
       setMensagem({
         tipo: 'sucesso',
-        texto: `Plano ${planoNome} ativado com sucesso! 🎉`,
+        texto: confirmando === 'free'
+          ? 'Você voltou para o plano Gratuito.'
+          : `Plano ${planoNome} ativado com sucesso! 🎉`,
       });
     } catch (e) {
       setMensagem({ tipo: 'erro', texto: e.message || 'Erro ao ativar plano.' });
@@ -111,11 +113,11 @@ export default function Premium() {
           <div className="premium-page__faq-grid">
             <div className="premium-page__faq-item">
               <strong>Como funciona o destaque?</strong>
-              <p>Seus anúncios aparecem primeiro nas buscas e recebem um selo premium para chamar atenção dos compradores.</p>
+              <p>Anúncios em destaque aparecem intercalados entre os demais na listagem e na seção de destaques da página inicial, com um selo de destaque.</p>
             </div>
             <div className="premium-page__faq-item">
               <strong>Posso cancelar a qualquer momento?</strong>
-              <p>Sim. No MVP a ativação é revertida manualmente pela área administrativa.</p>
+              <p>Sim. É só voltar para o plano gratuito nesta mesma página, quando quiser.</p>
             </div>
             <div className="premium-page__faq-item">
               <strong>O pagamento é processado agora?</strong>
@@ -132,23 +134,32 @@ export default function Premium() {
       <Modal
         aberto={Boolean(confirmando)}
         onFechar={() => setConfirmando(null)}
-        titulo="Confirmar ativação"
+        titulo={confirmando === 'free' ? 'Voltar ao plano gratuito' : 'Confirmar ativação'}
         footer={
           <>
             <Button variant="ghost" onClick={() => setConfirmando(null)}>
               Cancelar
             </Button>
             <Button variant="primary" onClick={confirmarAtivacao} loading={ativando}>
-              Sim, ativar
+              {confirmando === 'free' ? 'Sim, voltar ao gratuito' : 'Sim, ativar'}
             </Button>
           </>
         }
       >
-        <p>
-          Você está ativando o plano{' '}
-          <strong>{PLANOS.find((p) => p.id === confirmando)?.nome}</strong>.
-          Esta ação será <em>simulada</em> (MVP) e aplicará os benefícios imediatamente.
-        </p>
+        {confirmando === 'free' ? (
+          <p>
+            Você vai sair do plano pago e voltar para o plano{' '}
+            <strong>Gratuito</strong>. Seus anúncios continuam publicados,
+            só sem os benefícios de destaque do plano pago.
+          </p>
+        ) : (
+          <p>
+            Você está ativando o plano{' '}
+            <strong>{PLANOS.find((p) => p.id === confirmando)?.nome}</strong>.
+            Nesta versão a ativação é <em>simulada</em> (MVP): nenhum
+            pagamento real será feito.
+          </p>
+        )}
       </Modal>
     </main>
   );
