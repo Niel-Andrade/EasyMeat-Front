@@ -9,7 +9,7 @@
 // ==========================================================
 
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth.js';
 import { useForm } from '../../hooks/useForm.js';
 import { validarCadastro } from '../../utils/validators.js';
@@ -25,6 +25,7 @@ import './Cadastro.css';
 export default function Cadastro() {
   const { register } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
 
   const { valores, erros, enviando, setCampo, submeter } = useForm(
     {
@@ -37,7 +38,7 @@ export default function Cadastro() {
       cep: '',
       cidade: '',
       estado: '',
-      tipoUsuario: 'COMPRADOR',
+      tipoUsuario: searchParams.get('tipo') === 'VENDEDOR' ? 'VENDEDOR' : 'COMPRADOR',
     },
     validarCadastro
   );

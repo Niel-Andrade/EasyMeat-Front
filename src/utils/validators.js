@@ -129,11 +129,14 @@ export const validarAnuncio = (dados) => {
  */
 export const validarAlteracaoSenha = (dados) => {
   const erros = {};
-  if (!isValidPassword(dados.senhaAtual)) {
+  if (!dados.senhaAtual) {
     erros.senhaAtual = 'Senha atual obrigatória.';
   }
   if (!isValidPassword(dados.novaSenha)) {
     erros.novaSenha = 'A nova senha deve ter no mínimo 6 caracteres.';
+  }
+  if (dados.novaSenha && dados.novaSenha === dados.senhaAtual) {
+    erros.novaSenha = 'A nova senha precisa ser diferente da atual.';
   }
   if (!passwordsMatch(dados.novaSenha, dados.confirmarNovaSenha)) {
     erros.confirmarNovaSenha = 'As senhas não coincidem.';

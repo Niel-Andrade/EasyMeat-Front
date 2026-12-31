@@ -92,6 +92,7 @@ export default function RedefinirSenha() {
             onChange={handleChange}
             placeholder="Mínimo 6 caracteres"
             obrigatorio
+            autoComplete="new-password"
           />
           <Input
             label="Confirmar nova senha"
@@ -101,12 +102,18 @@ export default function RedefinirSenha() {
             onChange={handleChange}
             placeholder="Repita a nova senha"
             obrigatorio
+            autoComplete="new-password"
           />
 
           <Button type="submit" variant="primary" fullWidth loading={loading}>
             Redefinir senha
           </Button>
         </form>
+
+        <div className="auth-page__rodape">
+          O link expirou ou não funcionou?{' '}
+          <Link to="/recuperar-senha" className="auth-page__link">Pedir um novo link</Link>
+        </div>
       </div>
     </main>
   );

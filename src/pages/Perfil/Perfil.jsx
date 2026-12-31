@@ -29,6 +29,7 @@ export default function Perfil() {
   const inputFotoRef = useRef(null);
   const [modalFotoAberto, setModalFotoAberto] = useState(false);
   const [previewFoto, setPreviewFoto] = useState(null);
+  const [erroFoto, setErroFoto] = useState(null);
 
   // 5.3 — modal de confirmação de senha
   const [modalSenhaAberto, setModalSenhaAberto] = useState(false);
@@ -37,7 +38,7 @@ export default function Perfil() {
   const [dadosPendentes, setDadosPendentes] = useState(null);
 
   useEffect(() => {
-    if (usuario) {
+    if (usuario && !form) {
       setForm({
         nome: usuario.nome || '',
         email: usuario.email || '',
@@ -46,7 +47,7 @@ export default function Perfil() {
         estado: usuario.estado || '',
       });
     }
-  }, [usuario]);
+  }, [usuario, form]);
 
   if (!form) return null;
 
@@ -129,11 +130,13 @@ export default function Perfil() {
     const validacao = validarImagem(file);
     if (!validacao.valido) {
       setMensagem({ tipo: 'erro', texto: validacao.erro });
+      if (inputFotoRef.current) inputFotoRef.current.value = '';
       return;
     }
     try {
       const base64 = await fileToBase64(file);
       setPreviewFoto(base64);
+      setErroFoto(null);
       setModalFotoAberto(true);
     } catch {
       setMensagem({ tipo: 'erro', texto: 'Erro ao processar imagem.' });
@@ -143,6 +146,7 @@ export default function Perfil() {
   const confirmarUploadFoto = async () => {
     if (!previewFoto) return;
     setUploading(true);
+    setErroFoto(null);
     try {
       const res = await fetch(previewFoto);
       const blob = await res.blob();
@@ -153,7 +157,7 @@ export default function Perfil() {
       setMensagem({ tipo: 'sucesso', texto: 'Foto atualizada com sucesso!' });
       setModalFotoAberto(false);
     } catch (err) {
-      setMensagem({ tipo: 'erro', texto: err.message || 'Erro ao enviar foto.' });
+      setErroFoto(err.message || 'Erro ao enviar foto. Tente de novo.');
     } finally {
       setUploading(false);
       if (inputFotoRef.current) inputFotoRef.current.value = '';
@@ -289,11 +293,19 @@ export default function Perfil() {
       {/* ============ MODAL CONFIRMAÇÃO FOTO ============ */}
       <Modal
         aberto={modalFotoAberto}
-        onFechar={() => setModalFotoAberto(false)}
+        onFechar={() => {
+          setModalFotoAberto(false);
+          setErroFoto(null);
+          if (inputFotoRef.current) inputFotoRef.current.value = '';
+        }}
         titulo="Confirmar nova foto"
         footer={
           <>
-            <Button variant="ghost" onClick={() => setModalFotoAberto(false)}>
+            <Button variant="ghost" onClick={() => {
+              setModalFotoAberto(false);
+              setErroFoto(null);
+              if (inputFotoRef.current) inputFotoRef.current.value = '';
+            }}>
               Cancelar
             </Button>
             <Button variant="primary" onClick={confirmarUploadFoto} loading={uploading}>
@@ -305,6 +317,7 @@ export default function Perfil() {
         <div className="perfil-page__preview-wrapper">
           {previewFoto && <img src={previewFoto} alt="Preview" className="perfil-page__preview-img" />}
           <p>Tem certeza que deseja usar esta imagem como foto de perfil?</p>
+          {erroFoto && <p role="alert" style={{ color: 'var(--color-error)' }}>{erroFoto}</p>}
         </div>
       </Modal>
 

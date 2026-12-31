@@ -141,3 +141,6 @@ export const fileToBase64 = (file) => {
     reader.readAsDataURL(file);
   });
 };
+
+export const removerAcentos = (texto) =>
+  String(texto || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();

@@ -1,16 +1,16 @@
-/* ==========================================================
-   Tabelas Administrativas (compartilhado)
-   ========================================================== */
+/* Tabelas administrativas (compartilhado) */
 
 .admin-tabela__wrapper {
   background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .admin-tabela {
   width: 100%;
+  min-width: 760px;
   border-collapse: collapse;
   font-size: var(--font-size-sm);
 }
@@ -20,6 +20,11 @@
   padding: var(--space-3) var(--space-4);
   text-align: left;
   border-bottom: 1px solid var(--color-divider);
+  vertical-align: middle;
+}
+
+.admin-tabela tbody tr:last-child td {
+  border-bottom: none;
 }
 
 .admin-tabela th {
@@ -29,6 +34,7 @@
   text-transform: uppercase;
   font-size: var(--font-size-xs);
   letter-spacing: 0.5px;
+  white-space: nowrap;
 }
 
 .admin-tabela tbody tr:hover {
@@ -37,10 +43,12 @@
 
 .admin-tabela__busca {
   padding: var(--space-2) var(--space-4);
-  border: 1.5px solid var(--color-border);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   font-size: var(--font-size-sm);
-  min-width: 280px;
+  width: min(340px, 100%);
+  background-color: var(--color-surface);
+  color: var(--color-text);
 }
 
 .admin-tabela__busca:focus {
@@ -75,6 +83,21 @@
   object-fit: cover;
 }
 
+.admin-tabela__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.admin-tabela__sem-acao {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
 .admin-tabela__tag {
   display: inline-block;
   padding: var(--space-1) var(--space-3);
@@ -83,10 +106,26 @@
   font-weight: var(--font-weight-bold);
   text-transform: uppercase;
   letter-spacing: 0.5px;
+  white-space: nowrap;
 }
 
 .admin-tabela__tag--comprador { background-color: var(--color-info-light); color: var(--color-info); }
 .admin-tabela__tag--vendedor { background-color: var(--color-success-light); color: var(--color-success); }
 .admin-tabela__tag--admin { background-color: var(--color-primary); color: var(--color-text-inverse); }
-.admin-tabela__tag--ativo { background-color: var(--color-success-light); color: var(--color-success); }
-.admin-tabela__tag--bloqueado { background-color: var(--color-error-light); color: var(--color-error); }
+.admin-tabela__tag--ativo,
+.admin-tabela__tag--success { background-color: var(--color-success-light); color: var(--color-success); }
+.admin-tabela__tag--bloqueado,
+.admin-tabela__tag--error { background-color: var(--color-error-light); color: var(--color-error); }
+.admin-tabela__tag--warning { background-color: var(--color-warning-light, #fff3d6); color: var(--color-warning, #8a5a00); }
+.admin-tabela__tag--info { background-color: var(--color-info-light); color: var(--color-info); }
+
+@media (max-width: 640px) {
+  .admin-tabela__busca {
+    width: 100%;
+  }
+
+  .admin-tabela th,
+  .admin-tabela td {
+    padding: var(--space-2) var(--space-3);
+  }
+}

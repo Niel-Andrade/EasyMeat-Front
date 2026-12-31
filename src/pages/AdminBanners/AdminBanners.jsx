@@ -25,6 +25,8 @@ export default function AdminBanners() {
   const [modalRemover, setModalRemover] = useState(null);
   const [removendo, setRemovendo] = useState(false);
   const [erroForm, setErroForm] = useState({});
+  const [editando, setEditando] = useState(null);
+  const [alternando, setAlternando] = useState(null);
   const inputImagemRef = useRef(null);
 
   const [form, setForm] = useState({
@@ -53,12 +55,44 @@ export default function AdminBanners() {
     carregar();
   }, []);
 
+  const fecharModal = () => {
+    setModalAberto(false);
+    setEditando(null);
+    setArquivoImagem(null);
+    if (previewImagem && previewImagem.startsWith('blob:')) URL.revokeObjectURL(previewImagem);
+    setPreviewImagem(null);
+    if (inputImagemRef.current) inputImagemRef.current.value = '';
+  };
+
   const abrirModalCriar = () => {
+    setEditando(null);
     setForm({ titulo: '', link: '', ativo: true });
     setArquivoImagem(null);
     setPreviewImagem(null);
     setErroForm({});
     setModalAberto(true);
+  };
+
+  const abrirModalEditar = (banner) => {
+    setEditando(banner);
+    setForm({ titulo: banner.titulo || '', link: banner.link || '', ativo: Boolean(banner.ativo) });
+    setArquivoImagem(null);
+    setPreviewImagem(banner.imagem || null);
+    setErroForm({});
+    setModalAberto(true);
+  };
+
+  const normalizarLink = (link) => {
+    const texto = String(link || '').trim();
+    if (!texto) return '';
+    const comProtocolo = /^https?:\/\//i.test(texto) ? texto : `https://${texto}`;
+    try {
+      const url = new URL(comProtocolo);
+      if (!['http:', 'https:'].includes(url.protocol) || !url.hostname.includes('.')) return null;
+      return url.href;
+    } catch {
+      return null;
+    }
   };
 
   const handleImagem = (e) => {
@@ -67,8 +101,10 @@ export default function AdminBanners() {
     const v = validarImagem(file);
     if (!v.valido) {
       setErroForm({ _form: v.erro });
+      e.target.value = '';
       return;
     }
+    if (previewImagem && previewImagem.startsWith('blob:')) URL.revokeObjectURL(previewImagem);
     setArquivoImagem(file);
     setPreviewImagem(URL.createObjectURL(file));
     setErroForm({});
@@ -77,7 +113,7 @@ export default function AdminBanners() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setErroForm({});
-    if (!arquivoImagem) {
+    if (!editando && !arquivoImagem) {
       setErroForm({ _form: 'Selecione uma imagem para o banner.' });
       return;
     }
@@ -85,18 +121,26 @@ export default function AdminBanners() {
       setErroForm({ titulo: 'Título é obrigatório.' });
       return;
     }
+    const link = normalizarLink(form.link);
+    if (link === null) {
+      setErroForm({ link: 'Informe um link válido, por exemplo www.loja.com.br' });
+      return;
+    }
 
     setSalvando(true);
     try {
       const formData = new FormData();
-      formData.append('titulo', form.titulo);
-      if (form.link) formData.append('link', form.link);
+      formData.append('titulo', form.titulo.trim());
+      formData.append('link', link);
       formData.append('ativo', String(form.ativo));
-      formData.append('imagem', arquivoImagem);
+      if (arquivoImagem) formData.append('imagem', arquivoImagem);
 
-      await bannerService.criarBanner(formData);
-      setModalAberto(false);
-      if (previewImagem) URL.revokeObjectURL(previewImagem);
+      if (editando) {
+        await bannerService.atualizarBanner(editando.id, formData);
+      } else {
+        await bannerService.criarBanner(formData);
+      }
+      fecharModal();
       carregar();
     } catch (err) {
       setErroForm({ _form: err.message });
@@ -120,6 +164,8 @@ export default function AdminBanners() {
   };
 
   const toggleAtivo = async (banner) => {
+    if (alternando) return;
+    setAlternando(banner.id);
     try {
       const fd = new FormData();
       fd.append('ativo', String(!banner.ativo));
@@ -127,6 +173,8 @@ export default function AdminBanners() {
       carregar();
     } catch (e) {
       setErro(e.message);
+    } finally {
+      setAlternando(null);
     }
   };
 
@@ -142,6 +190,12 @@ export default function AdminBanners() {
             + Novo banner
           </Button>
         </header>
+
+        {!loading && !erro && (
+          <p className="admin-page__contagem">
+            {banners.length} {banners.length === 1 ? 'banner cadastrado' : 'banners cadastrados'}
+          </p>
+        )}
 
         {loading ? (
           <Loading texto="Carregando banners..." />
@@ -192,12 +246,23 @@ export default function AdminBanners() {
                     </td>
                     <td>{formatarData(b.criadoEm)}</td>
                     <td>
-                      <Button size="sm" variant={b.ativo ? 'ghost' : 'success'} onClick={() => toggleAtivo(b)}>
-                        {b.ativo ? 'Desativar' : 'Ativar'}
-                      </Button>
-                      <Button size="sm" variant="danger" onClick={() => setModalRemover(b)}>
-                        Remover
-                      </Button>
+                      <div className="admin-tabela__acoes">
+                        <Button size="sm" variant="ghost" onClick={() => abrirModalEditar(b)}>
+                          Editar
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant={b.ativo ? 'ghost' : 'success'}
+                          onClick={() => toggleAtivo(b)}
+                          loading={alternando === b.id}
+                          disabled={Boolean(alternando)}
+                        >
+                          {b.ativo ? 'Desativar' : 'Ativar'}
+                        </Button>
+                        <Button size="sm" variant="danger" onClick={() => setModalRemover(b)}>
+                          Remover
+                        </Button>
+                      </div>
                     </td>
                   </tr>
                 ))}
@@ -210,14 +275,14 @@ export default function AdminBanners() {
       {/* ============ MODAL CRIAR ============ */}
       <Modal
         aberto={modalAberto}
-        onFechar={() => setModalAberto(false)}
-        titulo="Novo banner"
+        onFechar={fecharModal}
+        titulo={editando ? 'Editar banner' : 'Novo banner'}
         tamanho="md"
         footer={
           <>
-            <Button variant="ghost" onClick={() => setModalAberto(false)}>Cancelar</Button>
+            <Button variant="ghost" onClick={fecharModal}>Cancelar</Button>
             <Button variant="primary" onClick={handleSubmit} loading={salvando}>
-              Criar banner
+              {editando ? 'Salvar alterações' : 'Criar banner'}
             </Button>
           </>
         }
@@ -238,15 +303,15 @@ export default function AdminBanners() {
 
           <Input
             label="Link (opcional)"
-            type="url"
             value={form.link}
             onChange={(e) => setForm({ ...form, link: e.target.value })}
-            placeholder="https://..."
-            dica="URL para onde o banner leva ao ser clicado."
+            erro={erroForm.link}
+            placeholder="www.loja.com.br"
+            dica="Para onde o banner leva ao ser clicado. Pode digitar sem https://"
           />
 
           <div>
-            <label className="admin-page__label-banner">Imagem *</label>
+            <label className="admin-page__label-banner">{editando ? 'Imagem (trocar é opcional)' : 'Imagem *'}</label>
             {previewImagem && (
               <div className="admin-banner-preview">
                 <img src={previewImagem} alt="Preview" />
@@ -265,7 +330,7 @@ export default function AdminBanners() {
               onClick={() => inputImagemRef.current?.click()}
               style={{ marginTop: 'var(--space-2)' }}
             >
-              {previewImagem ? '🔄 Trocar imagem' : '📷 Selecionar imagem'}
+              {previewImagem ? 'Trocar imagem' : 'Selecionar imagem'}
             </button>
           </div>
 

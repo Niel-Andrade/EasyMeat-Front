@@ -10,13 +10,15 @@ import { useAuth } from '../../hooks/useAuth.js';
 import Input from '../../components/Input/Input.jsx';
 import Button from '../../components/Button/Button.jsx';
 import Logo from '../../components/Logo/Logo.jsx';
+import { isValidEmail } from '../../utils/validators.js';
 import './Login.css';
 
 export default function Login() {
   const { login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const from = location.state?.from?.pathname || null;
+  const destino = location.state?.from;
+  const from = destino ? `${destino.pathname || ''}${destino.search || ''}` : null;
 
   const [form, setForm] = useState({ email: '', senha: '' });
   const [loading, setLoading] = useState(false);
@@ -30,6 +32,14 @@ export default function Login() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setErroGeral(null);
+    if (!isValidEmail(form.email.trim())) {
+      setErroGeral('Informe um e-mail válido.');
+      return;
+    }
+    if (!form.senha) {
+      setErroGeral('Informe sua senha.');
+      return;
+    }
     setLoading(true);
     try {
       const usuario = await login(form.email.trim(), form.senha);

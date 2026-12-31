@@ -4,7 +4,8 @@
 
 import { useState, useEffect } from 'react';
 import { listarUsuariosAdmin, alterarStatusUsuarioAdmin } from '../../services/adminService.js';
-import { formatarData, formatarTelefone } from '../../utils/formatters.js';
+import { formatarData, formatarTelefone, removerAcentos } from '../../utils/formatters.js';
+import { useAuth } from '../../hooks/useAuth.js';
 import Loading from '../../components/Loading/Loading.jsx';
 import ErrorState from '../../components/ErrorState/ErrorState.jsx';
 import EmptyState from '../../components/EmptyState/EmptyState.jsx';
@@ -14,6 +15,7 @@ import './../Admin/Admin.css';
 import './AdminTabelas.css';
 
 export default function AdminUsuarios() {
+  const { usuario } = useAuth();
   const [usuarios, setUsuarios] = useState([]);
   const [loading, setLoading] = useState(true);
   const [erro, setErro] = useState(null);
@@ -40,6 +42,7 @@ export default function AdminUsuarios() {
 
   const alterarStatus = async () => {
     if (!modalAlterar) return;
+    if (modalAlterar.id === usuario?.id || modalAlterar.tipoUsuario === 'ADMIN') return;
     setSalvando(true);
     setErroAcao(null);
     try {
@@ -55,12 +58,12 @@ export default function AdminUsuarios() {
   };
 
   const usuariosFiltrados = usuarios.filter((u) => {
-    if (!filtro) return true;
-    const busca = filtro.toLowerCase();
+    if (!filtro.trim()) return true;
+    const busca = removerAcentos(filtro.trim());
     return (
-      u.nome?.toLowerCase().includes(busca) ||
-      u.email?.toLowerCase().includes(busca) ||
-      u.cidade?.toLowerCase().includes(busca)
+      removerAcentos(u.nome).includes(busca) ||
+      removerAcentos(u.email).includes(busca) ||
+      removerAcentos(u.cidade).includes(busca)
     );
   });
 
@@ -74,12 +77,19 @@ export default function AdminUsuarios() {
           </div>
           <input
             type="search"
-            placeholder="🔎 Buscar por nome, e-mail ou cidade..."
+            placeholder="Buscar por nome, e-mail ou cidade..."
+            aria-label="Buscar usuários"
             value={filtro}
             onChange={(e) => setFiltro(e.target.value)}
             className="admin-tabela__busca"
           />
         </header>
+
+        {!loading && !erro && (
+          <p className="admin-page__contagem">
+            Mostrando {usuariosFiltrados.length} de {usuarios.length} usuários
+          </p>
+        )}
 
         {erroAcao && !modalAlterar && (
           <div className="auth-page__erro-geral" role="alert">{erroAcao}</div>
@@ -136,13 +146,19 @@ export default function AdminUsuarios() {
                     </td>
                     <td>{formatarData(u.criadoEm)}</td>
                     <td>
-                      <Button
-                        size="sm"
-                        variant={u.status === 'BLOQUEADO' ? 'success' : 'danger'}
-                        onClick={() => setModalAlterar(u)}
-                      >
-                        {u.status === 'BLOQUEADO' ? 'Ativar' : 'Bloquear'}
-                      </Button>
+                      {u.id === usuario?.id ? (
+                        <span className="admin-tabela__sem-acao">Você</span>
+                      ) : u.tipoUsuario === 'ADMIN' ? (
+                        <span className="admin-tabela__sem-acao">Administrador</span>
+                      ) : (
+                        <Button
+                          size="sm"
+                          variant={u.status === 'BLOQUEADO' ? 'success' : 'danger'}
+                          onClick={() => setModalAlterar(u)}
+                        >
+                          {u.status === 'BLOQUEADO' ? 'Ativar' : 'Bloquear'}
+                        </Button>
+                      )}
                     </td>
                   </tr>
                 ))}
