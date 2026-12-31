@@ -6,7 +6,9 @@
 //  - 6.1 Rota detalhe ajustada para /anuncio/:id
 // ==========================================================
 
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
+import { useAuth } from '../hooks/useAuth.js';
+import Loading from '../components/Loading/Loading.jsx';
 
 import ProtectedRoute from '../components/ProtectedRoute/ProtectedRoute.jsx';
 
@@ -40,14 +42,21 @@ import AdminBanners from '../pages/AdminBanners/AdminBanners.jsx';
 
 import NotFound from '../pages/NotFound.jsx';
 
+function SomenteVisitante({ children }) {
+  const { usuario, carregando } = useAuth();
+  if (carregando) return <Loading texto="Verificando sessão..." />;
+  if (usuario) return <Navigate to="/perfil" replace />;
+  return children;
+}
+
 export default function AppRoutes() {
   return (
     <Routes>
       {/* ============ ROTAS PÚBLICAS ============ */}
       <Route path="/" element={<Home />} />
-      <Route path="/login" element={<Login />} />
-      <Route path="/cadastro" element={<Cadastro />} />
-      <Route path="/recuperar-senha" element={<RecuperarSenha />} />
+      <Route path="/login" element={<SomenteVisitante><Login /></SomenteVisitante>} />
+      <Route path="/cadastro" element={<SomenteVisitante><Cadastro /></SomenteVisitante>} />
+      <Route path="/recuperar-senha" element={<SomenteVisitante><RecuperarSenha /></SomenteVisitante>} />
       <Route path="/redefinir-senha/:token" element={<RedefinirSenha />} />
       <Route path="/anuncios" element={<Anuncios />} />
       <Route path="/anuncio/:id" element={<DetalhesAnuncio />} />

@@ -65,3 +65,25 @@
   color: var(--color-error);
   font-weight: var(--font-weight-medium);
 }
+
+.input-group__campo {
+  position: relative;
+  display: flex;
+}
+.input-group__campo .input-group__input {
+  flex: 1;
+  min-width: 0;
+  padding-right: 82px;
+}
+.input-group__mostrar-senha {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  padding: 8px;
+}
