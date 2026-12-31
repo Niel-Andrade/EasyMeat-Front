@@ -18,7 +18,6 @@ import BannerCard from '../../components/BannerCard/BannerCard.jsx';
 import Loading from '../../components/Loading/Loading.jsx';
 import ErrorState from '../../components/ErrorState/ErrorState.jsx';
 import EmptyState from '../../components/EmptyState/EmptyState.jsx';
-import Logo from '../../components/Logo/Logo.jsx';
 import { useAuth } from '../../hooks/useAuth.js';
 import { CATEGORIAS } from '../../utils/constants.js';
 import './Home.css';
@@ -96,10 +95,6 @@ export default function Home() {
       <section className="home__hero">
         <div className="container home__hero-container">
           <div className="home__hero-textos">
-            {/* 1.2 — Logo minimalista em vez do emoji */}
-            <div className="home__hero-tagline">
-              <Logo size="sm" />
-            </div>
             <h1 className="home__hero-titulo">
               Conectando produtores e compradores de <em>carnes</em> em um só lugar.
             </h1>
@@ -111,16 +106,16 @@ export default function Home() {
             </p>
             <div className="home__hero-acoes">
               <Link to="/anuncios" className="home__hero-btn home__hero-btn--primary">
-                🔍 Encontrar produtos
+                Encontrar produtos
               </Link>
               <Link to={destinoAnunciar} className="home__hero-btn home__hero-btn--ghost">
-                ✍️ Anunciar produto
+                Anunciar produto
               </Link>
             </div>
 
             <div className="home__hero-stats">
               <div className="home__hero-stat">
-                <strong>3</strong>
+                <strong>4</strong>
                 <span>Categorias de carne</span>
               </div>
               <div className="home__hero-stat">
@@ -193,7 +188,7 @@ export default function Home() {
         <div className="container">
           <h2 className="home__titulo-secao">Explore por categoria</h2>
           <div className="home__categorias-grid">
-            {CATEGORIAS.filter(c => c.value !== 'OUTROS').map((c) => (
+            {CATEGORIAS.map((c) => (
               <Link
                 key={c.value}
                 to={`/anuncios?categoria=${c.value}`}
@@ -203,6 +198,7 @@ export default function Home() {
                   {c.value === 'BOVINA' && '🥩'}
                   {c.value === 'SUINA' && '🥓'}
                   {c.value === 'FRANGO' && '🍗'}
+                  {c.value === 'OUTROS' && '📦'}
                 </span>
                 <strong>{c.label}</strong>
               </Link>
@@ -215,7 +211,7 @@ export default function Home() {
       <section className="home__destaques">
         <div className="container">
           <div className="home__destaques-cabecalho">
-            <h2 className="home__titulo-secao">⭐ Produtos em destaque</h2>
+            <h2 className="home__titulo-secao">Produtos em destaque</h2>
             <Link to="/anuncios?destaque=true" className="home__destaques-link">
               Ver todos →
             </Link>
@@ -227,7 +223,6 @@ export default function Home() {
             <ErrorState mensagem={erro} onRetry={carregar} />
           ) : destaques.length === 0 ? (
             <EmptyState
-              icone="🌟"
               titulo="Ainda não há produtos em destaque"
               mensagem="Quando vendedores ativarem o destaque, os produtos aparecerão aqui."
             />

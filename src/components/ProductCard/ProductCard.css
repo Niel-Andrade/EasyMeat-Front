@@ -72,7 +72,7 @@
 /* 6.2 — selo destaque mais visível */
 .produto-card__selo--premium {
   background: linear-gradient(135deg, #D4A017, #b18410);
-  color: #fff;
+  color: var(--color-text);
   padding: 6px 12px;
   font-size: 0.78rem;
 }
@@ -82,7 +82,7 @@
   bottom: 10px;
   left: 10px;
 }
-.produto-card__selo--pausado { background-color: #f0a020; }
+.produto-card__selo--pausado { background-color: #f0a020; color: var(--color-text); }
 .produto-card__selo--vendido { background-color: #2e6b3e; }
 .produto-card__selo--excluido { background-color: #6b7280; }
 

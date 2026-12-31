@@ -22,24 +22,6 @@
   align-items: center;
 }
 
-/* ============ TAGLINE (logo minimalista) ============ */
-.home__hero-tagline {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background-color: var(--color-surface);
-  padding: 8px 16px;
-  border-radius: var(--radius-full);
-  margin-bottom: var(--space-4);
-  box-shadow: var(--shadow-sm);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-bold);
-  color: var(--color-primary);
-}
-.home__hero-tagline .logo__text {
-  display: none;
-}
-
 .home__hero-titulo {
   font-size: clamp(2rem, 4vw, 3.25rem);
   font-weight: var(--font-weight-extrabold);
@@ -244,12 +226,12 @@
 
 /* ============ CATEGORIAS ============ */
 .home__categorias {
-  padding: var(--space-16) 0;
+  padding: var(--space-10) 0;
 }
 
 .home__categorias-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: var(--space-6);
 }
 
@@ -283,7 +265,7 @@
 
 /* ============ DESTAQUES ============ */
 .home__destaques {
-  padding: var(--space-16) 0;
+  padding: var(--space-10) 0;
   background-color: var(--color-surface-alt);
 }
 
@@ -295,6 +277,7 @@
 }
 
 .home__destaques-link {
+  padding: var(--space-2) var(--space-1);
   color: var(--color-primary);
   font-weight: var(--font-weight-semibold);
 }
@@ -311,7 +294,7 @@
 
 /* ============ COMO FUNCIONA ============ */
 .home__como-funciona {
-  padding: var(--space-16) 0;
+  padding: var(--space-10) 0;
 }
 
 .home__como-grid {
@@ -330,11 +313,6 @@
   transition: all var(--transition-base);
 }
 
-.home__como-card:hover {
-  border-color: var(--color-primary);
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-md);
-}
 
 .home__como-numero {
   display: inline-flex;
@@ -368,7 +346,8 @@
 
 .home__banners-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 560px));
+  justify-content: center;
   gap: var(--space-4);
 }
 
@@ -500,7 +479,7 @@
   }
 
   .home__categorias-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--space-2);
   }
 
@@ -510,12 +489,12 @@
   }
 
   .home__categoria-icone {
-    font-size: 2rem;
+    font-size: 1.6rem;
     line-height: 1;
   }
 
   .home__categoria-card strong {
-    font-size: var(--font-size-sm);
+    font-size: var(--font-size-xs);
   }
 
   .home__destaques-cabecalho {

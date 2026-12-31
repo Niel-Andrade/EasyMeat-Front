@@ -144,31 +144,31 @@ export default function Header() {
                       </span>
                     </div>
                     <Link to="/perfil" className="header__dropdown-item" onClick={fecharMenus}>
-                      👤 Meu perfil
+                      Meu perfil
                     </Link>
                     <Link to="/perfil/senha" className="header__dropdown-item" onClick={fecharMenus}>
-                      🔑 Alterar senha
+                      Alterar senha
                     </Link>
                     {(isVendedor || isAdmin) && (
                       <Link to="/meus-anuncios" className="header__dropdown-item" onClick={fecharMenus}>
-                        📦 Meus anúncios
+                        Meus anúncios
                       </Link>
                     )}
                     {(isVendedor || isAdmin) && (
                       <Link to="/dashboard" className="header__dropdown-item" onClick={fecharMenus}>
-                        📊 Dashboard
+                        Dashboard
                       </Link>
                     )}
                     {isAdmin && (
                       <Link to="/admin" className="header__dropdown-item" onClick={fecharMenus}>
-                        🛠 Administração
+                        Administração
                       </Link>
                     )}
                     <Link to="/premium" className="header__dropdown-item" onClick={fecharMenus}>
-                      ⭐ Premium
+                      Premium
                     </Link>
                     <button onClick={handleLogout} className="header__dropdown-item header__dropdown-item--sair">
-                      🚪 Sair
+                      Sair
                     </button>
                   </div>
                 )}

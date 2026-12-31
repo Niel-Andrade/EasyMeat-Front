@@ -63,7 +63,7 @@ export default function ProductCard({ anuncio }) {
 
         {destaque && (
           <span className="produto-card__selo produto-card__selo--premium">
-            ⭐ Destaque Premium
+            Destaque Premium
           </span>
         )}
 

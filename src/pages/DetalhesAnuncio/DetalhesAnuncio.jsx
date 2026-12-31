@@ -140,7 +140,7 @@ export default function DetalhesAnuncio() {
                 </div>
               )}
               {destaque && (
-                <span className="detalhes-page__selo-premium">⭐ Destaque Premium</span>
+                <span className="detalhes-page__selo-premium">Destaque Premium</span>
               )}
               {listaImagens.length > 1 && (
                 <>
