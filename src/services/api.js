@@ -51,8 +51,11 @@ export async function apiFetch(endpoint, options = {}) {
     config.body = JSON.stringify(config.body);
   }
 
+  const controle = new AbortController();
+  const tempoLimite = setTimeout(() => controle.abort(), 15000);
+
   try {
-    const response = await fetch(url, config);
+    const response = await fetch(url, { ...config, signal: controle.signal });
 
     let data = null;
     const contentType = response.headers.get('content-type') || '';
@@ -63,21 +66,28 @@ export async function apiFetch(endpoint, options = {}) {
       data = await response.text().catch(() => null);
     }
 
+    if (response.status === 401 && !endpoint.startsWith('/auth/')) {
+      window.dispatchEvent(new Event('easymeat:sessao-expirada'));
+    }
+
     return {
       ok: response.ok,
       status: response.status,
       data,
     };
   } catch (erro) {
-    // Erro de rede (sem conexão com o servidor)
     console.error('[apiFetch] Erro de rede:', erro);
     return {
       ok: false,
       status: 0,
       data: {
-        message: 'Não foi possível conectar ao servidor. Verifique sua conexão.',
+        message: erro?.name === 'AbortError'
+          ? 'O servidor demorou demais para responder. Tente novamente.'
+          : 'Não foi possível conectar ao servidor. Verifique sua conexão.',
       },
     };
+  } finally {
+    clearTimeout(tempoLimite);
   }
 }
 

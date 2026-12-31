@@ -91,8 +91,11 @@ export default function DetalhesAnuncio() {
   } = anuncio;
 
   const unidadeSigla = siglaUnidade(unidade);
-  const precoTexto = `${formatarMoeda(preco)}${unidadeSigla ? `/${unidadeSigla}` : ''}`;
-  const quantidadeTexto = quantidade != null && quantidade !== ''
+  const precoValido = Number(preco) > 0;
+  const precoTexto = precoValido
+    ? `por ${formatarMoeda(preco)}${unidadeSigla ? `/${unidadeSigla}` : ''}`
+    : 'com preço a combinar';
+  const quantidadeTexto = Number(quantidade) > 0
     ? `${formatarQuantidade(quantidade)}${unidadeSigla ? ` ${unidadeSigla}` : ''}`
     : '';
   const anuncioAtivo = !status || status === 'ATIVO';
@@ -104,8 +107,8 @@ export default function DetalhesAnuncio() {
 
   // Contato direto com o vendedor pelo WhatsApp, já identificando o produto.
   const mensagemWhatsApp = anuncioVendido
-    ? `Olá! Vi que seu anúncio de ${titulo} por ${precoTexto} no EasyMeat já foi vendido. Você pretende ter de novo ou tem algo parecido?`
-    : `Olá! Vi seu anúncio de ${titulo} por ${precoTexto} no EasyMeat${quantidadeTexto ? ` (quantidade disponível: ${quantidadeTexto})` : ''} e tenho interesse. Ainda está disponível?`;
+    ? `Olá! Vi que seu anúncio de ${titulo} ${precoTexto} no EasyMeat já foi vendido. Você pretende ter de novo ou tem algo parecido?`
+    : `Olá! Vi seu anúncio de ${titulo} ${precoTexto} no EasyMeat${quantidadeTexto ? ` (quantidade disponível: ${quantidadeTexto})` : ''} e tenho interesse. Ainda está disponível?`;
   const contatoWhatsApp = podeContatar
     ? linkWhatsApp(vendedor?.telefone, mensagemWhatsApp)
     : null;
@@ -114,7 +117,6 @@ export default function DetalhesAnuncio() {
   const listaImagens = imagens?.length ? imagens : (imagem ? [imagem] : []);
   const categoriaLabel = CATEGORIAS.find((c) => c.value === categoria)?.label || 'Categoria não informada';
   const ehDono = Boolean(usuario && vendedor && String(usuario.id) === String(vendedor.id));
-  const precoValido = Number(preco) > 0;
   const localizacao = [cidade, estado].filter(Boolean).join(', ');
   const imagemExibida = listaImagens[imagemAtiva];
 

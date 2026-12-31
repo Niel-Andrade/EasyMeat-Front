@@ -24,6 +24,12 @@ export function AuthProvider({ children }) {
   const [usuario, setUsuario] = useState(null);
   const [carregando, setCarregando] = useState(true); // inicia true para verificar sessão
 
+  useEffect(() => {
+    const limparSessao = () => setUsuario(null);
+    window.addEventListener('easymeat:sessao-expirada', limparSessao);
+    return () => window.removeEventListener('easymeat:sessao-expirada', limparSessao);
+  }, []);
+
   // ============ Verifica sessão ao carregar ============
   useEffect(() => {
     let cancelado = false;
