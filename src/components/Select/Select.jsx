@@ -38,7 +38,7 @@ export default function Select({
           aria-invalid={Boolean(erro)}
           {...rest}
         >
-          <option value="">{placeholder}</option>
+          {placeholder !== null && <option value="">{placeholder}</option>}
           {opcoes.map((op) => (
             <option key={op.value} value={op.value}>
               {op.label}

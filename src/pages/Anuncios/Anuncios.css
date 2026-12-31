@@ -38,7 +38,9 @@
   border-radius: var(--radius-lg);
   padding: var(--space-6);
   position: sticky;
-  top: var(--space-6);
+  top: calc(var(--header-height) + var(--space-4));
+  max-height: calc(100dvh - var(--header-height) - var(--space-8));
+  overflow-y: auto;
 }
 .anuncios-page__filtros form {
   display: flex;
@@ -195,6 +197,8 @@
 
   .anuncios-page__filtros {
     position: static;
+    max-height: none;
+    overflow-y: visible;
   }
 }
 
@@ -250,4 +254,12 @@
   .anuncios-page__filtros-titulo {
     display: none;
   }
+}
+
+.anuncios-page__erro-filtro {
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-primary);
+  font-size: var(--font-size-sm);
 }

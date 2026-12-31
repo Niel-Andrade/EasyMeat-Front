@@ -4,6 +4,7 @@
 // Modificação 6.2 — Destaque com selo proeminente e borda dourada
 // ==========================================================
 
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { formatarMoeda, formatarQuantidade, siglaUnidade } from '../../utils/formatters.js';
 import { CATEGORIAS, STATUS_ANUNCIO } from '../../utils/constants.js';
@@ -32,6 +33,8 @@ export default function ProductCard({ anuncio }) {
   } = anuncio;
 
   const imagemPrincipal = imagem || (imagens && imagens[0]) || null;
+  const [imagemQuebrou, setImagemQuebrou] = useState(false);
+  useEffect(() => { setImagemQuebrou(false); }, [imagemPrincipal]);
   const categoriaLabel = CATEGORIAS.find((c) => c.value === categoria)?.label || categoria;
   const unidadeSigla = siglaUnidade(unidade);
   const statusLabel = status && status !== 'ATIVO' ? STATUS_ANUNCIO[status]?.label : null;
@@ -44,12 +47,13 @@ export default function ProductCard({ anuncio }) {
       className={`produto-card ${destaque ? 'produto-card--premium' : ''}`}
     >
       <div className="produto-card__imagem-wrapper">
-        {imagemPrincipal ? (
+        {imagemPrincipal && !imagemQuebrou ? (
           <img
             src={imagemPrincipal}
             alt={titulo}
             className="produto-card__imagem"
             loading="lazy"
+            onError={() => setImagemQuebrou(true)}
           />
         ) : (
           <div className="produto-card__sem-imagem" aria-label="Sem imagem">
@@ -88,10 +92,12 @@ export default function ProductCard({ anuncio }) {
           </div>
         )}
 
-        <div className="produto-card__localizacao">
-          <span aria-hidden="true">📍</span>
-          {cidade}{estado && `, ${estado}`}
-        </div>
+        {(cidade || estado) && (
+          <div className="produto-card__localizacao">
+            <span aria-hidden="true">📍</span>
+            {[cidade, estado].filter(Boolean).join(', ')}
+          </div>
+        )}
 
         {vendedor?.nome && (
           <div className="produto-card__vendedor">

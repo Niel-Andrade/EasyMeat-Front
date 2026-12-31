@@ -12,7 +12,7 @@
   transition: transform var(--transition-base);
 }
 
-.banner-card:hover {
+.banner-card--link:hover {
   transform: scale(1.02);
 }
 
