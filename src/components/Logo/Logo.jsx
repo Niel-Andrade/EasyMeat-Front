@@ -1,20 +1,6 @@
-// ==========================================================
-// EASY MEAT — Logo minimalista (SVG)
-// ==========================================================
-// Substitui o emoji 🐂 por um símbolo limpo, moderno e
-// alinhado com a identidade da marca.
-// ==========================================================
-
 import './Logo.css';
 
-/**
- * Logo da Easy Meat — ícone + texto opcional.
- *
- * Props:
- *  - variant: 'full' (ícone + texto) | 'icon' (só ícone) | 'text' (só texto)
- *  - size: 'sm' | 'md' | 'lg'
- *  - color: 'primary' | 'white' | 'dark'
- */
+// Logo do EasyMeat: corte de carne com faca no círculo dourado.
 export default function Logo({ variant = 'full', size = 'md', color = 'primary' }) {
   return (
     <span className={`logo logo--${variant} logo--${size} logo--${color}`}>
@@ -24,22 +10,33 @@ export default function Logo({ variant = 'full', size = 'md', color = 'primary' 
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
       >
-        {/* Folha elegante em forma de "E" estilizada + risco de viande */}
+        <circle cx="24" cy="24" r="20.5" fill="none" stroke="#D4A017" strokeWidth="3.6" />
         <path
-          d="M24 6c-8 0-14 5-14 12 0 4 2 7 5 9v15h6v-9h6v9h6V27c3-2 5-5 5-9 0-7-6-12-14-12z"
-          fill="currentColor"
-          opacity="0.95"
+          d="M9 31 C8 22 17 16.5 26 17.5 C35 18.5 39 24 37.5 30 C36 37 28 41 20 40 C13 39 9.5 36 9 31 Z"
+          fill="#A61C1C"
         />
-        {/* Linha branca que representa o corte da carne / conexão */}
         <path
-          d="M16 22c4 3 12 3 16 0"
-          stroke="#ffffff"
-          strokeWidth="2.4"
-          strokeLinecap="round"
+          d="M13 30.5 C12.5 24.5 18.5 20.5 25.5 21.2 C31.5 21.8 34.5 25.5 33.5 29.5 C32.5 34 27 36.8 21 36.2 C16 35.7 13.3 33.8 13 30.5 Z"
           fill="none"
+          stroke="#F3D9C8"
+          strokeWidth="1.8"
         />
-        {/* Pequeno corte */}
-        <circle cx="24" cy="38" r="2.2" fill="#ffffff" />
+        <ellipse cx="20" cy="30" rx="3.6" ry="2.4" fill="#FFFFFF" transform="rotate(-14 20 30)" />
+        <path
+          d="M34.5 8.5 L15.5 29.5 Q25 28.5 38.5 12.5 Z"
+          fill="#C9CED6"
+          stroke="#FFFFFF"
+          strokeWidth="1.3"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M37 3.5 L42.5 9 L38.5 12.5 L34.5 8.5 Z"
+          fill="#6B4226"
+          stroke="#D4A017"
+          strokeWidth="1"
+          strokeLinejoin="round"
+        />
+        <circle cx="39.8" cy="7.6" r="1.1" fill="#D4A017" />
       </svg>
 
       {variant !== 'icon' && (

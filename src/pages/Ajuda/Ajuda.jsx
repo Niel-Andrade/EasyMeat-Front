@@ -141,7 +141,7 @@ export default function Ajuda() {
             Nossa equipe responde em até <strong>24h úteis</strong> pelo e-mail:
           </p>
           <a href="mailto:contato@easymeat.com" className="btn btn--primary btn--md">
-            ✉️ contato@easymeat.com
+            contato@easymeat.com
           </a>
         </div>
       </section>

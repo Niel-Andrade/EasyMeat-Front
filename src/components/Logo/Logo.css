@@ -25,15 +25,12 @@
 .logo--lg .logo__text  { font-size: 1.9rem; }
 
 /* Cores */
-.logo--primary .logo__icon   { color: var(--color-primary, #8B2E1A); }
 .logo--primary .logo__text   { color: var(--color-primary, #8B2E1A); }
 .logo--primary .logo__text-accent { color: var(--color-accent, #D4A017); }
 
-.logo--white .logo__icon     { color: #ffffff; }
 .logo--white .logo__text     { color: #ffffff; }
 .logo--white .logo__text-accent { color: rgba(255, 255, 255, 0.8); }
 
-.logo--dark .logo__icon      { color: #1a1a1a; }
 .logo--dark .logo__text      { color: #1a1a1a; }
 .logo--dark .logo__text-accent { color: var(--color-accent, #D4A017); }
 
