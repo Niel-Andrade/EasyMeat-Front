@@ -253,7 +253,9 @@ export default function DetalhesAnuncio() {
                   </div>
                   <div className="detalhes-page__vendedor-info">
                     <strong>{vendedor.nome}</strong>
-                    {vendedor.telefone && (contatoTelefone ? (
+                    {!podeContatar && !ehDono ? (
+                      <span>Contato indisponível no momento</span>
+                    ) : vendedor.telefone && (contatoTelefone ? (
                       <a
                         href={contatoTelefone}
                         className="detalhes-page__vendedor-telefone"

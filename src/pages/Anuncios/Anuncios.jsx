@@ -43,10 +43,19 @@ export default function Anuncios() {
   const [erroMais, setErroMais] = useState(null);
   const [filtrosAbertos, setFiltrosAbertos] = useState(false);
   const [banners, setBanners] = useState([]);
+  const [erroFiltro, setErroFiltro] = useState('');
+  const requisicaoAtual = useRef(0);
+  const bannersRef = useRef([]);
 
   // filtrosUsados permite carregar já com os filtros novos, sem esperar
   // o estado atualizar (limpar filtros, trocar a ordenação, vir do rodapé).
   const carregar = async (paginaNova = 1, acumular = false, filtrosUsados = filtros) => {
+    const minhaRequisicao = ++requisicaoAtual.current;
+    filtrosUsados = {
+      ...filtrosUsados,
+      busca: filtrosUsados.busca.trim(),
+      cidade: filtrosUsados.cidade.trim(),
+    };
     if (paginaNova === 1) setLoading(true);
     else setCarregandoMais(true);
     setErro(null);
@@ -63,24 +72,26 @@ export default function Anuncios() {
           pagina: paginaNova,
           limite: ITENS_POR_PAGINA,
         }),
-        banners.length === 0
+        bannersRef.current.length === 0
           ? bannerService.listarBannersAtivos().catch(() => [])
-          : Promise.resolve({ items: banners }),
+          : Promise.resolve({ items: bannersRef.current }),
       ]);
 
+      if (minhaRequisicao !== requisicaoAtual.current) return;
       const itens = Array.isArray(resposta)
         ? resposta
         : (resposta.items || resposta.anuncios || resposta.data || []);
       const totalRecebido = resposta.total ?? resposta.totalItens ?? itens.length;
 
-      setAnuncios(acumular ? (prev) => [...prev, ...itens] : itens);
+      setAnuncios(acumular ? (prev) => [...prev, ...itens.filter((i) => !prev.some((a) => a.id === i.id))] : itens);
       setTotal(totalRecebido);
       setPagina(paginaNova);
 
       const arrBanners = Array.isArray(bannersRes)
         ? bannersRes
         : (bannersRes?.items || []);
-      if (banners.length === 0 && arrBanners.length > 0) {
+      if (bannersRef.current.length === 0 && arrBanners.length > 0) {
+        bannersRef.current = arrBanners;
         setBanners(arrBanners);
       }
 
@@ -92,14 +103,17 @@ export default function Anuncios() {
       });
       setSearchParams(params, { replace: true });
     } catch (e) {
+      if (minhaRequisicao !== requisicaoAtual.current) return;
       if (acumular) {
         setErroMais(e.message || 'Não foi possível carregar mais anúncios.');
       } else {
         setErro(e.message || 'Erro ao carregar anúncios.');
       }
     } finally {
-      setLoading(false);
-      setCarregandoMais(false);
+      if (minhaRequisicao === requisicaoAtual.current) {
+        setLoading(false);
+        setCarregandoMais(false);
+      }
     }
   };
 
@@ -129,13 +143,25 @@ export default function Anuncios() {
   }, [searchParams]);
 
   const handleFiltro = (campo, valor) => setFiltros((f) => ({ ...f, [campo]: valor }));
-  const aplicarFiltros = (e) => { e?.preventDefault?.(); setFiltrosAbertos(false); carregar(1, false); };
+  const aplicarFiltros = (e) => {
+    e?.preventDefault?.();
+    const min = parseFloat(String(filtros.precoMin).replace(',', '.'));
+    const max = parseFloat(String(filtros.precoMax).replace(',', '.'));
+    if (!Number.isNaN(min) && !Number.isNaN(max) && min > max) {
+      setErroFiltro('O preço mínimo não pode ser maior que o máximo.');
+      return;
+    }
+    setErroFiltro('');
+    setFiltrosAbertos(false);
+    carregar(1, false);
+  };
   const limparFiltros = () => {
     const vazio = {
       busca: '', categoria: '', cidade: '', estado: '',
       precoMin: '', precoMax: '', destaque: false, ordenacao: 'recentes',
     };
     setFiltros(vazio);
+    setErroFiltro('');
     carregar(1, false, vazio);
   };
   // A ordenação aplica na hora que troca, sem precisar do botão de filtros.
@@ -155,53 +181,47 @@ export default function Anuncios() {
   // o primeiro da lista é um destaque e, depois, a cada 3 normais
   // entra mais um destaque, até acabarem os destaques da página.
   const listaIntercalada = useMemo(() => {
-    if (filtros.destaque) {
-      // Se o usuário já pediu "apenas destaque", não intercalamos
+    const ordenaPorPreco = filtros.ordenacao === 'menor-preco' || filtros.ordenacao === 'maior-preco';
+    if (filtros.destaque || ordenaPorPreco) {
       return {
         itens: anuncios.map((anuncio) => ({ tipo: 'produto', item: anuncio })),
-        anunciosAds: [],
+        anunciosAds: banners,
       };
     }
-    const destaques = anuncios.filter((a) => a.destaque);
-    const normais = anuncios.filter((a) => !a.destaque);
-
     const resultado = [];
-    let idxDestaque = 0;
     let idxAd = 0;
-    let contadorNormais = 0;
-
-    // Posição 1: destaque, se houver
-    if (idxDestaque < destaques.length) {
-      resultado.push({ tipo: 'produto', item: destaques[idxDestaque] });
-      idxDestaque += 1;
-    }
-
-    for (const anuncio of normais) {
-      resultado.push({ tipo: 'produto', item: anuncio });
-      contadorNormais += 1;
-      if (contadorNormais % 3 === 0) {
-        // A cada 3 normais, entra o próximo destaque (se houver)
-        if (idxDestaque < destaques.length) {
-          resultado.push({ tipo: 'produto', item: destaques[idxDestaque] });
-          idxDestaque += 1;
-        }
-        // Em seguida, slot para anúncio local (banner ADS)
-        if (banners.length > 0 && idxAd < banners.length) {
-          resultado.push({ tipo: 'ad', item: banners[idxAd] });
-          idxAd += 1;
+    // Intercala dentro de cada página: carregar mais não mexe no que já estava na tela.
+    for (let inicio = 0; inicio < anuncios.length; inicio += ITENS_POR_PAGINA) {
+      const paginaItens = anuncios.slice(inicio, inicio + ITENS_POR_PAGINA);
+      const destaques = paginaItens.filter((a) => a.destaque);
+      const normais = paginaItens.filter((a) => !a.destaque);
+      let idxDestaque = 0;
+      let contadorNormais = 0;
+      if (idxDestaque < destaques.length) {
+        resultado.push({ tipo: 'produto', item: destaques[idxDestaque] });
+        idxDestaque += 1;
+      }
+      for (const anuncio of normais) {
+        resultado.push({ tipo: 'produto', item: anuncio });
+        contadorNormais += 1;
+        if (contadorNormais % 3 === 0) {
+          if (idxDestaque < destaques.length) {
+            resultado.push({ tipo: 'produto', item: destaques[idxDestaque] });
+            idxDestaque += 1;
+          }
+          if (idxAd < banners.length) {
+            resultado.push({ tipo: 'ad', item: banners[idxAd] });
+            idxAd += 1;
+          }
         }
       }
+      while (idxDestaque < destaques.length) {
+        resultado.push({ tipo: 'produto', item: destaques[idxDestaque] });
+        idxDestaque += 1;
+      }
     }
-
-    // Destaques que sobraram (poucos normais na página) entram no final,
-    // para nenhum anúncio sumir da listagem
-    while (idxDestaque < destaques.length) {
-      resultado.push({ tipo: 'produto', item: destaques[idxDestaque] });
-      idxDestaque += 1;
-    }
-
     return { itens: resultado, anunciosAds: banners.slice(idxAd) };
-  }, [anuncios, banners, filtros.destaque]);
+  }, [anuncios, banners, filtros.destaque, filtros.ordenacao]);
 
   return (
     <main className="anuncios-page">
@@ -236,6 +256,7 @@ export default function Anuncios() {
 
               <Select
                 label="Categoria"
+                placeholder="Todas"
                 opcoes={CATEGORIAS}
                 value={filtros.categoria}
                 onChange={(e) => handleFiltro('categoria', e.target.value)}
@@ -243,6 +264,7 @@ export default function Anuncios() {
 
               <Select
                 label="Estado"
+                placeholder="Todos"
                 opcoes={ESTADOS_BR}
                 value={filtros.estado}
                 onChange={(e) => handleFiltro('estado', e.target.value)}
@@ -261,16 +283,20 @@ export default function Anuncios() {
                   type="number"
                   value={filtros.precoMin}
                   onChange={(e) => handleFiltro('precoMin', e.target.value)}
-                  placeholder="0"
+                  placeholder="0,00"
                   min="0"
+                  step="0.01"
+                  inputMode="decimal"
                 />
                 <Input
                   label="Preço máx."
                   type="number"
                   value={filtros.precoMax}
                   onChange={(e) => handleFiltro('precoMax', e.target.value)}
-                  placeholder="1000"
+                  placeholder="1000,00"
                   min="0"
+                  step="0.01"
+                  inputMode="decimal"
                 />
               </div>
 
@@ -282,6 +308,10 @@ export default function Anuncios() {
                 />
                 <span>Apenas em destaque</span>
               </label>
+
+              {erroFiltro && (
+                <div className="anuncios-page__erro-filtro" role="alert">{erroFiltro}</div>
+              )}
 
               <div className="anuncios-page__filtros-acoes">
                 <button type="submit" className="btn btn--primary btn--md btn--full">
@@ -303,6 +333,8 @@ export default function Anuncios() {
                   : `Mostrando ${anuncios.length} de ${total} ${total === 1 ? 'anúncio' : 'anúncios'}`}
               </span>
               <Select
+                placeholder={null}
+                aria-label="Ordenar por"
                 opcoes={ORDENACOES_ANUNCIO}
                 value={filtros.ordenacao}
                 onChange={(e) => trocarOrdenacao(e.target.value)}
