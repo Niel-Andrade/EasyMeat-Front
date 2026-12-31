@@ -8,7 +8,7 @@
   color: #E8DCCB;
   border-top: 3px solid var(--color-accent, #D4A017);
   /* 2.1 Espaçamento superior adequado */
-  padding-top: 56px;
+  padding-top: 46px;
   margin-top: 64px;
 }
 
@@ -16,7 +16,7 @@
   display: grid;
   gap: 32px;
   grid-template-columns: 1.4fr 1fr 1fr 1fr;
-  padding-bottom: 36px;
+  padding-bottom: 60px;
 }
 
 .footer__coluna h4 {
@@ -94,5 +94,6 @@
   .footer__container {
     grid-template-columns: 1fr;
     gap: 24px;
+    padding-bottom: 48px;
   }
 }
