@@ -87,7 +87,7 @@ export default function Premium() {
             {estaAutenticado
               ? 'Estes planos são para contas de vendedor. Sua conta é de comprador, então aqui você só consulta os preços. '
               : 'Estes planos são para vendedores. Você pode consultar os preços e, para anunciar, criar uma conta de vendedor. '}
-            {!estaAutenticado && <Link to="/cadastro">Criar conta de vendedor</Link>}
+            {!estaAutenticado && <Link to="/cadastro?tipo=VENDEDOR">Criar conta de vendedor</Link>}
           </div>
         )}
 

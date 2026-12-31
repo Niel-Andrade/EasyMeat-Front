@@ -7,6 +7,7 @@ import { Link } from 'react-router-dom';
 import * as authService from '../../services/authService.js';
 import Input from '../../components/Input/Input.jsx';
 import Button from '../../components/Button/Button.jsx';
+import { isValidEmail } from '../../utils/validators.js';
 import './../Login/Login.css';
 
 export default function RecuperarSenha() {
@@ -19,6 +20,10 @@ export default function RecuperarSenha() {
     e.preventDefault();
     setErro(null);
     setMensagem(null);
+    if (!isValidEmail(email.trim())) {
+      setErro('Informe um e-mail válido.');
+      return;
+    }
     setLoading(true);
     try {
       await authService.solicitarRecuperacaoSenha(email.trim());
@@ -26,7 +31,7 @@ export default function RecuperarSenha() {
         'Se o e-mail estiver cadastrado, você receberá as instruções de recuperação em instantes.'
       );
     } catch (err) {
-      setErro(err.message || 'Erro ao solicitar recuperação.');
+      setErro('Não foi possível enviar agora. Confira o e-mail e tente de novo.');
     } finally {
       setLoading(false);
     }

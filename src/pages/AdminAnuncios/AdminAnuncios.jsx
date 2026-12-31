@@ -5,7 +5,7 @@
 import { useState, useEffect } from 'react';
 import { listarAnunciosAdmin, removerAnuncioAdmin, alternarDestaqueAdmin } from '../../services/adminService.js';
 import { CATEGORIAS, STATUS_ANUNCIO } from '../../utils/constants.js';
-import { formatarMoeda, formatarData } from '../../utils/formatters.js';
+import { formatarMoeda, formatarData, removerAcentos } from '../../utils/formatters.js';
 import Loading from '../../components/Loading/Loading.jsx';
 import ErrorState from '../../components/ErrorState/ErrorState.jsx';
 import EmptyState from '../../components/EmptyState/EmptyState.jsx';
@@ -69,12 +69,13 @@ export default function AdminAnuncios() {
   };
 
   const filtrados = anuncios.filter((a) => {
-    if (!filtro) return true;
-    const b = filtro.toLowerCase();
+    if (!filtro.trim()) return true;
+    const b = removerAcentos(filtro.trim());
+    const categoria = CATEGORIAS.find((c) => c.value === a.categoria)?.label || a.categoria;
     return (
-      a.titulo?.toLowerCase().includes(b) ||
-      a.vendedor?.nome?.toLowerCase().includes(b) ||
-      a.categoria?.toLowerCase().includes(b)
+      removerAcentos(a.titulo).includes(b) ||
+      removerAcentos(a.vendedor?.nome).includes(b) ||
+      removerAcentos(categoria).includes(b)
     );
   });
 
@@ -88,12 +89,19 @@ export default function AdminAnuncios() {
           </div>
           <input
             type="search"
-            placeholder="🔎 Buscar por título, vendedor ou categoria..."
+            placeholder="Buscar por título, vendedor ou categoria..."
+            aria-label="Buscar anúncios"
             value={filtro}
             onChange={(e) => setFiltro(e.target.value)}
             className="admin-tabela__busca"
           />
         </header>
+
+        {!loading && !erro && (
+          <p className="admin-page__contagem">
+            Mostrando {filtrados.length} de {anuncios.length} anúncios
+          </p>
+        )}
 
         {erroAcao && !modalRemover && (
           <div className="auth-page__erro-geral" role="alert">{erroAcao}</div>
@@ -152,7 +160,7 @@ export default function AdminAnuncios() {
                           onClick={() => toggleDestaque(a)}
                           loading={destacando === a.id}
                         >
-                          {a.destaque ? '⭐ Ativo' : 'Destacar'}
+                          {a.destaque ? 'Tirar destaque' : 'Destacar'}
                         </Button>
                       </td>
                       <td>

@@ -12,10 +12,16 @@ export default function BannerCard({ banner }) {
   if (!banner) return null;
 
   const { titulo, imagem, link } = banner;
+  const textoLink = String(link || '').trim();
+  const linkSeguro = /^https?:\/\//i.test(textoLink)
+    ? textoLink
+    : /^[a-z0-9-]+(\.[a-z0-9-]+)+\//i.test(textoLink) || /^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(textoLink)
+      ? `https://${textoLink}`
+      : '';
 
-  const Wrapper = link ? 'a' : 'div';
-  const wrapperProps = link
-    ? { href: link, target: '_blank', rel: 'noopener noreferrer' }
+  const Wrapper = linkSeguro ? 'a' : 'div';
+  const wrapperProps = linkSeguro
+    ? { href: linkSeguro, target: '_blank', rel: 'noopener noreferrer' }
     : {};
 
   return (
