@@ -12,11 +12,11 @@
   margin-top: 64px;
 }
 
-.footer__container {
+.footer .footer__container {
   display: grid;
   gap: 32px;
   grid-template-columns: 1.4fr 1fr 1fr 1fr;
-  padding-bottom: 60px;
+  padding-bottom: 36px;
 }
 
 .footer__coluna h4 {
@@ -84,16 +84,16 @@
 }
 
 @media (max-width: 900px) {
-  .footer__container {
+  .footer .footer__container {
     grid-template-columns: 1fr 1fr;
     gap: 28px;
   }
 }
 
 @media (max-width: 600px) {
-  .footer__container {
+  .footer .footer__container {
     grid-template-columns: 1fr;
     gap: 24px;
-    padding-bottom: 48px;
+    padding-bottom: 28px;
   }
 }
