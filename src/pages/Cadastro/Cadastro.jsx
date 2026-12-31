@@ -265,6 +265,12 @@ export default function Cadastro() {
             />
           </div>
 
+          {(erroGeral || erros._form) && (
+            <div className="auth-page__erro-geral" role="alert">
+              {erroGeral || erros._form}
+            </div>
+          )}
+
           <Button type="submit" variant="primary" fullWidth loading={enviando}>
             Criar conta
           </Button>

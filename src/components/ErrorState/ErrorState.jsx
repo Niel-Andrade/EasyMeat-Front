@@ -9,6 +9,7 @@ export default function ErrorState({
   titulo = 'Algo deu errado',
   mensagem = 'Não foi possível carregar os dados.',
   onRetry = null,
+  textoBotao = 'Tentar novamente',
 }) {
   return (
     <div className="error-state" role="alert">
@@ -17,7 +18,7 @@ export default function ErrorState({
       <p className="error-state__mensagem">{mensagem}</p>
       {onRetry && (
         <Button variant="ghost" onClick={onRetry}>
-          Tentar novamente
+          {textoBotao}
         </Button>
       )}
     </div>

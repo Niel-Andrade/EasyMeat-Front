@@ -46,14 +46,16 @@ export default function MeusAnuncios() {
     carregar();
   }, []);
 
+  const acaoEmAndamento = Boolean(excluindo || destacando || alterandoStatus);
+
   const confirmarExcluir = async () => {
-    if (!modalExcluir) return;
+    if (!modalExcluir || acaoEmAndamento) return;
     setExcluindo(modalExcluir.id);
     setErroAcao(null);
     try {
       await anuncioService.excluirAnuncio(modalExcluir.id);
+      setAnuncios((lista) => lista.filter((a) => a.id !== modalExcluir.id));
       setModalExcluir(null);
-      await carregar();
     } catch (e) {
       setErroAcao(e.message || 'Não foi possível excluir o anúncio.');
     } finally {
@@ -62,11 +64,12 @@ export default function MeusAnuncios() {
   };
 
   const handleDestaque = async (id, destaque) => {
+    if (acaoEmAndamento) return;
     setDestacando(id);
     setErroAcao(null);
     try {
       await anuncioService.alterarDestaque(id, destaque);
-      await carregar();
+      setAnuncios((lista) => lista.map((a) => (a.id === id ? { ...a, destaque } : a)));
     } catch (e) {
       setErroAcao(e.message || 'Não foi possível alterar o destaque do anúncio.');
     } finally {
@@ -75,11 +78,12 @@ export default function MeusAnuncios() {
   };
 
   const handleAlterarStatus = async (id, status) => {
+    if (acaoEmAndamento) return;
     setAlterandoStatus(`${id}-${status}`);
     setErroAcao(null);
     try {
       await anuncioService.alterarStatusAnuncio(id, status);
-      await carregar();
+      setAnuncios((lista) => lista.map((a) => (a.id === id ? { ...a, status } : a)));
     } catch (e) {
       setErroAcao(e.message || 'Não foi possível mudar o status do anúncio.');
     } finally {
@@ -109,6 +113,15 @@ export default function MeusAnuncios() {
         {erroAcao && (
           <div className="meus-anuncios-page__erro-acao" role="alert">
             {erroAcao}
+          </div>
+        )}
+
+        {(filtroStatus || filtroDestaque) && !loading && !erro && (
+          <div className="meus-anuncios-page__filtro">
+            <span>
+              Mostrando: {filtroDestaque ? 'Em destaque' : STATUS_ANUNCIO[filtroStatus]?.label || filtroStatus}
+            </span>
+            <Link to="/meus-anuncios" aria-label="Limpar filtro">✕</Link>
           </div>
         )}
 
@@ -155,7 +168,7 @@ export default function MeusAnuncios() {
                       <span className={`meu-anuncio-item__status meu-anuncio-item__status--${statusInfo.color}`}>
                         {statusInfo.label}
                       </span>
-                      {a.destaque && <span className="meu-anuncio-item__destaque">⭐ Destaque</span>}
+                      {a.destaque && <span className="meu-anuncio-item__destaque">Destaque</span>}
                     </div>
 
                     <h3 className="meu-anuncio-item__titulo">
@@ -178,9 +191,9 @@ export default function MeusAnuncios() {
                         size="sm"
                         onClick={() => handleDestaque(a.id, !a.destaque)}
                         loading={destacando === a.id}
-                        disabled={Boolean(alterandoStatus)}
+                        disabled={acaoEmAndamento}
                       >
-                        {a.destaque ? 'Tirar destaque' : '⭐ Destacar'}
+                        {a.destaque ? 'Tirar destaque' : 'Destacar'}
                       </Button>
                     )}
 
@@ -190,7 +203,7 @@ export default function MeusAnuncios() {
                         size="sm"
                         onClick={() => handleAlterarStatus(a.id, 'PAUSADO')}
                         loading={alterandoStatus === `${a.id}-PAUSADO`}
-                        disabled={Boolean(alterandoStatus)}
+                        disabled={acaoEmAndamento}
                       >
                         Pausar
                       </Button>
@@ -202,7 +215,7 @@ export default function MeusAnuncios() {
                         size="sm"
                         onClick={() => handleAlterarStatus(a.id, 'ATIVO')}
                         loading={alterandoStatus === `${a.id}-ATIVO`}
-                        disabled={Boolean(alterandoStatus)}
+                        disabled={acaoEmAndamento}
                       >
                         Reativar
                       </Button>
@@ -214,7 +227,7 @@ export default function MeusAnuncios() {
                         size="sm"
                         onClick={() => handleAlterarStatus(a.id, 'VENDIDO')}
                         loading={alterandoStatus === `${a.id}-VENDIDO`}
-                        disabled={Boolean(alterandoStatus)}
+                        disabled={acaoEmAndamento}
                       >
                         Marcar vendido
                       </Button>
@@ -226,7 +239,7 @@ export default function MeusAnuncios() {
                         size="sm"
                         onClick={() => handleAlterarStatus(a.id, 'ATIVO')}
                         loading={alterandoStatus === `${a.id}-ATIVO`}
-                        disabled={Boolean(alterandoStatus)}
+                        disabled={acaoEmAndamento}
                       >
                         Voltar a anunciar
                       </Button>
@@ -238,7 +251,7 @@ export default function MeusAnuncios() {
                     <button
                       className="btn btn--danger btn--sm"
                       onClick={() => setModalExcluir(a)}
-                      disabled={Boolean(alterandoStatus)}
+                      disabled={acaoEmAndamento}
                     >
                       Excluir
                     </button>

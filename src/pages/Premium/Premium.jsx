@@ -74,7 +74,7 @@ export default function Premium() {
     <main className="premium-page">
       <div className="container">
         <header className="premium-page__cabecalho">
-          <span className="premium-page__tagline">⭐ Plano Premium</span>
+          <span className="premium-page__tagline">Plano Premium</span>
           <h1>Destaque seus produtos e venda mais rápido</h1>
           <p>
             Escolha o plano ideal para o seu negócio. No MVP, a ativação é

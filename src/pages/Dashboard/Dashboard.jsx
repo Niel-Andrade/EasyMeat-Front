@@ -118,7 +118,7 @@ export default function Dashboard() {
                   <Link to="/meus-anuncios">Ver todos</Link>
                 </div>
                 <ul className="dashboard-page__recentes-lista">
-                  {anuncios.slice(0, 5).map((a) => (
+                  {[...anuncios].sort((a, b) => new Date(b.criadoEm || b.createdAt || 0) - new Date(a.criadoEm || a.createdAt || 0)).slice(0, 5).map((a) => (
                     <li key={a.id}>
                       <Link to={`/anuncio/${a.id}`} className="dashboard-page__recente">
                         <span className="dashboard-page__recente-titulo">{a.titulo}</span>

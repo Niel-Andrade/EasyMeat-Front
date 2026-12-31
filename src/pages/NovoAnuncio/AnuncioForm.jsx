@@ -46,6 +46,7 @@ export default function AnuncioForm({ modo = "criar", id }) {
   const [erro, setErro] = useState(null);
   const [sucesso, setSucesso] = useState(null);
   const [validacao, setValidacao] = useState({});
+  const [semPermissao, setSemPermissao] = useState(false);
 
   useEffect(() => {
     if (!ehEdicao && usuario) {
@@ -65,6 +66,12 @@ export default function AnuncioForm({ modo = "criar", id }) {
         .then((res) => {
           if (!mounted) return;
           const a = res?.anuncio || res || {};
+          const donoId = a.vendedorId ?? a.vendedor?.id;
+          if (usuario && donoId != null && String(donoId) !== String(usuario.id)
+              && usuario.tipoUsuario !== "ADMIN") {
+            setSemPermissao(true);
+            return;
+          }
           setDados({
             titulo: a.titulo || "",
             descricao: a.descricao || "",
@@ -96,7 +103,7 @@ export default function AnuncioForm({ modo = "criar", id }) {
     return () => {
       mounted = false;
     };
-  }, [ehEdicao, id]);
+  }, [ehEdicao, id, usuario]);
 
   function handleChange(e) {
     const { name, value, type, checked, files } = e.target;
@@ -119,6 +126,7 @@ export default function AnuncioForm({ modo = "criar", id }) {
       }));
       setPreviews((p) => [...p, ...novosPreviews]);
       setDados((d) => ({ ...d, imagens: [...(d.imagens || []), ...arquivos] }));
+      e.target.value = "";
       return;
     }
     setValidacao((v) => ({ ...v, [name]: undefined }));
@@ -204,6 +212,16 @@ export default function AnuncioForm({ modo = "criar", id }) {
   const unidadeSigla = siglaUnidade(dados.unidade) || "kg";
 
   if (carregando) return <Loading mensagem="Carregando dados do anúncio..." />;
+  if (semPermissao) {
+    return (
+      <ErrorState
+        titulo="Este anúncio não é seu"
+        mensagem="Você só pode editar os anúncios da sua conta."
+        onRetry={() => navigate("/meus-anuncios")}
+        textoBotao="Ver meus anúncios"
+      />
+    );
+  }
   if (erro && ehEdicao && !dados.titulo)
     return <ErrorState titulo="Erro ao carregar" mensagem={erro} onRetry={() => navigate(0)} />;
 
@@ -375,9 +393,16 @@ export default function AnuncioForm({ modo = "criar", id }) {
         </label>
       </div>
 
+      {erro && <div className="anuncio-form__alerta anuncio-form__alerta--erro" role="alert">{erro}</div>}
+      {sucesso && (
+        <div className="anuncio-form__alerta anuncio-form__alerta--sucesso">{sucesso}</div>
+      )}
+
       <div className="anuncio-form__acoes">
         <Button type="button" variant="secondary" onClick={() => {
-          if (window.confirm("Descartar o que você preencheu neste anúncio?")) navigate(-1);
+          if (!window.confirm("Descartar o que você preencheu neste anúncio?")) return;
+          if (window.history.length > 1) navigate(-1);
+          else navigate("/meus-anuncios");
         }} disabled={salvando}>
           Cancelar
         </Button>
