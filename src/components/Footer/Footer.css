@@ -6,6 +6,7 @@
 .footer {
   background: #1a1a1a;
   color: #ccc;
+  border-top: 3px solid var(--color-accent, #D4A017);
   /* 2.1 Espaçamento superior adequado */
   padding-top: 56px;
   margin-top: 64px;
@@ -29,7 +30,6 @@
 .footer__logo {
   margin-bottom: 12px;
 }
-.footer__logo .logo__icon,
 .footer__logo .logo__text {
   color: #fff;
 }
@@ -39,6 +39,7 @@
 
 .footer__descricao {
   color: #aaa;
+  max-width: 300px;
   font-size: 0.92rem;
   line-height: 1.6;
   margin: 0;
