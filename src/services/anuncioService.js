@@ -95,10 +95,10 @@ export async function excluirAnuncio(id) {
 /**
  * Ativa o destaque/premium de um anúncio.
  */
-export async function ativarDestaque(id) {
-  const response = await apiPut(`/anuncios/${id}/destaque`, {});
+export async function alterarDestaque(id, destaque) {
+  const response = await apiPut(`/anuncios/${id}/destaque`, { destaque });
   if (!response.ok) {
-    throw new Error(response.data?.message || 'Erro ao ativar destaque.');
+    throw new Error(response.data?.message || 'Erro ao alterar destaque.');
   }
   return response.data;
 }
